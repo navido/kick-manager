@@ -57,7 +57,7 @@ function renderMenu(){const d=$('#drawer');if(!d)return;const pos=table().findIn
   <nav>${item('resume','play','Continue')}${item('save','save','Save')}${item('help','help','How to play')}${item('quit','quit','Quit')}${item('reset','reset','New game','warn')}</nav>
   <div class="dlang" role="group" aria-label="Language"><b>Language</b><div>${KML.picker('data-lang')}</div></div>
   <button data-cheat="menu" style="display:flex;align-items:center;gap:12px;width:100%;margin-top:0;padding:12px 4px;border:0;border-top:1px solid rgba(255,255,255,.1);background:none;color:#fff;text-align:left"><span style="flex:1"><b style="display:block;font:700 16px Barlow">Test mode</b><small style="display:block;font:500 13px Barlow;color:rgba(255,255,255,.6)">${S.cheat?'On · unlimited money':'Off · unlimited money for testing'}</small></span><span style="flex:none;width:44px;height:26px;border-radius:13px;background:${S.cheat?'#21d07a':'rgba(255,255,255,.18)'};position:relative"><i style="position:absolute;top:3px;left:${S.cheat?21:3}px;width:20px;height:20px;border-radius:50%;background:#fff"></i></span></button>
-  <div class="df">${mgr()?`Manager: ${esc(mgr().name)}<br>`:''}Week ${S.week} · ${DAYS[S.day]} · Season ${S.season||1}</div>`;
+  <div class="df">${mgr()?`Manager: ${esc(mgr().name)}<br>`:''}Week ${S.week} · ${DAYS[S.day]} · Season ${S.season||1}<br><span id="gmVer">Version @@VERSION@@</span></div>`;
   drawCrest($('#gmCrest').getContext('2d'),52,54,92,CC[0],CC[1]);$('#gmCrest').addEventListener('click',crestTap)}
 function menuAct(k){if(k==='close'||k==='resume'){closeMenu();return}
   if(k==='save'){save();toast('Game saved');setTimeout(closeMenu,350);return}
