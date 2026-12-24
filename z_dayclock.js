@@ -1,5 +1,5 @@
 /* ===== The day runs by itself: 40 seconds from one morning to the next, the night included. Next only skips ahead (z_dayclock.js) ===== */
-const DAYLEN=40,DCNIGHT=8,DC={k:'',s:-1,t:0,from:0,end:0,last:0,free:0,busy:0,ctx:0,skip:0,auto:0,rep:0};
+const DAYLEN=40,DCNIGHT=8,DC={k:'',s:-1,t:0,from:0,end:0,last:0,free:0,busy:0,ctx:0,skip:0,auto:0,run:0,rep:0};
 /* seconds a planned slot needs on screen, so it starts early enough to end with the slot */
 function dcNeed(){if(flNow())return 0;if(twBlock(twNow()))return 1.3;const x=twItem(twNow());return !x?0:TWI[x.k].tr?7.8:x.k==='fam'?6.5:1.5}
 const dcStop=()=>document.hidden||!S.club||document.getElementById('intro')||WZ||M||MG.on||HT||GD.mow||CTL.mow||(CINE?CINE.kind!=='day':PAUSE);
@@ -23,7 +23,9 @@ function dcTick(){const now=performance.now(),dt=Math.min(1,(now-DC.last)/1000);
   if(DC.t<DC.end-(S.day<5?dcNeed():0))return;
   /* an open action bubble gets a few more seconds */
   if(CTX&&(DC.ctx+=dt)<4)return;
-  DC.auto=1;DC.free=0;dcNext()}
+  DC.auto=1;DC.free=0;DC.run=1;try{dcNext()}finally{DC.run=0}}
+/* a slot that runs by itself leaves the camera where you put it */
+{const _s=startTraining;startTraining=function(){TR.quiet=DC.run;return _s.apply(this,arguments)}}
 /* the three bars next to the day fill up */
 function dcBar(){$$('#slots i').forEach((e,i)=>{const f=S.day>=5?DC.t/DAYLEN*3-i:i<S.slot?1:i>S.slot||DC.s<0?0:(DC.t-DC.from)/Math.max(.1,DC.end-DC.from);e.style.setProperty('--f',Math.round(clamp(f,0,1)*100)+'%')})}
 /* the weekly summary moves on after 15 s. A touch starts the count again, the season review waits for you */
