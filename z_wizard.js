@@ -2,7 +2,7 @@
 let WZ=null;
 const wzEsc=esc,wzRM=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 const MG_SKIN=['#f6d7bd','#f1c9a5','#e0ac83','#c68a62','#8d5a3b','#5e3a24'],MG_HAIR=['#1a1a1a','#3a2a1c','#6b4526','#c9a060','#b5462a','#8f9498','#e4e0d6'];
-const MG_HS=['Short','Parted','Curly','Long','Bun','Buzz cut','Bald'],MG_BE=['No beard','Stubble','Full beard'],MG_FIT=['Tracksuit','Suit','Coat','Polo'],MG_EX=['Nothing','Glasses','Cap'];
+const MG_HS=['Short','Parted','Curly','Long','Bun','Buzz cut','Bald','Ponytail','Bob','Braid','Quiff','Receding'],MG_BE=['No beard','Stubble','Full beard'],MG_FIT=['Tracksuit','Suit','Coat','Polo'],MG_EX=['Nothing','Glasses','Cap'];
 const MG_DEF={name:'Alex Hartley',skin:'#e0ac83',hair:'#3a2a1c',hs:0,be:0,fit:0,ex:0};
 const mgr=()=>S.mgr||null,mgrLast=()=>{const m=mgr();return m&&m.name?m.name.trim().split(/\s+/).pop():''};
 /* the manager's small figure on the grounds */
@@ -51,39 +51,8 @@ function shirtTex(o){return cvTex(1024,512,(g,W,H)=>{const F=256,B=768;g.textAli
     g.fillStyle='rgba(0,0,0,.3)';g.fillRect(F-2,m.fit===1?310:250,4,H);g.fillStyle='#e8dcc0';for(const y of m.fit===1?[360,430]:[330,410]){g.beginPath();g.arc(F+14,y,8,0,7);g.fill()}
     if(m.fit===1){drawCrest(g,F+118,190,44,a,b,S.club.crest,CLUB)}}
   else{g.fillStyle=b;g.fillRect(0,0,W,H);g.fillStyle=a;g.fillRect(F-20,0,40,130);g.fillStyle=b;for(const y of [36,84]){g.beginPath();g.arc(F,y,7,0,7);g.fill()}drawCrest(g,F+88,150,96,a,b,S.club.crest,CLUB);g.fillStyle=a;g.font='800 70px "Barlow Condensed",Barlow';g.fillText(ini,F-88,152)}})}
-function hero(o){const G=new THREE.Group(),R7=c=>{const m=new THREE.MeshStandardMaterial({color:c,roughness:.78});m.color.convertSRGBToLinear();return m},cy=(a,b,h,n)=>new THREE.CylinderGeometry(a,b,h,n||20),sp=(r,w,h)=>new THREE.SphereGeometry(r,w||20,h||14);
-  const ad=(p,geo,mat,x,y,z,sx,sy,sz)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x||0,y||0,z||0);if(sx)m.scale.set(sx,sy,sz);m.castShadow=true;p.add(m);return m};
-  const skin=R7(o.skin),hair=R7(o.hair),m=o.m,k=o.kit,top=k?k.c1:[CC[0],'#262b33','#a9825a',CC[1]][m.fit],leg=R7(k?k.sh:[CC[0],'#262b33','#2b2f36','#22272e'][m.fit]),dk=R7('#16191c'),shirt=R7(top),trim=R7(k?k.c2:m.fit===3?CC[0]:CC[1]);
-  for(const s of [-1,1]){const x=s*.115;
-    if(k){ad(G,cy(.115,.14,.36),leg,x,.83,0);ad(G,cy(.078,.082,.22),skin,x,.58,0);ad(G,cy(.082,.064,.4),R7(k.c2),x,.3,0);ad(G,cy(.085,.085,.05),R7(k.c1),x,.47,0)}
-    else{ad(G,cy(.115,.085,.86),leg,x,.53,0);if(m.fit===0)ad(G,new THREE.BoxGeometry(.012,.78,.05),trim,x+s*.098,.54,0)}
-    ad(G,sp(.1),dk,x,.06,.055,.85,.62,1.5)}
-  ad(G,cy(.207,.21,.2),leg,0,.98,0,1,1,.62);
-  const tex=shirtTex(o),torso=ad(G,new THREE.CylinderGeometry(.245,.215,.64,36,1),[new THREE.MeshStandardMaterial({map:tex,roughness:.78}),shirt,shirt],0,1.34,0,1,1,.64);torso.rotation.y=0;
-  /* put the front of the texture (u=.25) towards +z */{const uv=torso.geometry.attributes.uv,n=37*2;for(let i=0;i<n;i++)uv.setX(i,uv.getX(i)+.25);uv.needsUpdate=true;tex.wrapS=THREE.RepeatWrapping}
-  if(!k&&m.fit===2)ad(G,new THREE.CylinderGeometry(.215,.27,.5,30,1,true),Object.assign(R7(top),{side:THREE.DoubleSide}),0,.8,0,1,1,.72);
-  ad(G,sp(.245,28,12),shirt,0,1.655,0,1,.34,.62);
-  const arms=[];for(const s of [-1,1]){const A=new THREE.Group();A.position.set(s*.262,1.62,0);A.rotation.z=s*.13;G.add(A);arms.push(A);ad(A,sp(.088),shirt);
-    if(k||m.fit===3){ad(A,cy(.086,.088,.25),shirt,0,-.13,0);ad(A,cy(.09,.09,.035),trim,0,-.25,0);ad(A,cy(.052,.043,.3),skin,0,-.41,0)}else{ad(A,cy(.086,.062,.52),shirt,0,-.27,0);if(m.fit===0)ad(A,new THREE.BoxGeometry(.012,.46,.045),trim,s*.074,-.26,0);if(m.fit===1)ad(A,cy(.056,.056,.03),R7('#f4f4f2'),0,-.54,0)}
-    ad(A,sp(.056),skin,0,-.6,.01,.8,1.15,.95)}
-  ad(G,cy(.066,.08,.16),skin,0,1.76,0);
-  if(!k&&m.fit===2){ad(G,new THREE.TorusGeometry(.095,.045,10,24),R7(CC[0]),0,1.735,.005).rotation.x=Math.PI/2;ad(G,new THREE.BoxGeometry(.1,.34,.035),R7(CC[0]),.07,1.55,.165).rotation.x=-.06;ad(G,new THREE.BoxGeometry(.102,.05,.037),R7(CC[1]),.07,1.43,.173).rotation.x=-.06}
-  else ad(G,new THREE.TorusGeometry(.083,.02,8,24),k||m.fit===3?trim:m.fit===0?trim:R7('#f4f4f2'),0,1.715,.004,1,1,1).rotation.x=Math.PI/2;
-  const H=new THREE.Group();H.position.y=1.94;G.add(H);ad(H,sp(.155,28,20),skin,0,0,0,.92,1.12,.98);
-  for(const s of [-1,1]){ad(H,sp(.032,10,8),skin,s*.142,-.005,0,.55,1,.8);ad(H,sp(.027,12,8),R7('#ffffff'),s*.054,.018,.131,1,.95,.5);const pu=ad(H,sp(.0145,10,8),new THREE.MeshBasicMaterial({color:'#1d1712'}),s*.052,.018,.142,1,1,.6);pu.castShadow=false;
-    const br=ad(H,new THREE.BoxGeometry(.056,.012,.012),o.hs===6?R7('#4a3a2c'):hair,s*.054,.064,.142);br.rotation.z=-s*.1}
-  ad(H,sp(.022,10,8),skin,0,-.022,.156,.85,1.1,1);const mo=ad(H,new THREE.TorusGeometry(.036,.0065,6,14,Math.PI*.8),new THREE.MeshBasicMaterial({color:'#8c4a3c'}),0,-.052,.136);mo.rotation.z=Math.PI*1.1;mo.castShadow=false;
-  const hs=o.hs|0,cap=(r,th,rx,z)=>{const h=ad(H,new THREE.SphereGeometry(r,24,12,0,Math.PI*2,0,Math.PI*th),hair,0,.012,z||0,.95,1.13,1.02);h.rotation.x=rx;return h};
-  if(hs===0)cap(.168,.48,-.42);else if(hs===1){cap(.166,.47,-.46);ad(H,sp(.09,14,10),hair,.05,.142,.06,1.15,.5,1).rotation.z=-.25;ad(H,sp(.05,12,8),hair,-.07,.135,.07,1,.55,1.1)}
-  else if(hs===2){cap(.162,.47,-.5);const r=rng(4);for(let i=0;i<30;i++){const a=r()*6.28,e=.25+r()*1.25,q=.158;const y=Math.sin(e)*q*1.12,z=Math.sin(a)*Math.cos(e)*q;if(z>.09&&y<.1)continue;ad(H,sp(.047,8,6),hair,Math.cos(a)*Math.cos(e)*q*.95,y+.025,z)}}
-  else if(hs===3){cap(.168,.5,-.5);ad(H,sp(.15,18,12),hair,0,-.08,-.06,1.06,1.45,.72)}
-  else if(hs===4){cap(.166,.5,-.48);ad(H,sp(.07,14,10),hair,0,.19,-.06)}
-  else if(hs===5)cap(.158,.47,-.42);
-  if(o.be){const b=ad(H,new THREE.SphereGeometry(o.be===2?.168:.158,24,10,-.15,Math.PI+.3,Math.PI*.645,Math.PI*.355),o.be===2?hair:R7(mixC(o.hair,o.skin,.55)),0,0,.002,.93,1.13,.98);b.castShadow=false}
-  if(o.ex===1){const gm=R7('#15181b');for(const s of [-1,1])ad(H,new THREE.TorusGeometry(.04,.0055,6,20),gm,s*.054,.016,.153);ad(H,new THREE.BoxGeometry(.03,.007,.007),gm,0,.022,.158);for(const s of [-1,1])ad(H,new THREE.BoxGeometry(.006,.007,.15),gm,s*.142,.022,.08)}
-  if(o.ex===2){const cm=R7(CC[0]);const c=ad(H,new THREE.SphereGeometry(.178,24,12,0,Math.PI*2,0,Math.PI*.46),cm,0,.035,-.004,.96,1.08,1.04);c.rotation.x=-.12;ad(H,cy(.13,.13,.016),R7(CC[1]),0,.066,.15,.92,1,.85).rotation.x=.14}
-  G.userData={arms,head:H,torso,ph:Math.random()*6,spin:0,hop:0};return G}
-function heroKill(h){if(!h)return;h.traverse(m=>{if(m.isMesh){m.geometry.dispose();(Array.isArray(m.material)?m.material:[m.material]).forEach(x=>{if(x.map)x.map.dispose();x.dispose()})}});h.parent&&h.parent.remove(h)}
+function hero(o){const c=makeChar(Object.assign({close:1},o)),G=c.G;c.K.set(.03,.05,.2,.26);G.userData={c,arms:[c.A1,c.A2],head:c.head,torso:{scale:{z:1}},ph:Math.random()*6,spin:0,hop:0};return G}
+function heroKill(h){if(!h)return;gcFree(h.userData.c);h.parent&&h.parent.remove(h)}
 /* ---- wizard state ---- */
 const WZC=['Ashdown Rovers|The Rovers|Mill Lane','Brackley Vale|The Valers|Orchard Road','Kingsmere Town|The Swans|Lakeside Park','Oldbridge Athletic|The Stags|Bridge Street','Fernhill United|The Foxes|Fernhill Road','Portland Albion|The Dockers|Harbour Ground','Wickham Borough|The Bees|Honey Lane','Hotham Roosters|The Roosters|Rooster Lane'];
 const WZM=['Alex Hartley','Sam Whitlock','Jo Prescott','Morgan Ashby','Chris Dunmore','Robin Calloway','Frankie Mercer','Nico Bramwell'];
@@ -98,7 +67,7 @@ const WZS=[
  {id:'start',k:'Your start',c:'var(--acc)',t:'Where do you begin?',f:.32,shot:()=>({c:[STX,4,STZ],d:[.55,.78,.9],w:150,h:80,fov:38})}];
 function wzInit(){Object.assign(SETUP,{kit:{pat:'plain',c1:SETUP.c1,c2:SETUP.c2,sh:SETUP.c2},mgr:Object.assign({},MG_DEF),lvl:5,mode:'career',arch:0})}
 function wzSync(){const s=SETUP;S.club={name:s.name.trim()||'Your Club',nick:s.nick.trim(),stadium:s.stadium.trim()||'The Ground',c1:s.c1,c2:s.c2,crest:Object.assign({},s.crest)};S.kit=Object.assign({},s.kit);S.mgr=Object.assign({},s.mgr);S.arch=s.arch|0;applyClub()}
-setupScreen=function(){WZ={i:0,h:[],tab:{flag:'c1',mgr:'skin'},spin:0};wzInit();RESETTING=true;PAUSE=true;wzSync();
+setupScreen=function(){WZ={i:0,h:[],tab:{flag:'c1',mgr:'w'},spin:0};wzInit();RESETTING=true;PAUSE=true;wzSync();
   let el=$('#wiz');if(!el){el=document.createElement('div');el.id='wiz';$('#app').appendChild(el);wzBind(el)}
   el.className='on';$('#app').classList.add('howon');wzRender(1);setTimeout(wzBoot,40)};
 function wzBoot(){if(!WZ||WZ.ready)return;WZ.ready=1;boot();WZ.orth=T.cam;WZ.cam=new THREE.PerspectiveCamera(34,.5,.1,1500);T.cam=WZ.cam;PAUSE=true;
@@ -117,13 +86,13 @@ function wzCam(dt){const now=performance.now(),q=Math.min(1,(now-WZ.t0)/WZ.ms),e
   const D=Math.hypot(V.p[0]-V.l[0],V.p[2]-V.l[2]);T.ents.forEach(en=>{if(en===T.me)return;const near=D<30&&(Math.hypot(en.x-V.p[0],en.z-V.p[2])<D+14&&Math.abs(en.x-V.l[0])<D*.5+3);if(near&&en.G.visible){en.G.visible=false;en._wz=1}else if(!near&&en._wz){en.G.visible=true;en._wz=0}});
   WZ.h.forEach((g,i)=>{const u=g.userData,t=now/1000;u.spin=Math.max(0,u.spin-dt/.85);u.hop=Math.max(0,u.hop-dt/.45);const s=u.spin;const ez=s*s*(3-2*s);g.rotation.y=(u.ry||0)+WZ.spin*(u.main?1:0)+ez*Math.PI*2;g.position.y=Math.sin(u.hop*Math.PI)*.13;
     u.head.rotation.y=Math.sin(t*.7+u.ph)*.16;u.head.rotation.x=Math.sin(t*.9+u.ph)*.03;const b=Math.sin(t*1.7+u.ph);u.arms[0].rotation.x=b*.05;u.arms[1].rotation.x=-b*.05;u.torso.scale.z=.64+b*.006;
-    if(u.wave>0){u.wave-=dt;u.arms[1].rotation.z=2.55+Math.sin(t*11)*.22}else u.arms[1].rotation.z=.13;u.arms[0].rotation.z=-.13});
+    if(u.wave>0){u.wave-=dt;u.arms[1].rotation.z=2.55+Math.sin(t*11)*.22}else u.arms[1].rotation.z=.05;u.arms[0].rotation.z=-.05});
   if(!WZ.drag)WZ.spin*=Math.pow(.02,dt)}
 /* the people on set */
 function wzCast(anim){WZ.h.forEach(heroKill);WZ.h=[];if(!T.sc)return;const id=WZS[WZ.i].id;
   if(id==='kit'){const P=S.players.filter(p=>p.pos!=='GK'),pick=[P.find(p=>p.pos==='DF'),P.find(p=>p.pos==='ST'),P.find(p=>p.pos==='MF')];
-    pick.forEach((p,i)=>{const g=hero({kit:S.kit,skin:p.skin,hair:p.hair,hs:[0,1,5][i],nr:p.nr});g.position.set(8+(i-1)*.78,0,i===1?5.15:4.55);const u=g.userData;u.ry=(1-i)*.2;u.main=i===1;if(anim==='kit'){u.hop=1;if(i===1)u.spin=1}T.sc.add(g);WZ.h.push(g)})}
-  if(id==='mgr'){const m=S.mgr,g=hero({m,skin:m.skin,hair:m.hair,hs:m.hs,be:m.be,ex:m.ex});g.position.set(-20.82,0,43.1);g.userData.ry=.12;g.userData.main=1;if(anim==='in')g.userData.wave=2.2;else if(anim)g.userData.hop=.6;T.sc.add(g);WZ.h.push(g)}
+    pick.forEach((p,i)=>{const g=hero(kitLook(p));g.position.set(8+(i-1)*.78,0,i===1?5.15:4.55);const u=g.userData;u.ry=(1-i)*.2;u.main=i===1;if(anim==='kit'){u.hop=1;if(i===1)u.spin=1}T.sc.add(g);WZ.h.push(g)})}
+  if(id==='mgr'){const m=S.mgr,g=hero(meLook());g.position.set(-20.82,0,43.1);g.userData.ry=.12;g.userData.main=1;if(anim==='in')g.userData.wave=2.2;else if(anim)g.userData.hop=.6;T.sc.add(g);WZ.h.push(g)}
   T.sc.updateMatrixWorld()}
 function stadPaint(){const n=T.stSign;if(!n)return;repaint(n.material.map,(g,W,H)=>{g.fillStyle='#14181b';g.fillRect(0,0,W,H);g.fillStyle='#ffffff';g.textAlign='center';g.textBaseline='middle';fitText(g,(S.spons.naming?S.spons.naming.n:S.club.stadium).toUpperCase(),W/2,H/2+2,W-60,Math.round(H*.62))})}
 function wzUp(){const built=SETUP.mode==='built',L=BAL_STAD[SETUP.lvl]||{};for(const k in UP)S.up[k]=built?UP[k].lv.length:(L[k]||0)}
@@ -146,7 +115,7 @@ function wzPanel(){const s=WZS[WZ.i].id,o=SETUP,sw=(key,cur,list)=>`<div class="
   if(s==='arch')return `<div class="wzar">${ARN.map((n,i)=>`<button data-wz="arch:${i}" aria-pressed="${o.arch===i}">${arPic(i)}<span>${n}</span></button>`).join('')}</div><div class="wzt two"><button data-wz="arbig:0" aria-pressed="${!WZ.big}">At the start</button><button data-wz="arbig:1" aria-pressed="${!!WZ.big}">Fully grown</button></div>`;
   if(s==='kit'){const k=o.kit,sh=[...new Set([k.c1,k.c2,'#f4f4f2','#111111'])];return `<div class="wzk">${WZPAT.map(([p,n])=>`<button data-wz="pat:${p}" aria-pressed="${k.pat===p}">${kitSvg(k.c1,k.c2,p,40)}<span>${n}</span></button>`).join('')}</div>
     <div class="wz2"><button class="wzd" data-wz="swap">Swap colours</button><div class="wzin"><span class="wzl">Shorts</span>${sw('shorts',k.sh,sh)}</div></div>`}
-  if(s==='mgr'){const m=o.mgr,t=WZ.tab.mgr;return tabs('mgr',[['skin','Skin'],['hair','Hair'],['hs','Style'],['be','Beard'],['fit','Outfit'],['ex','Extras']])+(t==='skin'?sw('m.skin',m.skin,MG_SKIN):t==='hair'?sw('m.hair',m.hair,MG_HAIR):chips('m.'+t,m[t],{hs:MG_HS,be:MG_BE,fit:MG_FIT,ex:MG_EX}[t]))}
+  if(s==='mgr'){const m=o.mgr,t=WZ.tab.mgr;return tabs('mgr',[['w','Person'],['skin','Skin'],['hair','Hair'],['hs','Style'],['be','Beard'],['fit','Outfit'],['ex','Extras']])+(t==='skin'?sw('m.skin',m.skin,MG_SKIN):t==='hair'?sw('m.hair',m.hair,MG_HAIR):chips('m.'+t,m[t]|0,{w:['Man','Woman'],hs:MG_HS,be:MG_BE,fit:MG_FIT,ex:MG_EX}[t]))}
   if(s==='stad')return `<p class="wzn">Every home game is played here. Later you can sell the naming rights to a sponsor.</p>`;
   return `<div class="wzlv">${[5,4,3,2,1].map(l=>`<button data-wz="lvl:${l}" aria-pressed="${o.lvl===l}"><b>${LVLN[l]}</b><small>${['','Hardest','Tough','Medium','Easier','Classic start'][l]}</small></button>`).join('')}</div>
    <div class="wzt two"><button data-wz="mode:career" aria-pressed="${o.mode==='career'}">Career</button><button data-wz="mode:built" aria-pressed="${o.mode==='built'}">Fully built (test)</button></div>`}
@@ -164,7 +133,7 @@ function wzAct(a){const [k,v,w]=a.split(':'),o=SETUP;
   if(k==='pat'){o.kit.pat=v;wzPaint('kit')}
   if(k==='swap'){WZ.kitOwn=1;const t=o.kit.c1;o.kit.c1=o.kit.c2;o.kit.c2=t;o.kit.sh=o.kit.sh===o.kit.c1?o.kit.c2:o.kit.sh===o.kit.c2?o.kit.c1:o.kit.sh;wzPaint('kit')}
   if(k==='shorts'){WZ.kitOwn=1;o.kit.sh=v;wzPaint('kit')}
-  if(k[0]==='m'&&k[1]==='.'){const f=k.slice(2);o.mgr[f]=f==='skin'||f==='hair'?v:+v;wzPaint('x')}
+  if(k[0]==='m'&&k[1]==='.'){const f=k.slice(2);if(f==='w'&&(o.mgr.w|0)!==+v){o.mgr.hs=+v?7:0;o.mgr.be=0}o.mgr[f]=f==='skin'||f==='hair'?v:+v;wzPaint('x')}
   if(k==='lvl'||k==='mode'){if(k==='lvl')o.lvl=+v;else o.mode=v;wzPan();{const a=$('#wiz .wzlv [aria-pressed=true]'),r=a&&a.parentNode;if(a)r.scrollLeft=a.offsetLeft-r.clientWidth/2+a.offsetWidth/2}setTimeout(()=>{if(!WZ||!T.sc)return;const b=JSON.stringify(S.up);wzUp();if(b!==JSON.stringify(S.up)){buildDynamic();stadPaint()}},30);return}
   wzPan()}
 function wzBind(el){el.addEventListener('click',e=>{const b=e.target.closest('[data-wz]');if(b&&WZ)wzAct(b.dataset.wz)});
