@@ -32,7 +32,7 @@ function drwSpring(){cancelAnimationFrame(DRW.raf);let last=performance.now();co
   const f=now=>{const dt=Math.min(.032,(now-last)/1000);last=now;const a=-k*(DRW.x-DRW.target)-c*DRW.v;DRW.v+=a*dt;DRW.x+=DRW.v*dt;drwRender();
     if(Math.abs(DRW.x-DRW.target)<.4&&Math.abs(DRW.v)<8){DRW.x=DRW.target;DRW.v=0;drwRender();drwSettled();return}DRW.raf=requestAnimationFrame(f)};DRW.raf=requestAnimationFrame(f)}
 function drwSettled(){if(DRW.target===0){MENU=false;if(!sheet.classList.contains('on')&&!SCENE)PAUSE=false}}
-function drwTo(open,v){DRW.W=drwW();DRW.target=open?DRW.W:0;if(v!==undefined)DRW.v=v;if(open){MENU=true;PAUSE=true;hideCtx();renderMenu()}drwSpring()}
+function drwTo(open,v){DRW.W=drwW();DRW.target=open?DRW.W:0;if(v!==undefined)DRW.v=v;if(open){MENU=true;PAUSE=true;hideCtx();renderMenu();$('#drawer').scrollTop=0}drwSpring()}
 function drawerGestures(app,main,sh,d){
   const start=(e,from)=>{DRW.drag={id:e.pointerId,x0:e.clientX,y0:e.clientY,xs:DRW.x,from,moved:false,hist:[[performance.now(),e.clientX]]}};
   app.addEventListener('pointerdown',e=>{DRW.drag=null;
@@ -42,6 +42,8 @@ function drawerGestures(app,main,sh,d){
     if(!g.moved){if(Math.abs(dx)<6&&g.from==='open')return;if(g.from==='open'&&Math.abs(dy)>Math.abs(dx))return(DRW.drag=null);g.moved=true;cancelAnimationFrame(DRW.raf)}
     DRW.x=rubber(g.xs+dx,drwW());DRW.v=0;g.hist.push([performance.now(),e.clientX]);if(g.hist.length>6)g.hist.shift();drwRender();e.preventDefault()},true);
   const end=e=>{const g=DRW.drag;if(!g||g.id!==e.pointerId)return;DRW.drag=null;
+    /* the browser took the touch over to scroll the menu */
+    if(e.type==='pointercancel'&&!g.moved&&g.from==='open')return;
     if(!g.moved){if(g.from==='open'&&!e.target.closest('button')&&!e.target.closest('#gmCrest'))drwTo(false,0);else if(g.from==='edge')drwTo(false,0);return}
     const h=g.hist,a=h[0],b=h[h.length-1],vel=(b[1]-a[1])/Math.max(.016,(b[0]-a[0])/1000);const W=drwW();
     const open=Math.abs(vel)>380?vel>0:DRW.x>W*.45;drwTo(open,vel*.9)};
