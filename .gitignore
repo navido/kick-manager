@@ -1,0 +1,5 @@
+index.html
+__pycache__/
+pwa/.deps/
+pwa/dist/
+pwa/*.zip
