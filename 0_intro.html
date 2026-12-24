@@ -100,7 +100,10 @@
 @keyframes inSpin{to{transform:rotate(360deg)}}@keyframes inPulse{to{transform:scale(1.035)}}
 @keyframes inShot{25%{transform:translate(20px,-12vh) scale(1.6)}100%{transform:translate(-43px,-30vh) scale(48)}}
 @keyframes inWhite{to{opacity:1}}
-@media (prefers-reduced-motion:reduce){#intro *,#intro .stage{animation:none!important}#intro .fl{display:none}#intro .lamp i{opacity:1}#intro .beam{opacity:.6}#intro .bx{margin-left:46px}#intro .near{display:none}}
+@media (prefers-reduced-motion:reduce){#intro *,#intro .stage{animation:none!important}#intro .fl{display:none}#intro .lamp i{opacity:1}#intro .beam{opacity:.6}#intro .bx{margin-left:46px}#intro .near{display:none}
+/* less motion: the sunset stays, as slow fades without movement */
+#intro .eve{animation:inFade 1s ease-in-out .3s both!important}#intro .nt{animation:inFade 1.6s ease-in-out 2.6s both!important}#intro .sun{transform:translateY(-10vh);animation:inGlow 3.6s ease-in-out .3s both!important}}
+@keyframes inGlow{0%,100%{opacity:0}25%,70%{opacity:1}}
 </style>
 <div id="intro" role="dialog" aria-label="Kick Manager">
   <div class="stage">
@@ -142,7 +145,7 @@ window.KMIntro=(()=>{
     if(o)kick();else tapped=true});
   addEventListener('keydown',e=>{if(!gone&&o&&(e.key==='Enter'||e.key===' ')&&!e.target.closest('[data-ilang]')){e.preventDefault();kick()}});
   return {step(p){q('.ld u i').style.transform=`scaleX(${Math.max(.04,p)})`},
-    ready(x){const min=fast?500:how||still?0:4300;setTimeout(()=>{o=x;this.step(1);if(fast||tapped)return kick();el.classList.add('rdy')},Math.max(0,min-(performance.now()-t0)))},
+    ready(x){const min=fast?500:how?0:4300;setTimeout(()=>{o=x;this.step(1);if(fast||tapped)return kick();el.classList.add('rdy')},Math.max(0,min-(performance.now()-t0)))},
     fail(){clearInterval(iv);el.remove()},
     /* the stadium announcer: the device's own voice, if it has one for the language */
     say(){try{const y=window.speechSynthesis;if(!y)return;const v=y.getVoices().find(v=>v.lang.replace('_','-').toLowerCase().startsWith(KML.id));if(!v)return;const u=new SpeechSynthesisUtterance(KML.tx('Welcome to')+' Kick Manager!');u.voice=v;u.lang=v.lang;u.pitch=.6;u.rate=.95;y.speak(u)}catch(e){}}};

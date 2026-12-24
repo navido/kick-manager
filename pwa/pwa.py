@@ -32,9 +32,13 @@ head='''<link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Kick Manager">
 <meta name="theme-color" content="#16301f">
 <style>html,body{background:#16301f}@media (display-mode:standalone){html,body{height:100vh;overflow:hidden}}</style>
-<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'))</script>
+<script>window.KMB='@@BUILD@@';if('serviceWorker' in navigator){
+/* a newer version is stored: open it at once, but only while the start screen is still waiting */
+navigator.serviceWorker.addEventListener('message',e=>{const i=document.getElementById('intro');if(e.data&&e.data.km&&e.data.km!==KMB&&i&&!i.classList.contains('go')&&!i.classList.contains('out'))location.reload()});
+addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})}).catch(()=>{}))}</script>
 '''
 html=html.replace('<title>',head+'<title>',1)
+ver=hashlib.sha1(html.encode()).hexdigest()[:10]; html=html.replace('@@BUILD@@',ver)
 open(out+'index.html','w').write(html)
 # icon: a simple bee on yellow
 def icon(n):
@@ -52,12 +56,15 @@ def icon(n):
     im.resize((n,n),Image.LANCZOS).save(out+f'icon-{n}.png')
 for n in (180,192,512): icon(n)
 json.dump({"name":"Kick Manager","short_name":"Kick Manager","start_url":"./","scope":"./","display":"fullscreen","orientation":"portrait","background_color":"#16301f","theme_color":"#16301f","icons":[{"src":f"icon-{n}.png","sizes":f"{n}x{n}","type":"image/png"} for n in (192,512)]},open(out+'manifest.webmanifest','w'))
-ver=hashlib.sha1(html.encode()).hexdigest()[:10]
 files=['./','index.html','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png']
-open(out+'sw.js','w').write(f"""const C='km-{ver}',F={json.dumps(files)};
-self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('km-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
-self.addEventListener('fetch',e=>{{if(e.request.method!=='GET')return;e.respondWith(caches.match(e.request,{{ignoreSearch:true}}).then(r=>r||fetch(e.request)))}});
+# The page itself comes from the network when it answers within 3 seconds, else from the store. Everything else comes from the store.
+open(out+'sw.js','w').write(f"""const V='{ver}',C='km-'+V,F={json.dumps(files)};
+self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(f=>new Request(f,{{cache:'reload'}})))).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('km-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()).then(()=>self.clients.matchAll()).then(l=>l.forEach(c=>c.postMessage({{km:V}})))));
+const stored=r=>caches.match(r,{{ignoreSearch:true}});
+function page(r){{const net=fetch(r.url,{{cache:'no-cache'}}).then(x=>{{if(!x.ok||x.redirected)throw 0;return x}});net.catch(()=>{{}});
+  return Promise.race([net,new Promise((_,no)=>setTimeout(no,3000))]).catch(()=>stored(r).then(x=>x||net)).catch(()=>fetch(r))}}
+self.addEventListener('fetch',e=>{{if(e.request.method!=='GET')return;e.respondWith(e.request.mode==='navigate'?page(e.request):stored(e.request).then(r=>r||fetch(e.request)))}});
 """)
 z=root+'pwa/KickManager-App'; shutil.make_archive(z,'zip',out)
 print('external refs:',re.findall(r'(?:src|href)="https?://[^"]+"',html)[:5]); print(os.path.getsize(z+'.zip'),os.listdir(out))
