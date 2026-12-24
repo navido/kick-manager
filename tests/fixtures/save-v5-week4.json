@@ -1,0 +1,4455 @@
+{
+ "v": 5,
+ "club": {
+  "name": "Hotham Bees",
+  "nick": "The Swarm",
+  "stadium": "Honey Lane",
+  "c1": "#f2c200",
+  "c2": "#111111",
+  "crest": {
+   "sh": 3,
+   "em": 12
+  }
+ },
+ "kit": {
+  "pat": "plain",
+  "c1": "#f2c200",
+  "c2": "#111111",
+  "sh": "#111111"
+ },
+ "spons": {
+  "main": null,
+  "sleeve": null,
+  "boards": [],
+  "naming": null
+ },
+ "offers": {},
+ "camp": [],
+ "media": 43,
+ "fin": {
+  "inc": {
+   "Sponsors": 0,
+   "Club shop": 0,
+   "Tickets": 18276,
+   "Clubhouse bar": 0,
+   "Kiosk": 2277,
+   "Catering": 6468,
+   "Season tickets": 520,
+   "Women’s team gate": 250
+  },
+  "cost": {
+   "Wages": -6870,
+   "Upkeep": 0,
+   "Kiosk supplies": -956,
+   "Women’s team": -700
+  }
+ },
+ "week": 4,
+ "day": 0,
+ "slot": 0,
+ "money": 323869,
+ "pts": {
+  "k": 321,
+  "t": 334,
+  "d": 393,
+  "c": 210
+ },
+ "up": {
+  "passwand": 0,
+  "torwand": 0,
+  "dummies": 0,
+  "lounge": 0,
+  "gym": 0,
+  "clubhaus": 0,
+  "taktik": 0,
+  "recov": 0,
+  "akademie": 0,
+  "derby": 0,
+  "icebath": 0,
+  "video": 0,
+  "museum": 0,
+  "fanzone": 0,
+  "screen": 0,
+  "smallpitch": 0,
+  "padel": 0,
+  "bball": 0,
+  "secret": 0,
+  "st_main": 0,
+  "st_back": 0,
+  "st_west": 0,
+  "st_wall": 0,
+  "stadlights": 0,
+  "corners": 0,
+  "roof": 0,
+  "rasen": 0,
+  "flutlicht": 0,
+  "jugend": 0,
+  "bus": 0,
+  "fanshop": 0,
+  "fanclub": 0,
+  "marketing": 0,
+  "presse": 0,
+  "banden": 0,
+  "slounge": 0,
+  "tribuene": 0,
+  "kitchen": 0,
+  "medic": 0
+ },
+ "players": [
+  {
+   "id": 0,
+   "name": "Luke Coates",
+   "pos": "GK",
+   "young": false,
+   "age": 24,
+   "char": "Leader",
+   "a": {
+    "k": 10,
+    "t": 5,
+    "d": 14,
+    "c": 10
+   },
+   "pot": 14,
+   "xp": {
+    "k": 16.0019874,
+    "t": 13.378176,
+    "d": 19.5292,
+    "c": 12.542833799999999
+   },
+   "heart": 4.65,
+   "fit": 100,
+   "last": 0,
+   "talked": -1,
+   "wish": 3,
+   "push": 0,
+   "skin": "#8d5a3b",
+   "hair": "#b5462a",
+   "hs": 1,
+   "nr": 1,
+   "sal": 220,
+   "cy": 1,
+   "promise": null
+  },
+  {
+   "id": 1,
+   "name": "Sam Marsh",
+   "pos": "DF",
+   "young": false,
+   "age": 27,
+   "char": "Joker",
+   "a": {
+    "k": 10,
+    "t": 13,
+    "d": 17,
+    "c": 12
+   },
+   "pot": 17,
+   "xp": {
+    "k": 17.7311754,
+    "t": 17.519539552941172,
+    "d": 5.223735879999995,
+    "c": 16.11433845
+   },
+   "heart": 10,
+   "fit": 39,
+   "last": 5.6,
+   "talked": -1,
+   "wish": -1,
+   "push": 0,
+   "skin": "#8d5a3b",
+   "hair": "#1a1a1a",
+   "hs": 0,
+   "nr": 2,
+   "sal": 280,
+   "cy": 2,
+   "promise": null
+  },
+  {
+   "id": 2,
+   "name": "Sam Yardley",
+   "pos": "DF",
+   "young": false,
+   "age": 29,
+   "char": "Pro",
+   "a": {
+    "k": 15,
+    "t": 10,
+    "d": 14,
+    "c": 14
+   },
+   "pot": 14,
+   "xp": {
+    "k": 16.207939705263158,
+    "t": 14.601384,
+    "d": 3.4769485176470565,
+    "c": 13.2924456
+   },
+   "heart": 6.450000000000001,
+   "fit": 39,
+   "last": 5.5,
+   "talked": -1,
+   "wish": 1,
+   "push": 0,
+   "skin": "#5e3a24",
+   "hair": "#4a3020",
+   "hs": 1,
+   "nr": 4,
+   "sal": 220,
+   "cy": 3,
+   "promise": null
+  },
+  {
+   "id": 3,
+   "name": "Ben Ashworth",
+   "pos": "DF",
+   "young": false,
+   "age": 26,
+   "char": "Ambitious",
+   "a": {
+    "k": 14,
+    "t": 13,
+    "d": 13,
+    "c": 14
+   },
+   "pot": 17,
+   "xp": {
+    "k": 16.520830200000002,
+    "t": 19.701182117647054,
+    "d": 17.592662541176466,
+    "c": 15.9058998
+   },
+   "heart": 4.650000000000002,
+   "fit": 100,
+   "last": 0,
+   "talked": -1,
+   "wish": -1,
+   "push": 0,
+   "skin": "#f6d7bd",
+   "hair": "#4a3020",
+   "hs": 1,
+   "nr": 5,
+   "sal": 330,
+   "cy": 1,
+   "promise": null
+  },
+  {
+   "id": 4,
+   "name": "Reece Pryce",
+   "pos": "DF",
+   "young": false,
+   "age": 22,
+   "char": "Pro",
+   "a": {
+    "k": 11,
+    "t": 15,
+    "d": 14,
+    "c": 14
+   },
+   "pot": 13,
+   "xp": {
+    "k": 14.58327024,
+    "t": 11.71573597894737,
+    "d": 19,
+    "c": 10.237109399999998
+   },
+   "heart": 4.449999999999998,
+   "fit": 39,
+   "last": 6,
+   "talked": -1,
+   "wish": -1,
+   "push": 0,
+   "skin": "#f6d7bd",
+   "hair": "#c9a060",
+   "hs": 0,
+   "nr": 3,
+   "sal": 340,
+   "cy": 2,
+   "promise": null
+  },
+  {
+   "id": 5,
+   "name": "Reece Oduya",
+   "pos": "MF",
+   "young": false,
+   "age": 26,
+   "char": "Sensitive",
+   "a": {
+    "k": 18,
+    "t": 11,
+    "d": 11,
+    "c": 10
+   },
+   "pot": 17,
+   "xp": {
+    "k": 18.965768563636367,
+    "t": 14.898038399999999,
+    "d": 10.5157132,
+    "c": 13.8505626
+   },
+   "heart": 8.450000000000003,
+   "fit": 39,
+   "last": 6.8,
+   "talked": -1,
+   "wish": -1,
+   "push": 0,
+   "skin": "#8d5a3b",
+   "hair": "#1a1a1a",
+   "hs": 2,
+   "nr": 6,
+   "sal": 250,
+   "cy": 3,
+   "promise": null
+  },
+  {
+   "id": 6,
+   "name": "Kieran Pemberton",
+   "pos": "MF",
+   "young": false,
+   "age": 20,
+   "char": "Joker",
+   "a": {
+    "k": 15,
+    "t": 15,
+    "d": 13,
+    "c": 12
+   },
+   "pot": 12,
+   "xp": {
+    "k": 19,
+    "t": 19,
+    "d": 19,
+    "c": 13.937441175
+   },
+   "heart": 7.450000000000001,
+   "fit": 39,
+   "last": 6.7,
+   "talked": -1,
+   "wish": -1,
+   "push": 0,
+   "skin": "#f6d7bd",
+   "hair": "#1a1a1a",
+   "hs": 1,
+   "nr": 8,
+   "sal": 400,
+   "cy": 1,
+   "promise": null
+  },
+  {
+   "id": 7,
+   "name": "George Quinn",
+   "pos": "MF",
+   "young": false,
+   "age": 26,
+   "char": "Joker",
+   "a": {
+    "k": 13,
+    "t": 15,
+    "d": 12,
+    "c": 11
+   },
+   "pot": 14,
+   "xp": {
+    "k": 16.51991188235294,
+    "t": 17.126026105263158,
+    "d": 18.785971574999998,
+    "c": 12.31406064
+   },
+   "heart": 3.6500000000000012,
+   "fit": 100,
+   "last": 0,
+   "talked": -1,
+   "wish": -1,
+   "push": 0,
+   "skin": "#f6d7bd",
+   "hair": "#2a1c12",
+   "hs": 3,
+   "nr": 10,
+   "sal": 260,
+   "cy": 2
+  },
+  {
+   "id": 8,
+   "name": "Ben Nwosu",
+   "pos": "MF",
+   "young": false,
+   "age": 22,
+   "char": "Pro",
+   "a": {
+    "k": 15,
+    "t": 12,
+    "d": 13,
+    "c": 13
+   },
+   "pot": 13,
+   "xp": {
+    "k": 15.005804210526316,
+    "t": 0.6953941600000031,
+    "d": 16.34806418823529,
+    "c": 9.320519435294116
+   },
+   "heart": 2.449999999999997,
+   "fit": 39,
+   "last": 6.6,
+   "talked": -1,
+   "wish": -1,
+   "push": 0,
+   "skin": "#f6d7bd",
+   "hair": "#4a3020",
+   "hs": 2,
+   "nr": 7,
+   "sal": 300,
+   "cy": 3
+  },
+  {
+   "id": 9,
+   "name": "Ollie Doyle",
+   "pos": "ST",
+   "young": false,
+   "age": 20,
+   "char": "Leader",
+   "a": {
+    "k": 14,
+    "t": 15,
+    "d": 15,
+    "c": 12
+   },
+   "pot": 15,
+   "xp": {
+    "k": 12.9831282,
+    "t": 19,
+    "d": 17.253117663157894,
+    "c": 11.024988975
+   },
+   "heart": 4.449999999999999,
+   "fit": 39,
+   "last": 7.3,
+   "talked": -1,
+   "wish": -1,
+   "push": 0,
+   "skin": "#5e3a24",
+   "hair": "#d9d0c0",
+   "hs": 3,
+   "nr": 9,
+   "sal": 460,
+   "cy": 1
+  },
+  {
+   "id": 10,
+   "name": "Tom Rowntree",
+   "pos": "ST",
+   "young": false,
+   "age": 29,
+   "char": "Sensitive",
+   "a": {
+    "k": 15,
+    "t": 14,
+    "d": 14,
+    "c": 13
+   },
+   "pot": 12,
+   "xp": {
+    "k": 12.808673242105264,
+    "t": 12.956932799999997,
+    "d": 16.150390199999997,
+    "c": 10.350404894117645
+   },
+   "heart": 0.6499999999999986,
+   "fit": 100,
+   "last": 0,
+   "talked": -1,
+   "wish": -1,
+   "push": 0,
+   "skin": "#5e3a24",
+   "hair": "#d9d0c0",
+   "hs": 1,
+   "nr": 11,
+   "sal": 260,
+   "cy": 2
+  },
+  {
+   "id": 11,
+   "name": "Ben Whitmore",
+   "pos": "GK",
+   "young": false,
+   "age": 19,
+   "char": "Joker",
+   "a": {
+    "k": 15,
+    "t": 9,
+    "d": 16,
+    "c": 14
+   },
+   "pot": 16,
+   "xp": {
+    "k": 14.233753136842106,
+    "t": 12.933200215384614,
+    "d": 19,
+    "c": 13.395639599999999
+   },
+   "heart": 5.450000000000001,
+   "fit": 39,
+   "last": 7.2,
+   "talked": -1,
+   "wish": -1,
+   "push": 0,
+   "skin": "#f6d7bd",
+   "hair": "#2a1c12",
+   "hs": 0,
+   "nr": 12,
+   "sal": 820,
+   "cy": 3
+  },
+  {
+   "id": 12,
+   "name": "Luke Fletcher",
+   "pos": "DF",
+   "young": false,
+   "age": 22,
+   "char": "Calm",
+   "a": {
+    "k": 15,
+    "t": 11,
+    "d": 14,
+    "c": 13
+   },
+   "pot": 13,
+   "xp": {
+    "k": 18.49755732631579,
+    "t": 16.7602932,
+    "d": 19.5292,
+    "c": 12.004497317647058
+   },
+   "heart": 5.450000000000001,
+   "fit": 39,
+   "last": 6.2,
+   "talked": -1,
+   "wish": -1,
+   "push": 0,
+   "skin": "#5e3a24",
+   "hair": "#1a1a1a",
+   "hs": 2,
+   "nr": 15,
+   "sal": 320,
+   "cy": 1
+  },
+  {
+   "id": 13,
+   "name": "George Sutton",
+   "pos": "MF",
+   "young": false,
+   "age": 20,
+   "char": "Calm",
+   "a": {
+    "k": 13,
+    "t": 15,
+    "d": 10,
+    "c": 12
+   },
+   "pot": 13,
+   "xp": {
+    "k": 13.746841623529411,
+    "t": 16.176724863157894,
+    "d": 16.0550586,
+    "c": 11.549789999999998
+   },
+   "heart": 3.6499999999999986,
+   "fit": 100,
+   "last": 0,
+   "talked": -1,
+   "wish": -1,
+   "push": 0,
+   "skin": "#f1c9a5",
+   "hair": "#c9a060",
+   "hs": 1,
+   "nr": 14,
+   "sal": 310,
+   "cy": 2,
+   "promise": null
+  },
+  {
+   "id": 14,
+   "name": "Oliver Hargreaves",
+   "pos": "ST",
+   "young": false,
+   "age": 26,
+   "char": "Leader",
+   "a": {
+    "k": 11,
+    "t": 16,
+    "d": 10,
+    "c": 14
+   },
+   "pot": 18,
+   "xp": {
+    "k": 14.408740079999998,
+    "t": 4.846763642105263,
+    "d": 17.2145736,
+    "c": 11.8286784
+   },
+   "heart": 4.449999999999999,
+   "fit": 39,
+   "last": 6.3,
+   "talked": -1,
+   "wish": -1,
+   "push": 0,
+   "skin": "#c68a62",
+   "hair": "#d9d0c0",
+   "hs": 2,
+   "nr": 19,
+   "sal": 270,
+   "cy": 3
+  },
+  {
+   "id": 15,
+   "name": "Callum Gallagher",
+   "pos": "MF",
+   "young": false,
+   "age": 19,
+   "char": "Sensitive",
+   "a": {
+    "k": 16,
+    "t": 13,
+    "d": 12,
+    "c": 10
+   },
+   "pot": 16,
+   "xp": {
+    "k": 3.8632776715789485,
+    "t": 17.519539552941175,
+    "d": 18.747571499999996,
+    "c": 17.1283248
+   },
+   "heart": 7.450000000000001,
+   "fit": 39,
+   "last": 6,
+   "talked": -1,
+   "wish": -1,
+   "push": 0,
+   "skin": "#f6d7bd",
+   "hair": "#c9a060",
+   "hs": 0,
+   "nr": 16,
+   "sal": 330,
+   "cy": 1,
+   "promise": null
+  }
+ ],
+ "youth": [
+  {
+   "id": 140,
+   "name": "Ollie Coates",
+   "pos": "DF",
+   "young": true,
+   "age": 16,
+   "char": "Leader",
+   "a": {
+    "k": 7,
+    "t": 12,
+    "d": 13,
+    "c": 11
+   },
+   "pot": 18,
+   "xp": {
+    "k": 0,
+    "t": 0,
+    "d": 0,
+    "c": 0
+   },
+   "heart": 2,
+   "fit": 100,
+   "last": 0,
+   "talked": -1,
+   "wish": -1,
+   "push": 0,
+   "skin": "#e0ac83",
+   "hair": "#1a1a1a",
+   "hs": 0,
+   "nr": 30
+  },
+  {
+   "id": 141,
+   "name": "Kieran Marsh",
+   "pos": "MF",
+   "young": true,
+   "age": 16,
+   "char": "Ambitious",
+   "a": {
+    "k": 15,
+    "t": 10,
+    "d": 10,
+    "c": 9
+   },
+   "pot": 17,
+   "xp": {
+    "k": 0,
+    "t": 0,
+    "d": 0,
+    "c": 0
+   },
+   "heart": 2,
+   "fit": 100,
+   "last": 0,
+   "talked": -1,
+   "wish": -1,
+   "push": 0,
+   "skin": "#c68a62",
+   "hair": "#1a1a1a",
+   "hs": 3,
+   "nr": 31
+  },
+  {
+   "id": 142,
+   "name": "Callum Yardley",
+   "pos": "ST",
+   "young": true,
+   "age": 18,
+   "char": "Joker",
+   "a": {
+    "k": 11,
+    "t": 15,
+    "d": 8,
+    "c": 9
+   },
+   "pot": 17,
+   "xp": {
+    "k": 0,
+    "t": 0,
+    "d": 0,
+    "c": 0
+   },
+   "heart": 2,
+   "fit": 100,
+   "last": 0,
+   "talked": -1,
+   "wish": -1,
+   "push": 0,
+   "skin": "#8d5a3b",
+   "hair": "#8a6038",
+   "hs": 0,
+   "nr": 32
+  }
+ ],
+ "plan": {
+  "1_0_0": "k",
+  "1_0_1": "d",
+  "1_0_2": "gym",
+  "1_1_0": "t",
+  "1_1_1": "c",
+  "1_1_2": "tac",
+  "1_2_0": "d",
+  "1_2_1": "k",
+  "1_2_2": "rec",
+  "1_3_0": "c",
+  "1_3_1": "t",
+  "1_3_2": "free",
+  "1_4_0": "set",
+  "1_4_1": "free",
+  "1_4_2": "free",
+  "2_0_0": "k",
+  "2_0_1": "d",
+  "2_0_2": "gym",
+  "2_1_0": "t",
+  "2_1_1": "c",
+  "2_1_2": "tac",
+  "2_2_0": "d",
+  "2_2_1": "k",
+  "2_2_2": "rec",
+  "2_3_0": "c",
+  "2_3_1": "t",
+  "2_3_2": "free",
+  "2_4_0": "set",
+  "2_4_1": "free",
+  "2_4_2": "free",
+  "3_0_0": "k",
+  "3_0_1": "d",
+  "3_0_2": "gym",
+  "3_1_0": "t",
+  "3_1_1": "c",
+  "3_1_2": "tac",
+  "3_2_0": "d",
+  "3_2_1": "k",
+  "3_2_2": "rec",
+  "3_3_0": "c",
+  "3_3_1": "t",
+  "3_3_2": "free",
+  "3_4_0": "set",
+  "3_4_1": "free",
+  "3_4_2": "free"
+ },
+ "lineup": [
+  11,
+  1,
+  4,
+  12,
+  2,
+  5,
+  6,
+  8,
+  15,
+  9,
+  14
+ ],
+ "tac": 1,
+ "teams": [
+  {
+   "n": "Hotham Bees",
+   "c1": "#f2c200",
+   "c2": "#111111",
+   "P": 3,
+   "G": 4,
+   "A": 3,
+   "Sp": 3,
+   "S": 0,
+   "U": 0,
+   "N": 0,
+   "str": 0,
+   "F": [
+    "S",
+    "N",
+    "N"
+   ]
+  },
+  {
+   "n": "Pilton Park",
+   "c1": "#5d4037",
+   "c2": "#f2c200",
+   "P": 1,
+   "G": 1,
+   "A": 6,
+   "Sp": 3,
+   "S": 0,
+   "U": 0,
+   "N": 0,
+   "str": 11.86,
+   "F": [
+    "N",
+    "U",
+    "N"
+   ]
+  },
+  {
+   "n": "Oakhurst Town",
+   "c1": "#9e9e9e",
+   "c2": "#111111",
+   "P": 6,
+   "G": 2,
+   "A": 3,
+   "Sp": 3,
+   "S": 0,
+   "U": 0,
+   "N": 0,
+   "str": 12.52,
+   "F": [
+    "N",
+    "S",
+    "S"
+   ]
+  },
+  {
+   "n": "Brindle Athletic",
+   "c1": "#6a3fa0",
+   "c2": "#f2f2f2",
+   "P": 7,
+   "G": 6,
+   "A": 1,
+   "Sp": 3,
+   "S": 0,
+   "U": 0,
+   "N": 0,
+   "str": 13.18,
+   "F": [
+    "S",
+    "U",
+    "S"
+   ]
+  },
+  {
+   "n": "Wexcombe Rovers",
+   "c1": "#1f5fbf",
+   "c2": "#f2c200",
+   "P": 3,
+   "G": 3,
+   "A": 4,
+   "Sp": 3,
+   "S": 0,
+   "U": 0,
+   "N": 0,
+   "str": 11.53,
+   "F": [
+    "N",
+    "N",
+    "S"
+   ]
+  },
+  {
+   "n": "Crossgate United",
+   "c1": "#2b59c3",
+   "c2": "#f2f2f2",
+   "P": 6,
+   "G": 4,
+   "A": 3,
+   "Sp": 3,
+   "S": 0,
+   "U": 0,
+   "N": 0,
+   "str": 12.19,
+   "F": [
+    "S",
+    "S",
+    "N"
+   ]
+  },
+  {
+   "n": "Stanbury Town",
+   "c1": "#e67e22",
+   "c2": "#111111",
+   "P": 9,
+   "G": 7,
+   "A": 1,
+   "Sp": 3,
+   "S": 0,
+   "U": 0,
+   "N": 0,
+   "str": 12.85,
+   "F": [
+    "S",
+    "S",
+    "S"
+   ]
+  },
+  {
+   "n": "Lowmoor Rovers",
+   "c1": "#111111",
+   "c2": "#d62d20",
+   "P": 0,
+   "G": 1,
+   "A": 7,
+   "Sp": 3,
+   "S": 0,
+   "U": 0,
+   "N": 0,
+   "str": 11.2,
+   "F": [
+    "N",
+    "N",
+    "N"
+   ]
+  },
+  {
+   "n": "Ashby Wanderers",
+   "c1": "#7a1f1f",
+   "c2": "#f2c200",
+   "P": 1,
+   "G": 3,
+   "A": 6,
+   "Sp": 3,
+   "S": 0,
+   "U": 0,
+   "N": 0,
+   "str": 11.86,
+   "F": [
+    "N",
+    "U",
+    "N"
+   ]
+  },
+  {
+   "n": "Harlow Borough",
+   "c1": "#c0392b",
+   "c2": "#f2f2f2",
+   "P": 7,
+   "G": 6,
+   "A": 3,
+   "Sp": 3,
+   "S": 0,
+   "U": 0,
+   "N": 0,
+   "str": 12.52,
+   "F": [
+    "S",
+    "U",
+    "S"
+   ]
+  }
+ ],
+ "log": [
+  "Week 4: wages, upkeep and sponsor money booked.",
+  "Defeat 0:2 vs Brindle Athletic · match rating 7.4",
+  "Oliver Hargreaves: Threat rises to 16.",
+  "Ben Nwosu: Threat rises to 12.",
+  "Sam Yardley: Defence rises to 14.",
+  "Sam Marsh: Defence rises to 17.",
+  "Reece Oduya: Defence rises to 11.",
+  "Callum Gallagher: Creativity rises to 16.",
+  "Week 3: wages, upkeep and sponsor money booked.",
+  "Defeat 1:0 vs Oakhurst Town · match rating 8.1",
+  "Week 2: wages, upkeep and sponsor money booked.",
+  "Trophy: Thrashing.",
+  "Trophy: First win.",
+  "Win 4:0 vs Pilton Park · match rating 10.0",
+  "Season tickets: 943 sold for £37,720."
+ ],
+ "fans": 56,
+ "moral": 56,
+ "me": [
+  -36,
+  -4
+ ],
+ "seen": {
+  "intro": 1
+ },
+ "events": 0,
+ "rec": {},
+ "season": 1,
+ "ss": 1,
+ "lvl": 5,
+ "hist": [],
+ "mgr": {
+  "name": "Alex Hartley",
+  "skin": "#e0ac83",
+  "hair": "#3a2a1c",
+  "hs": 0,
+  "be": 0,
+  "fit": 0,
+  "ex": 0
+ },
+ "arch": 0,
+ "tw": {
+  "w": 4,
+  "g": [
+   {
+    "k": "k",
+    "i": 1
+   },
+   {
+    "k": "d",
+    "i": 1
+   },
+   {
+    "k": "gym"
+   },
+   {
+    "k": "t",
+    "i": 1
+   },
+   {
+    "k": "c",
+    "i": 1
+   },
+   {
+    "k": "tac"
+   },
+   {
+    "k": "d",
+    "i": 1
+   },
+   {
+    "k": "k",
+    "i": 1
+   },
+   {
+    "k": "rec"
+   },
+   {
+    "k": "c",
+    "i": 1
+   },
+   {
+    "k": "t",
+    "i": 1
+   },
+   {
+    "k": "free"
+   },
+   {
+    "k": "set"
+   },
+   {
+    "k": "free"
+   },
+   {
+    "k": "free"
+   }
+  ],
+  "last": [
+   {
+    "k": "k",
+    "i": 1
+   },
+   {
+    "k": "d",
+    "i": 1
+   },
+   {
+    "k": "gym"
+   },
+   {
+    "k": "t",
+    "i": 1
+   },
+   {
+    "k": "c",
+    "i": 1
+   },
+   {
+    "k": "tac"
+   },
+   {
+    "k": "d",
+    "i": 1
+   },
+   {
+    "k": "k",
+    "i": 1
+   },
+   {
+    "k": "rec"
+   },
+   {
+    "k": "c",
+    "i": 1
+   },
+   {
+    "k": "t",
+    "i": 1
+   },
+   {
+    "k": "free"
+   },
+   {
+    "k": "set"
+   },
+   {
+    "k": "free"
+   },
+   {
+    "k": "free"
+   }
+  ],
+  "done": [],
+  "shape": [
+   {
+    "k": "k",
+    "i": 1
+   },
+   {
+    "k": "d",
+    "i": 1
+   },
+   {
+    "k": "gym"
+   },
+   {
+    "k": "t",
+    "i": 1
+   },
+   {
+    "k": "c",
+    "i": 1
+   },
+   {
+    "k": "tac"
+   },
+   {
+    "k": "d",
+    "i": 1
+   },
+   {
+    "k": "k",
+    "i": 1
+   },
+   {
+    "k": "rec"
+   },
+   {
+    "k": "c",
+    "i": 1
+   },
+   {
+    "k": "t",
+    "i": 1
+   },
+   {
+    "k": "free"
+   },
+   {
+    "k": "set"
+   },
+   {
+    "k": "free"
+   },
+   {
+    "k": "free"
+   }
+  ],
+  "bon": {
+   "md": 3,
+   "set": 1,
+   "tac": 1,
+   "vid": 0
+  }
+ },
+ "leisure": {
+  "tab": {
+   "pad": {},
+   "bb": {}
+  },
+  "bond": {},
+  "season": 1,
+  "champ": null,
+  "ac": {
+   "send": null,
+   "intel": 0,
+   "trial": [],
+   "openW": -99,
+   "focus": null,
+   "nid": 7000,
+   "last": null
+  },
+  "att": {
+   "wk": 4,
+   "m": {}
+  },
+  "simW": 3,
+  "wk": {
+   "week": 3,
+   "pad": [],
+   "bb": [],
+   "pts": {}
+  }
+ },
+ "rivals": {
+  "name": "Harlow Borough",
+  "season": 1,
+  "intro": 0,
+  "dw": 0,
+  "h2h": [],
+  "liveOpen": false,
+  "hist": []
+ },
+ "wonderkid": {
+  "last": 0,
+  "next": 5000,
+  "st": []
+ },
+ "kitWeek": 1,
+ "grounds": {
+  "pat": "stripes",
+  "h": 1,
+  "cond": 22.2,
+  "wear": 1,
+  "staff": {},
+  "jobs": {
+   "k": 0,
+   "n": 0
+  },
+  "water": -1,
+  "waterN": 0,
+  "feedW": -99,
+  "seedW": -99,
+  "rollD": -1,
+  "rain": true,
+  "freshW": -1,
+  "last": {
+   "d": -3,
+   "dry": false
+  }
+ },
+ "tm": {
+  "pool": [
+   {
+    "id": 2000,
+    "name": "Ollie Coates",
+    "pos": "GK",
+    "young": false,
+    "age": 33,
+    "char": "Sensitive",
+    "a": {
+     "k": 13,
+     "t": 8,
+     "d": 17,
+     "c": 11
+    },
+    "pot": 16,
+    "xp": {
+     "k": 0,
+     "t": 0,
+     "d": 0,
+     "c": 0
+    },
+    "heart": 3,
+    "fit": 100,
+    "last": 0,
+    "talked": -1,
+    "wish": -1,
+    "push": 0,
+    "skin": "#8d5a3b",
+    "hair": "#c9a060",
+    "hs": 1,
+    "nr": 0,
+    "club": "Fenwick Athletic",
+    "clv": 5,
+    "agent": {
+     "n": "Old Tommy Briggs",
+     "t": "friend"
+    },
+    "val": 26000,
+    "sal": 230,
+    "cy": 2,
+    "listed": true,
+    "need": 0.16744263202417642
+   },
+   {
+    "id": 2001,
+    "name": "Danny Marsh",
+    "pos": "DF",
+    "young": false,
+    "age": 27,
+    "char": "Joker",
+    "a": {
+     "k": 11,
+     "t": 15,
+     "d": 16,
+     "c": 12
+    },
+    "pot": 15,
+    "xp": {
+     "k": 0,
+     "t": 0,
+     "d": 0,
+     "c": 0
+    },
+    "heart": 3,
+    "fit": 100,
+    "last": 0,
+    "talked": -1,
+    "wish": -1,
+    "push": 0,
+    "skin": "#f1c9a5",
+    "hair": "#2a1c12",
+    "hs": 1,
+    "nr": 0,
+    "club": null,
+    "clv": 5,
+    "agent": {
+     "n": "Priya Shah",
+     "t": "fair"
+    },
+    "val": 42000,
+    "sal": 310,
+    "cy": 1,
+    "listed": false,
+    "need": 0.229672370175831
+   },
+   {
+    "id": 2003,
+    "name": "Alfie Ashworth",
+    "pos": "DF",
+    "young": false,
+    "age": 29,
+    "char": "Pro",
+    "a": {
+     "k": 14,
+     "t": 16,
+     "d": 14,
+     "c": 11
+    },
+    "pot": 16,
+    "xp": {
+     "k": 0,
+     "t": 0,
+     "d": 0,
+     "c": 0
+    },
+    "heart": 3,
+    "fit": 100,
+    "last": 0,
+    "talked": -1,
+    "wish": -1,
+    "push": 0,
+    "skin": "#5e3a24",
+    "hair": "#c9a060",
+    "hs": 1,
+    "nr": 0,
+    "club": "Ashby Wanderers",
+    "clv": 5,
+    "agent": {
+     "n": "Vic Tarrant",
+     "t": "shark"
+    },
+    "val": 33000,
+    "sal": 270,
+    "cy": 2,
+    "listed": false,
+    "need": 0.19235998832155018
+   },
+   {
+    "id": 2004,
+    "name": "Danny Pryce",
+    "pos": "DF",
+    "young": false,
+    "age": 20,
+    "char": "Ambitious",
+    "a": {
+     "k": 16,
+     "t": 18,
+     "d": 20,
+     "c": 14
+    },
+    "pot": 15,
+    "xp": {
+     "k": 0,
+     "t": 0,
+     "d": 0,
+     "c": 0
+    },
+    "heart": 3,
+    "fit": 100,
+    "last": 0,
+    "talked": -1,
+    "wish": -1,
+    "push": 0,
+    "skin": "#f1c9a5",
+    "hair": "#8a6038",
+    "hs": 1,
+    "nr": 0,
+    "club": "Greystone United",
+    "clv": 4,
+    "agent": {
+     "n": "Duke Marlow",
+     "t": "shark"
+    },
+    "val": 193000,
+    "sal": 1070,
+    "cy": 2,
+    "listed": false,
+    "need": 0.19822113916743547
+   },
+   {
+    "id": 2005,
+    "name": "Josh Oduya",
+    "pos": "MF",
+    "young": false,
+    "age": 25,
+    "char": "Sensitive",
+    "a": {
+     "k": 19,
+     "t": 11,
+     "d": 16,
+     "c": 11
+    },
+    "pot": 17,
+    "xp": {
+     "k": 0,
+     "t": 0,
+     "d": 0,
+     "c": 0
+    },
+    "heart": 3,
+    "fit": 100,
+    "last": 0,
+    "talked": -1,
+    "wish": -1,
+    "push": 0,
+    "skin": "#c68a62",
+    "hair": "#2a1c12",
+    "hs": 2,
+    "nr": 0,
+    "club": "Coldharbour Town",
+    "clv": 4,
+    "agent": {
+     "n": "Rex Calloway",
+     "t": "shark"
+    },
+    "val": 58000,
+    "sal": 390,
+    "cy": 1,
+    "listed": true,
+    "need": 0.10790613500867038
+   },
+   {
+    "id": 2006,
+    "name": "Kieran Pemberton",
+    "pos": "MF",
+    "young": false,
+    "age": 25,
+    "char": "Calm",
+    "a": {
+     "k": 16,
+     "t": 16,
+     "d": 14,
+     "c": 13
+    },
+    "pot": 16,
+    "xp": {
+     "k": 0,
+     "t": 0,
+     "d": 0,
+     "c": 0
+    },
+    "heart": 3,
+    "fit": 100,
+    "last": 0,
+    "talked": -1,
+    "wish": -1,
+    "push": 0,
+    "skin": "#5e3a24",
+    "hair": "#8a6038",
+    "hs": 2,
+    "nr": 0,
+    "club": "Shepley Dale",
+    "clv": 5,
+    "agent": {
+     "n": "Lena Vos",
+     "t": "fair"
+    },
+    "val": 66000,
+    "sal": 430,
+    "cy": 3,
+    "listed": false,
+    "need": 0.2649140606867149
+   },
+   {
+    "id": 2012,
+    "name": "Alfie Fletcher",
+    "pos": "DF",
+    "young": false,
+    "age": 29,
+    "char": "Sensitive",
+    "a": {
+     "k": 11,
+     "t": 12,
+     "d": 14,
+     "c": 10
+    },
+    "pot": 16,
+    "xp": {
+     "k": 0,
+     "t": 0,
+     "d": 0,
+     "c": 0
+    },
+    "heart": 3,
+    "fit": 100,
+    "last": 0,
+    "talked": -1,
+    "wish": -1,
+    "push": 0,
+    "skin": "#5e3a24",
+    "hair": "#c9a060",
+    "hs": 2,
+    "nr": 0,
+    "club": null,
+    "clv": 5,
+    "agent": {
+     "n": "Duke Marlow",
+     "t": "shark"
+    },
+    "val": 17000,
+    "sal": 190,
+    "cy": 3,
+    "listed": false,
+    "need": 0.030119876959361136
+   },
+   {
+    "id": 2013,
+    "name": "Harry Sutton",
+    "pos": "MF",
+    "young": false,
+    "age": 28,
+    "char": "Leader",
+    "a": {
+     "k": 17,
+     "t": 11,
+     "d": 11,
+     "c": 13
+    },
+    "pot": 18,
+    "xp": {
+     "k": 0,
+     "t": 0,
+     "d": 0,
+     "c": 0
+    },
+    "heart": 3,
+    "fit": 100,
+    "last": 0,
+    "talked": -1,
+    "wish": -1,
+    "push": 0,
+    "skin": "#f1c9a5",
+    "hair": "#8a6038",
+    "hs": 0,
+    "nr": 0,
+    "club": "Bramley Heath",
+    "clv": 4,
+    "agent": {
+     "n": "Mona Feld",
+     "t": "fair"
+    },
+    "val": 40000,
+    "sal": 300,
+    "cy": 3,
+    "listed": true,
+    "need": 0.1969479071907699
+   },
+   {
+    "id": 2016,
+    "name": "Ryan Tilley",
+    "pos": "GK",
+    "young": false,
+    "age": 20,
+    "char": "Pro",
+    "a": {
+     "k": 14,
+     "t": 7,
+     "d": 17,
+     "c": 11
+    },
+    "pot": 16,
+    "xp": {
+     "k": 0,
+     "t": 0,
+     "d": 0,
+     "c": 0
+    },
+    "heart": 3,
+    "fit": 100,
+    "last": 0,
+    "talked": -1,
+    "wish": -1,
+    "push": 0,
+    "skin": "#c68a62",
+    "hair": "#8a6038",
+    "hs": 2,
+    "nr": 0,
+    "club": "Lowmoor Rovers",
+    "clv": 5,
+    "agent": {
+     "n": "Mona Feld",
+     "t": "fair"
+    },
+    "val": 96000,
+    "sal": 580,
+    "cy": 3,
+    "listed": true,
+    "need": 0.1063241665251553
+   },
+   {
+    "id": 2017,
+    "name": "Jack Bentley",
+    "pos": "DF",
+    "young": false,
+    "age": 23,
+    "char": "Joker",
+    "a": {
+     "k": 14,
+     "t": 11,
+     "d": 14,
+     "c": 14
+    },
+    "pot": 16,
+    "xp": {
+     "k": 0,
+     "t": 0,
+     "d": 0,
+     "c": 0
+    },
+    "heart": 3,
+    "fit": 100,
+    "last": 0,
+    "talked": -1,
+    "wish": -1,
+    "push": 0,
+    "skin": "#e0ac83",
+    "hair": "#d9d0c0",
+    "hs": 1,
+    "nr": 0,
+    "club": "Kettlewell Vale",
+    "clv": 5,
+    "agent": {
+     "n": "Rex Calloway",
+     "t": "shark"
+    },
+    "val": 49000,
+    "sal": 350,
+    "cy": 3,
+    "listed": false,
+    "need": 0.023495399532839654
+   },
+   {
+    "id": 2018,
+    "name": "Kieran Haines",
+    "pos": "DF",
+    "young": false,
+    "age": 20,
+    "char": "Leader",
+    "a": {
+     "k": 12,
+     "t": 13,
+     "d": 15,
+     "c": 14
+    },
+    "pot": 15,
+    "xp": {
+     "k": 0,
+     "t": 0,
+     "d": 0,
+     "c": 0
+    },
+    "heart": 3,
+    "fit": 100,
+    "last": 0,
+    "talked": -1,
+    "wish": -1,
+    "push": 0,
+    "skin": "#8d5a3b",
+    "hair": "#c9a060",
+    "hs": 0,
+    "nr": 0,
+    "club": "Ashby Wanderers",
+    "clv": 5,
+    "agent": {
+     "n": "Vic Tarrant",
+     "t": "shark"
+    },
+    "val": 62000,
+    "sal": 410,
+    "cy": 2,
+    "listed": false,
+    "need": 0.05946444058790803
+   },
+   {
+    "id": 2019,
+    "name": "Alfie Walsh",
+    "pos": "DF",
+    "young": false,
+    "age": 33,
+    "char": "Sensitive",
+    "a": {
+     "k": 13,
+     "t": 11,
+     "d": 17,
+     "c": 10
+    },
+    "pot": 16,
+    "xp": {
+     "k": 0,
+     "t": 0,
+     "d": 0,
+     "c": 0
+    },
+    "heart": 3,
+    "fit": 100,
+    "last": 0,
+    "talked": -1,
+    "wish": -1,
+    "push": 0,
+    "skin": "#f6d7bd",
+    "hair": "#1a1a1a",
+    "hs": 0,
+    "nr": 0,
+    "club": "Pilton Park",
+    "clv": 5,
+    "agent": {
+     "n": "Priya Shah",
+     "t": "fair"
+    },
+    "val": 14000,
+    "sal": 170,
+    "cy": 2,
+    "listed": true,
+    "need": 0.09954092600382865
+   },
+   {
+    "id": 2020,
+    "name": "Harry Coates",
+    "pos": "DF",
+    "young": false,
+    "age": 28,
+    "char": "Ambitious",
+    "a": {
+     "k": 15,
+     "t": 14,
+     "d": 17,
+     "c": 14
+    },
+    "pot": 17,
+    "xp": {
+     "k": 0,
+     "t": 0,
+     "d": 0,
+     "c": 0
+    },
+    "heart": 3,
+    "fit": 100,
+    "last": 0,
+    "talked": -1,
+    "wish": -1,
+    "push": 0,
+    "skin": "#8d5a3b",
+    "hair": "#4a3020",
+    "hs": 3,
+    "nr": 0,
+    "club": "Millbrook Albion",
+    "clv": 5,
+    "agent": {
+     "n": "Rex Calloway",
+     "t": "shark"
+    },
+    "val": 75000,
+    "sal": 480,
+    "cy": 1,
+    "listed": false,
+    "need": 0.26049669818021354
+   },
+   {
+    "id": 2021,
+    "name": "Sam Marsh",
+    "pos": "MF",
+    "young": false,
+    "age": 27,
+    "char": "Joker",
+    "a": {
+     "k": 16,
+     "t": 13,
+     "d": 13,
+     "c": 16
+    },
+    "pot": 18,
+    "xp": {
+     "k": 0,
+     "t": 0,
+     "d": 0,
+     "c": 0
+    },
+    "heart": 3,
+    "fit": 100,
+    "last": 0,
+    "talked": -1,
+    "wish": -1,
+    "push": 0,
+    "skin": "#f1c9a5",
+    "hair": "#1a1a1a",
+    "hs": 3,
+    "nr": 0,
+    "club": null,
+    "clv": 5,
+    "agent": {
+     "n": "Mona Feld",
+     "t": "fair"
+    },
+    "val": 66000,
+    "sal": 430,
+    "cy": 1,
+    "listed": false,
+    "need": 0.28216081887949257
+   },
+   {
+    "id": 2022,
+    "name": "Ryan Yardley",
+    "pos": "MF",
+    "young": false,
+    "age": 22,
+    "char": "Leader",
+    "a": {
+     "k": 17,
+     "t": 11,
+     "d": 12,
+     "c": 11
+    },
+    "pot": 13,
+    "xp": {
+     "k": 0,
+     "t": 0,
+     "d": 0,
+     "c": 0
+    },
+    "heart": 3,
+    "fit": 100,
+    "last": 0,
+    "talked": -1,
+    "wish": -1,
+    "push": 0,
+    "skin": "#f1c9a5",
+    "hair": "#4a3020",
+    "hs": 1,
+    "nr": 0,
+    "club": "Millbrook Albion",
+    "clv": 5,
+    "agent": {
+     "n": "Priya Shah",
+     "t": "fair"
+    },
+    "val": 37000,
+    "sal": 290,
+    "cy": 1,
+    "listed": false,
+    "need": 0.046205515111796554
+   },
+   {
+    "id": 2024,
+    "name": "Charlie Pryce",
+    "pos": "MF",
+    "young": false,
+    "age": 28,
+    "char": "Calm",
+    "a": {
+     "k": 18,
+     "t": 12,
+     "d": 12,
+     "c": 15
+    },
+    "pot": 15,
+    "xp": {
+     "k": 0,
+     "t": 0,
+     "d": 0,
+     "c": 0
+    },
+    "heart": 3,
+    "fit": 100,
+    "last": 0,
+    "talked": -1,
+    "wish": -1,
+    "push": 0,
+    "skin": "#e0ac83",
+    "hair": "#4a3020",
+    "hs": 1,
+    "nr": 0,
+    "club": "Linwood Albion",
+    "clv": 4,
+    "agent": {
+     "n": "Sal Okafor",
+     "t": "friend"
+    },
+    "val": 54000,
+    "sal": 370,
+    "cy": 1,
+    "listed": false,
+    "need": 0.04129662006162107
+   },
+   {
+    "id": 2025,
+    "name": "Jamie Oduya",
+    "pos": "ST",
+    "young": false,
+    "age": 32,
+    "char": "Ambitious",
+    "a": {
+     "k": 13,
+     "t": 15,
+     "d": 13,
+     "c": 12
+    },
+    "pot": 14,
+    "xp": {
+     "k": 0,
+     "t": 0,
+     "d": 0,
+     "c": 0
+    },
+    "heart": 3,
+    "fit": 100,
+    "last": 0,
+    "talked": -1,
+    "wish": -1,
+    "push": 0,
+    "skin": "#f1c9a5",
+    "hair": "#d9d0c0",
+    "hs": 0,
+    "nr": 0,
+    "club": "Brindle Athletic",
+    "clv": 5,
+    "agent": {
+     "n": "Mona Feld",
+     "t": "fair"
+    },
+    "val": 15000,
+    "sal": 180,
+    "cy": 1,
+    "listed": false,
+    "need": 0.29250527622643857
+   },
+   {
+    "id": 2027,
+    "name": "Luke Quinn",
+    "pos": "GK",
+    "young": false,
+    "age": 33,
+    "char": "Leader",
+    "a": {
+     "k": 10,
+     "t": 7,
+     "d": 19,
+     "c": 13
+    },
+    "pot": 17,
+    "xp": {
+     "k": 0,
+     "t": 0,
+     "d": 0,
+     "c": 0
+    },
+    "heart": 3,
+    "fit": 100,
+    "last": 0,
+    "talked": -1,
+    "wish": -1,
+    "push": 0,
+    "skin": "#f6d7bd",
+    "hair": "#c9a060",
+    "hs": 2,
+    "nr": 0,
+    "club": "Stanbury Town",
+    "clv": 5,
+    "agent": {
+     "n": "Priya Shah",
+     "t": "fair"
+    },
+    "val": 30000,
+    "sal": 250,
+    "cy": 3,
+    "listed": true,
+    "need": 0.07746780572924762
+   },
+   {
+    "id": 2028,
+    "name": "Ryan Nwosu",
+    "pos": "DF",
+    "young": false,
+    "age": 25,
+    "char": "Joker",
+    "a": {
+     "k": 12,
+     "t": 12,
+     "d": 18,
+     "c": 14
+    },
+    "pot": 17,
+    "xp": {
+     "k": 0,
+     "t": 0,
+     "d": 0,
+     "c": 0
+    },
+    "heart": 3,
+    "fit": 100,
+    "last": 0,
+    "talked": -1,
+    "wish": -1,
+    "push": 0,
+    "skin": "#5e3a24",
+    "hair": "#c9a060",
+    "hs": 0,
+    "nr": 0,
+    "club": "Ashby Wanderers",
+    "clv": 5,
+    "agent": {
+     "n": "Mona Feld",
+     "t": "fair"
+    },
+    "val": 54000,
+    "sal": 370,
+    "cy": 2,
+    "listed": true,
+    "need": 0.1719022722914815
+   },
+   {
+    "id": 2030,
+    "name": "Oliver Rowntree",
+    "pos": "ST",
+    "young": false,
+    "age": 24,
+    "char": "Calm",
+    "a": {
+     "k": 14,
+     "t": 15,
+     "d": 16,
+     "c": 14
+    },
+    "pot": 16,
+    "xp": {
+     "k": 0,
+     "t": 0,
+     "d": 0,
+     "c": 0
+    },
+    "heart": 3,
+    "fit": 100,
+    "last": 0,
+    "talked": -1,
+    "wish": -1,
+    "push": 0,
+    "skin": "#e0ac83",
+    "hair": "#b5462a",
+    "hs": 0,
+    "nr": 0,
+    "club": "Ashby Wanderers",
+    "clv": 5,
+    "agent": {
+     "n": "Lena Vos",
+     "t": "fair"
+    },
+    "val": 66000,
+    "sal": 430,
+    "cy": 1,
+    "listed": true,
+    "need": 0.012530642026104032
+   },
+   {
+    "id": 2031,
+    "name": "Ben Whitmore",
+    "pos": "MF",
+    "young": false,
+    "age": 24,
+    "char": "Ambitious",
+    "a": {
+     "k": 17,
+     "t": 15,
+     "d": 11,
+     "c": 13
+    },
+    "pot": 15,
+    "xp": {
+     "k": 0,
+     "t": 0,
+     "d": 0,
+     "c": 0
+    },
+    "heart": 3,
+    "fit": 100,
+    "last": 0,
+    "talked": -1,
+    "wish": -1,
+    "push": 0,
+    "skin": "#e0ac83",
+    "hair": "#2a1c12",
+    "hs": 1,
+    "nr": 0,
+    "club": "Stanbury Town",
+    "clv": 5,
+    "agent": {
+     "n": "Lena Vos",
+     "t": "fair"
+    },
+    "val": 50000,
+    "sal": 350,
+    "cy": 3,
+    "listed": false,
+    "need": 0.04893538809847087
+   },
+   {
+    "id": 2034,
+    "name": "Alfie Hargreaves",
+    "pos": "DF",
+    "young": false,
+    "age": 20,
+    "char": "Ambitious",
+    "a": {
+     "k": 16,
+     "t": 12,
+     "d": 16,
+     "c": 16
+    },
+    "pot": 16,
+    "xp": {
+     "k": 0,
+     "t": 0,
+     "d": 0,
+     "c": 0
+    },
+    "heart": 3,
+    "fit": 100,
+    "last": 0,
+    "talked": -1,
+    "wish": -1,
+    "push": 0,
+    "skin": "#f1c9a5",
+    "hair": "#8a6038",
+    "hs": 1,
+    "nr": 0,
+    "club": "Kettlewell Vale",
+    "clv": 5,
+    "agent": {
+     "n": "Vic Tarrant",
+     "t": "shark"
+    },
+    "val": 104000,
+    "sal": 620,
+    "cy": 3,
+    "listed": false,
+    "need": 0.02314066858962178
+   },
+   {
+    "id": 2035,
+    "name": "Ryan Gallagher",
+    "pos": "DF",
+    "young": false,
+    "age": 31,
+    "char": "Calm",
+    "a": {
+     "k": 15,
+     "t": 15,
+     "d": 14,
+     "c": 13
+    },
+    "pot": 18,
+    "xp": {
+     "k": 0,
+     "t": 0,
+     "d": 0,
+     "c": 0
+    },
+    "heart": 3,
+    "fit": 100,
+    "last": 0,
+    "talked": -1,
+    "wish": -1,
+    "push": 0,
+    "skin": "#e0ac83",
+    "hair": "#1a1a1a",
+    "hs": 0,
+    "nr": 0,
+    "club": "Harlow Borough",
+    "clv": 5,
+    "agent": {
+     "n": "Old Tommy Briggs",
+     "t": "friend"
+    },
+    "val": 42000,
+    "sal": 310,
+    "cy": 2,
+    "listed": false,
+    "need": 0.296793816704303
+   },
+   {
+    "id": 2036,
+    "name": "Charlie Tilley",
+    "pos": "DF",
+    "young": false,
+    "age": 24,
+    "char": "Pro",
+    "a": {
+     "k": 15,
+     "t": 16,
+     "d": 18,
+     "c": 15
+    },
+    "pot": 17,
+    "xp": {
+     "k": 0,
+     "t": 0,
+     "d": 0,
+     "c": 0
+    },
+    "heart": 3,
+    "fit": 100,
+    "last": 0,
+    "talked": -1,
+    "wish": -1,
+    "push": 0,
+    "skin": "#8d5a3b",
+    "hair": "#c9a060",
+    "hs": 0,
+    "nr": 0,
+    "club": "Crossgate United",
+    "clv": 5,
+    "agent": {
+     "n": "Mona Feld",
+     "t": "fair"
+    },
+    "val": 103000,
+    "sal": 620,
+    "cy": 3,
+    "listed": false,
+    "need": 0.12942876198794692
+   },
+   {
+    "id": 2038,
+    "name": "Danny Haines",
+    "pos": "MF",
+    "young": false,
+    "age": 27,
+    "char": "Pro",
+    "a": {
+     "k": 15,
+     "t": 15,
+     "d": 15,
+     "c": 13
+    },
+    "pot": 17,
+    "xp": {
+     "k": 0,
+     "t": 0,
+     "d": 0,
+     "c": 0
+    },
+    "heart": 3,
+    "fit": 100,
+    "last": 0,
+    "talked": -1,
+    "wish": -1,
+    "push": 0,
+    "skin": "#e0ac83",
+    "hair": "#2a1c12",
+    "hs": 1,
+    "nr": 0,
+    "club": null,
+    "clv": 5,
+    "agent": {
+     "n": "Old Tommy Briggs",
+     "t": "friend"
+    },
+    "val": 63000,
+    "sal": 420,
+    "cy": 3,
+    "listed": false,
+    "need": 0.07626265310682356
+   },
+   {
+    "id": 2039,
+    "name": "Jamie Walsh",
+    "pos": "MF",
+    "young": false,
+    "age": 29,
+    "char": "Pro",
+    "a": {
+     "k": 14,
+     "t": 13,
+     "d": 13,
+     "c": 12
+    },
+    "pot": 18,
+    "xp": {
+     "k": 0,
+     "t": 0,
+     "d": 0,
+     "c": 0
+    },
+    "heart": 3,
+    "fit": 100,
+    "last": 0,
+    "talked": -1,
+    "wish": -1,
+    "push": 0,
+    "skin": "#f6d7bd",
+    "hair": "#8a6038",
+    "hs": 0,
+    "nr": 0,
+    "club": "Ashby Wanderers",
+    "clv": 5,
+    "agent": {
+     "n": "Lena Vos",
+     "t": "fair"
+    },
+    "val": 28000,
+    "sal": 240,
+    "cy": 2,
+    "listed": false,
+    "need": 0.28387419395148755
+   },
+   {
+    "id": 2040,
+    "name": "Josh Coates",
+    "pos": "MF",
+    "young": false,
+    "age": 18,
+    "char": "Joker",
+    "a": {
+     "k": 18,
+     "t": 16,
+     "d": 14,
+     "c": 12
+    },
+    "pot": 14,
+    "xp": {
+     "k": 0,
+     "t": 0,
+     "d": 0,
+     "c": 0
+    },
+    "heart": 3,
+    "fit": 100,
+    "last": 0,
+    "talked": -1,
+    "wish": -1,
+    "push": 0,
+    "skin": "#e0ac83",
+    "hair": "#2a1c12",
+    "hs": 3,
+    "nr": 0,
+    "club": "Crossgate United",
+    "clv": 5,
+    "agent": {
+     "n": "Mona Feld",
+     "t": "fair"
+    },
+    "val": 96000,
+    "sal": 580,
+    "cy": 2,
+    "listed": false,
+    "need": 0.17538197070825845
+   },
+   {
+    "id": 2042,
+    "name": "Ollie Yardley",
+    "pos": "ST",
+    "young": false,
+    "age": 29,
+    "char": "Joker",
+    "a": {
+     "k": 18,
+     "t": 19,
+     "d": 14,
+     "c": 14
+    },
+    "pot": 18,
+    "xp": {
+     "k": 0,
+     "t": 0,
+     "d": 0,
+     "c": 0
+    },
+    "heart": 3,
+    "fit": 100,
+    "last": 0,
+    "talked": -1,
+    "wish": -1,
+    "push": 0,
+    "skin": "#f6d7bd",
+    "hair": "#b5462a",
+    "hs": 0,
+    "nr": 0,
+    "club": null,
+    "clv": 4,
+    "agent": {
+     "n": "Rex Calloway",
+     "t": "shark"
+    },
+    "val": 81000,
+    "sal": 510,
+    "cy": 3,
+    "listed": false,
+    "need": 0.2923095502657816
+   },
+   {
+    "id": 2043,
+    "name": "Ben Ashworth",
+    "pos": "GK",
+    "young": false,
+    "age": 27,
+    "char": "Leader",
+    "a": {
+     "k": 12,
+     "t": 7,
+     "d": 15,
+     "c": 14
+    },
+    "pot": 13,
+    "xp": {
+     "k": 0,
+     "t": 0,
+     "d": 0,
+     "c": 0
+    },
+    "heart": 3,
+    "fit": 100,
+    "last": 0,
+    "talked": -1,
+    "wish": -1,
+    "push": 0,
+    "skin": "#c68a62",
+    "hair": "#d9d0c0",
+    "hs": 2,
+    "nr": 0,
+    "club": null,
+    "clv": 5,
+    "agent": {
+     "n": "Vic Tarrant",
+     "t": "shark"
+    },
+    "val": 50000,
+    "sal": 350,
+    "cy": 3,
+    "listed": false,
+    "need": 0.02990287374705076
+   },
+   {
+    "id": 2044,
+    "name": "Luke Pryce",
+    "pos": "DF",
+    "young": false,
+    "age": 27,
+    "char": "Ambitious",
+    "a": {
+     "k": 9,
+     "t": 14,
+     "d": 14,
+     "c": 10
+    },
+    "pot": 18,
+    "xp": {
+     "k": 0,
+     "t": 0,
+     "d": 0,
+     "c": 0
+    },
+    "heart": 3,
+    "fit": 100,
+    "last": 0,
+    "talked": -1,
+    "wish": -1,
+    "push": 0,
+    "skin": "#f6d7bd",
+    "hair": "#d9d0c0",
+    "hs": 1,
+    "nr": 0,
+    "club": "Shepley Dale",
+    "clv": 5,
+    "agent": {
+     "n": "Sal Okafor",
+     "t": "friend"
+    },
+    "val": 27000,
+    "sal": 240,
+    "cy": 1,
+    "listed": false,
+    "need": 0.28719720044173297
+   },
+   {
+    "id": 2045,
+    "name": "Luke Oduya",
+    "pos": "MF",
+    "young": false,
+    "age": 27,
+    "char": "Pro",
+    "a": {
+     "k": 14,
+     "t": 16,
+     "d": 16,
+     "c": 13
+    },
+    "pot": 15,
+    "xp": {
+     "k": 0,
+     "t": 0,
+     "d": 0,
+     "c": 0
+    },
+    "heart": 3,
+    "fit": 100,
+    "last": 0,
+    "talked": -1,
+    "wish": -1,
+    "push": 0,
+    "skin": "#f6d7bd",
+    "hair": "#2a1c12",
+    "hs": 1,
+    "nr": 0,
+    "club": "Pilton Park",
+    "clv": 5,
+    "agent": {
+     "n": "Duke Marlow",
+     "t": "shark"
+    },
+    "val": 64000,
+    "sal": 420,
+    "cy": 2,
+    "listed": true,
+    "need": 0.29121672122273595
+   },
+   {
+    "id": 2046,
+    "name": "Harry Pemberton",
+    "pos": "ST",
+    "young": false,
+    "age": 27,
+    "char": "Calm",
+    "a": {
+     "k": 9,
+     "t": 17,
+     "d": 9,
+     "c": 9
+    },
+    "pot": 15,
+    "xp": {
+     "k": 0,
+     "t": 0,
+     "d": 0,
+     "c": 0
+    },
+    "heart": 3,
+    "fit": 100,
+    "last": 0,
+    "talked": -1,
+    "wish": -1,
+    "push": 0,
+    "skin": "#5e3a24",
+    "hair": "#c9a060",
+    "hs": 2,
+    "nr": 0,
+    "club": null,
+    "clv": 5,
+    "agent": {
+     "n": "Mona Feld",
+     "t": "fair"
+    },
+    "val": 19000,
+    "sal": 200,
+    "cy": 1,
+    "listed": false,
+    "need": 0.10689632704015821
+   },
+   {
+    "id": 2047,
+    "name": "Charlie Quinn",
+    "pos": "MF",
+    "young": false,
+    "age": 29,
+    "char": "Joker",
+    "a": {
+     "k": 16,
+     "t": 16,
+     "d": 14,
+     "c": 13
+    },
+    "pot": 16,
+    "xp": {
+     "k": 0,
+     "t": 0,
+     "d": 0,
+     "c": 0
+    },
+    "heart": 3,
+    "fit": 100,
+    "last": 0,
+    "talked": -1,
+    "wish": -1,
+    "push": 0,
+    "skin": "#c68a62",
+    "hair": "#4a3020",
+    "hs": 0,
+    "nr": 0,
+    "club": "Coldharbour Town",
+    "clv": 4,
+    "agent": {
+     "n": "Duke Marlow",
+     "t": "shark"
+    },
+    "val": 46000,
+    "sal": 330,
+    "cy": 2,
+    "listed": false,
+    "need": 0.24645234101917593
+   },
+   {
+    "id": 2048,
+    "name": "Callum Nwosu",
+    "pos": "GK",
+    "young": false,
+    "age": 27,
+    "char": "Joker",
+    "a": {
+     "k": 12,
+     "t": 7,
+     "d": 19,
+     "c": 14
+    },
+    "pot": 17,
+    "xp": {
+     "k": 0,
+     "t": 0,
+     "d": 0,
+     "c": 0
+    },
+    "heart": 3,
+    "fit": 100,
+    "last": 0,
+    "talked": -1,
+    "wish": -1,
+    "push": 0,
+    "skin": "#c68a62",
+    "hair": "#2a1c12",
+    "hs": 1,
+    "nr": 0,
+    "club": null,
+    "clv": 5,
+    "agent": {
+     "n": "Duke Marlow",
+     "t": "shark"
+    },
+    "val": 95000,
+    "sal": 580,
+    "cy": 1,
+    "listed": false,
+    "need": 0.2610596270766109
+   }
+  ],
+  "neg": null,
+  "news": [
+   {
+    "w": 3,
+    "t": "Pilton Park could cash in on Tom Quinn this window.",
+    "k": "rumour"
+   },
+   {
+    "w": 3,
+    "t": "Harlow Borough could cash in on Alfie Marsh this window.",
+    "k": "rumour"
+   },
+   {
+    "w": 3,
+    "t": "Hollins Athletic are watching Callum Gallagher.",
+    "k": "rumour"
+   },
+   {
+    "w": 3,
+    "t": "Fenwick Athletic are watching Sam Yardley.",
+    "k": "rumour"
+   },
+   {
+    "w": 2,
+    "t": "Agent Mona Feld is shopping Jamie Oduya around Division Five.",
+    "k": "rumour"
+   },
+   {
+    "w": 2,
+    "t": "Stanbury Town could cash in on Luke Quinn this window.",
+    "k": "rumour"
+   },
+   {
+    "w": 2,
+    "t": "Bramley Heath are watching Oliver Hargreaves.",
+    "k": "rumour"
+   },
+   {
+    "w": 2,
+    "t": "Marsden Vale are watching Ollie Doyle.",
+    "k": "rumour"
+   },
+   {
+    "w": 1,
+    "t": "Scouts from bigger clubs were seen at Hotham Bees training. Luke Coates impressed.",
+    "k": "rumour"
+   },
+   {
+    "w": 1,
+    "t": "Scouts from bigger clubs were seen at Hotham Bees training. Ben Whitmore impressed.",
+    "k": "rumour"
+   },
+   {
+    "w": 1,
+    "t": "Thornbury Town are watching George Quinn.",
+    "k": "rumour"
+   },
+   {
+    "w": 1,
+    "t": "Shepley Dale are watching Sam Marsh.",
+    "k": "rumour"
+   },
+   {
+    "w": 1,
+    "t": "Hollins Athletic are watching Luke Coates.",
+    "k": "rumour"
+   }
+  ],
+  "short": [],
+  "bids": [
+   {
+    "id": 14,
+    "club": "Bramley Heath",
+    "lv": 4,
+    "amt": 32000
+   },
+   {
+    "id": 2,
+    "club": "Fenwick Athletic",
+    "lv": 5,
+    "amt": 34000
+   },
+   {
+    "id": 15,
+    "club": "Hollins Athletic",
+    "lv": 4,
+    "amt": 59000
+   }
+  ],
+  "nextId": 2049,
+  "gen": 0,
+  "capBase": 6870,
+  "capLv": 5
+ },
+ "kiosk": {
+  "p": {},
+  "q": 1,
+  "sp": [
+   "pie",
+   "tea",
+   "bap",
+   "cake",
+   "cof"
+  ],
+  "sel": 0,
+  "last": {
+   "wk": 3,
+   "vis": 640,
+   "rev": 2277,
+   "net": 1321
+  }
+ },
+ "matchday": {
+  "p": {},
+  "f": {},
+  "kids": 0,
+  "away": 0.06,
+  "st": {
+   "price": 40,
+   "hold": 1050,
+   "season": 1,
+   "wave": true,
+   "inc": 42000
+  },
+  "hist": [
+   {
+    "wk": 3,
+    "season": 1,
+    "opp": "Brindle Athletic",
+    "crowd": 4000,
+    "cap": 4000,
+    "hold": 954,
+    "gate": 18276,
+    "cat": 6468,
+    "tot": 24744,
+    "mood": 0,
+    "ph": 2.94,
+    "derby": false,
+    "res": "0:2",
+    "areas": {
+     "ter": [
+      3760,
+      3760
+     ],
+     "away": [
+      240,
+      240
+     ]
+    }
+   },
+   {
+    "wk": 1,
+    "season": 1,
+    "opp": "Pilton Park",
+    "crowd": 4000,
+    "cap": 4000,
+    "hold": 868,
+    "gate": 18792,
+    "cat": 6468,
+    "tot": 25260,
+    "mood": 0,
+    "ph": 2.94,
+    "derby": false,
+    "res": "4:0",
+    "areas": {
+     "ter": [
+      3760,
+      3760
+     ],
+     "away": [
+      240,
+      240
+     ]
+    }
+   }
+  ],
+  "catWeek": 0,
+  "last": {
+   "wk": 3,
+   "season": 1,
+   "opp": "Brindle Athletic",
+   "crowd": 4000,
+   "cap": 4000,
+   "hold": 954,
+   "gate": 18276,
+   "cat": 6468,
+   "tot": 24744,
+   "mood": 0,
+   "ph": 2.94,
+   "derby": false,
+   "res": "0:2",
+   "areas": {
+    "ter": [
+     3760,
+     3760
+    ],
+    "away": [
+     240,
+     240
+    ]
+   }
+  }
+ },
+ "commercial": {
+  "hosp": {
+   "lunch": {
+    "p": 0
+   },
+   "box": {
+    "p": 0
+   },
+   "seat": {
+    "p": 0
+   },
+   "cat": 1,
+   "sat": 60,
+   "last": null
+  },
+  "mood": {},
+  "inv": {},
+  "pend": {
+   "h": 0,
+   "s": 0
+  },
+  "net": "",
+  "mus": {
+   "ex": {},
+   "price": 6,
+   "tours": 0,
+   "school": 0,
+   "kits": [
+    {
+     "c1": "#f2c200",
+     "c2": "#111111",
+     "pat": "plain",
+     "s": 0
+    }
+   ],
+   "last": 0,
+   "found": 1924
+  },
+  "scr": {
+   "slots": 4,
+   "p": 0,
+   "mode": "replays",
+   "last": null
+  }
+ },
+ "bk": {
+  "st": {
+   "co": {
+    "n": "Brennan",
+    "full": "Assistant Coach Brennan",
+    "s": 2,
+    "core": 1,
+    "id": "co"
+   },
+   "physio": {
+    "n": "Dr. Lena Moll",
+    "full": "Dr. Lena Moll",
+    "s": 2,
+    "core": 1,
+    "id": "physio"
+   }
+  },
+  "bar": {
+   "p": 2,
+   "sp": "none"
+  },
+  "gym": {
+   "GK": "none",
+   "DF": "none",
+   "MF": "none",
+   "ST": "none"
+  },
+  "nut": "menu",
+  "ice": -1,
+  "offWk": 3,
+  "off": {
+   "fit": [
+    {
+     "id": "c3_1_0",
+     "n": "Freya Pembury",
+     "s": 4,
+     "w": 940,
+     "tr": "Ex-pro",
+     "look": {
+      "skin": "#e0ac83",
+      "hair": "#2a1c12",
+      "hs": 0,
+      "cap": 0,
+      "shirt": "#7fe0a0"
+     }
+    },
+    {
+     "id": "c3_1_1",
+     "n": "Rory Mbalu",
+     "s": 2,
+     "w": 470,
+     "tr": "Big network",
+     "look": {
+      "skin": "#8d5a3b",
+      "hair": "#d9d9d9",
+      "hs": 3,
+      "cap": 0,
+      "shirt": "#7fe0a0"
+     }
+    },
+    {
+     "id": "c3_1_2",
+     "n": "Freya Okonjo",
+     "s": 2,
+     "w": 420,
+     "tr": "Ex-pro",
+     "look": {
+      "skin": "#f1c9a5",
+      "hair": "#1a1a1a",
+      "hs": 0,
+      "cap": 0,
+      "shirt": "#7fe0a0"
+     }
+    }
+   ],
+   "gk": [
+    {
+     "id": "c3_2_0",
+     "n": "Callum Trent",
+     "s": 2,
+     "w": 270,
+     "tr": "Old school",
+     "look": {
+      "skin": "#f1c9a5",
+      "hair": "#d9d9d9",
+      "hs": 2,
+      "cap": 0,
+      "shirt": "#ffc43a"
+     }
+    },
+    {
+     "id": "c3_2_1",
+     "n": "Priya Duarte",
+     "s": 1,
+     "w": 170,
+     "tr": "Tough but fair",
+     "look": {
+      "skin": "#e0ac83",
+      "hair": "#4a3020",
+      "hs": 1,
+      "cap": 0,
+      "shirt": "#ffc43a"
+     }
+    },
+    {
+     "id": "c3_2_2",
+     "n": "Theo Trent",
+     "s": 2,
+     "w": 300,
+     "tr": "Players trust them",
+     "look": {
+      "skin": "#5e3a24",
+      "hair": "#d9d9d9",
+      "hs": 0,
+      "cap": 0,
+      "shirt": "#ffc43a"
+     }
+    }
+   ],
+   "an": [
+    {
+     "id": "c3_3_0",
+     "n": "Dev Brannigan",
+     "s": 1,
+     "w": 240,
+     "tr": "Young and hungry",
+     "look": {
+      "skin": "#5e3a24",
+      "hair": "#7a3b1e",
+      "hs": 0,
+      "cap": 0,
+      "shirt": "#c58bff"
+     }
+    },
+    {
+     "id": "c3_3_1",
+     "n": "Ada Okonjo",
+     "s": 3,
+     "w": 580,
+     "tr": "Calm voice",
+     "look": {
+      "skin": "#e0ac83",
+      "hair": "#d9b26a",
+      "hs": 0,
+      "cap": 0,
+      "shirt": "#c58bff"
+     }
+    },
+    {
+     "id": "c3_3_2",
+     "n": "Paula Sandoval",
+     "s": 3,
+     "w": 570,
+     "tr": "Calm voice",
+     "look": {
+      "skin": "#e0ac83",
+      "hair": "#4a3020",
+      "hs": 3,
+      "cap": 0,
+      "shirt": "#c58bff"
+     }
+    }
+   ],
+   "chef": [
+    {
+     "id": "c3_4_0",
+     "n": "Nadia Haverly",
+     "s": 3,
+     "w": 610,
+     "tr": "Workaholic",
+     "look": {
+      "skin": "#f1c9a5",
+      "hair": "#d9d9d9",
+      "hs": 3,
+      "cap": 0,
+      "shirt": "#ff9f43"
+     }
+    },
+    {
+     "id": "c3_4_1",
+     "n": "Gus Ashdown",
+     "s": 2,
+     "w": 400,
+     "tr": "Old school",
+     "look": {
+      "skin": "#5e3a24",
+      "hair": "#1a1a1a",
+      "hs": 3,
+      "cap": 1,
+      "shirt": "#ff9f43"
+     }
+    },
+    {
+     "id": "c3_4_2",
+     "n": "Theo Haverly",
+     "s": 1,
+     "w": 210,
+     "tr": "Tough but fair",
+     "look": {
+      "skin": "#e0ac83",
+      "hair": "#d9b26a",
+      "hs": 1,
+      "cap": 0,
+      "shirt": "#ff9f43"
+     }
+    }
+   ],
+   "sc": [
+    {
+     "id": "c3_6_0",
+     "n": "Wes Okonjo",
+     "s": 4,
+     "w": 710,
+     "tr": "Big network",
+     "look": {
+      "skin": "#e0ac83",
+      "hair": "#d9d9d9",
+      "hs": 3,
+      "cap": 0,
+      "shirt": "#21d07a"
+     }
+    },
+    {
+     "id": "c3_6_1",
+     "n": "Theo Haverly",
+     "s": 3,
+     "w": 510,
+     "tr": "Ex-academy",
+     "look": {
+      "skin": "#8d5a3b",
+      "hair": "#a0a0a0",
+      "hs": 3,
+      "cap": 0,
+      "shirt": "#21d07a"
+     }
+    },
+    {
+     "id": "c3_6_2",
+     "n": "Nadia Mbalu",
+     "s": 3,
+     "w": 590,
+     "tr": "Ex-pro",
+     "look": {
+      "skin": "#5e3a24",
+      "hair": "#a0a0a0",
+      "hs": 1,
+      "cap": 0,
+      "shirt": "#21d07a"
+     }
+    }
+   ],
+   "kit": [
+    {
+     "id": "c3_7_0",
+     "n": "Kofi Brannigan",
+     "s": 2,
+     "w": 220,
+     "tr": "Ex-academy",
+     "look": {
+      "skin": "#e0ac83",
+      "hair": "#d9d9d9",
+      "hs": 2,
+      "cap": 0,
+      "shirt": "#8e9792"
+     }
+    },
+    {
+     "id": "c3_7_1",
+     "n": "Tariq Varga",
+     "s": 2,
+     "w": 240,
+     "tr": "Workaholic",
+     "look": {
+      "skin": "#f1c9a5",
+      "hair": "#1a1a1a",
+      "hs": 3,
+      "cap": 0,
+      "shirt": "#8e9792"
+     }
+    }
+   ],
+   "doc": [
+    {
+     "id": "c3_8_0",
+     "n": "Callum Okonjo",
+     "s": 1,
+     "w": 360,
+     "tr": "Workaholic",
+     "look": {
+      "skin": "#8d5a3b",
+      "hair": "#a0a0a0",
+      "hs": 1,
+      "cap": 0,
+      "shirt": "#ff5d6c"
+     }
+    },
+    {
+     "id": "c3_8_1",
+     "n": "Paula Varga",
+     "s": 2,
+     "w": 510,
+     "tr": "Ex-pro",
+     "look": {
+      "skin": "#5e3a24",
+      "hair": "#7a3b1e",
+      "hs": 1,
+      "cap": 0,
+      "shirt": "#ff5d6c"
+     }
+    },
+    {
+     "id": "c3_8_2",
+     "n": "Dale Ashdown",
+     "s": 4,
+     "w": 1160,
+     "tr": "Big network",
+     "look": {
+      "skin": "#5e3a24",
+      "hair": "#a0a0a0",
+      "hs": 2,
+      "cap": 1,
+      "shirt": "#ff5d6c"
+     }
+    }
+   ],
+   "sec": [
+    {
+     "id": "c3_9_0",
+     "n": "Mei Varga",
+     "s": 2,
+     "w": 390,
+     "tr": "Loves data",
+     "look": {
+      "skin": "#c68a5e",
+      "hair": "#1a1a1a",
+      "hs": 1,
+      "cap": 0,
+      "shirt": "#7f9bff"
+     }
+    },
+    {
+     "id": "c3_9_1",
+     "n": "Dale Ostrova",
+     "s": 2,
+     "w": 420,
+     "tr": "Old school",
+     "look": {
+      "skin": "#e0ac83",
+      "hair": "#1a1a1a",
+      "hs": 2,
+      "cap": 0,
+      "shirt": "#7f9bff"
+     }
+    },
+    {
+     "id": "c3_9_2",
+     "n": "Freya Nyqvist",
+     "s": 4,
+     "w": 820,
+     "tr": "Young and hungry",
+     "look": {
+      "skin": "#5e3a24",
+      "hair": "#2a1c12",
+      "hs": 2,
+      "cap": 0,
+      "shirt": "#7f9bff"
+     }
+    }
+   ]
+  },
+  "menu": {
+   "auto": 0,
+   "d": [
+    "soup",
+    "pasta",
+    "salad",
+    "pie",
+    "pasta"
+   ]
+  },
+  "last": {
+   "txt": "Defeat 0:2 vs Brindle Athletic",
+   "opp": "Brindle Athletic",
+   "h": 0,
+   "a": 2,
+   "home": true,
+   "note": 7.4,
+   "xg": [
+    0.7596496080922908,
+    1.974657785693473
+   ],
+   "shots": [
+    4,
+    12
+   ],
+   "pa": [
+    103,
+    116
+   ],
+   "sh": {
+    "k": 86,
+    "t": 50,
+    "d": 139,
+    "c": 28
+   },
+   "top": [
+    {
+     "id": 9,
+     "n": "Ollie Doyle",
+     "pos": "ST",
+     "rt": 7.3
+    },
+    {
+     "id": 11,
+     "n": "Ben Whitmore",
+     "pos": "GK",
+     "rt": 7.2
+    },
+    {
+     "id": 5,
+     "n": "Reece Oduya",
+     "pos": "MF",
+     "rt": 6.8
+    }
+   ],
+   "rev": 0
+  }
+ },
+ "t2": {
+  "lv": 5,
+  "bud": 1,
+  "pl": [
+   {
+    "id": 5000,
+    "name": "Leah Coates",
+    "pos": "MF",
+    "young": false,
+    "age": 19,
+    "char": "Leader",
+    "a": {
+     "k": 14,
+     "t": 13,
+     "d": 14,
+     "c": 14
+    },
+    "pot": 14,
+    "xp": {
+     "k": 0,
+     "t": 0,
+     "d": 0,
+     "c": 0
+    },
+    "heart": 4,
+    "fit": 100,
+    "last": 0,
+    "talked": -1,
+    "wish": -1,
+    "push": 0,
+    "skin": "#8d5a3b",
+    "hair": "#d9d0c0",
+    "hs": 3,
+    "nr": 1,
+    "nm0": "Kieran Coates",
+    "hs0": 3,
+    "w": 1
+   },
+   {
+    "id": 5001,
+    "name": "Grace Marsh",
+    "pos": "ST",
+    "young": false,
+    "age": 23,
+    "char": "Calm",
+    "a": {
+     "k": 11,
+     "t": 13,
+     "d": 14,
+     "c": 11
+    },
+    "pot": 16,
+    "xp": {
+     "k": 0,
+     "t": 0,
+     "d": 0,
+     "c": 0
+    },
+    "heart": 4,
+    "fit": 100,
+    "last": 0,
+    "talked": -1,
+    "wish": 1,
+    "push": 0,
+    "skin": "#c68a62",
+    "hair": "#b5462a",
+    "hs": 1,
+    "nr": 2,
+    "nm0": "George Marsh",
+    "hs0": 1,
+    "w": 1,
+    "gl": 1
+   },
+   {
+    "id": 5002,
+    "name": "Hannah Yardley",
+    "pos": "ST",
+    "young": false,
+    "age": 20,
+    "char": "Sensitive",
+    "a": {
+     "k": 12,
+     "t": 18,
+     "d": 11,
+     "c": 11
+    },
+    "pot": 15,
+    "xp": {
+     "k": 0,
+     "t": 0,
+     "d": 0,
+     "c": 0
+    },
+    "heart": 3,
+    "fit": 100,
+    "last": 0,
+    "talked": -1,
+    "wish": -1,
+    "push": 0,
+    "skin": "#f6d7bd",
+    "hair": "#1a1a1a",
+    "hs": 2,
+    "nr": 4,
+    "nm0": "Kai Yardley",
+    "hs0": 1,
+    "w": 1
+   },
+   {
+    "id": 5003,
+    "name": "Megan Ashworth",
+    "pos": "GK",
+    "young": false,
+    "age": 19,
+    "char": "Ambitious",
+    "a": {
+     "k": 12,
+     "t": 10,
+     "d": 17,
+     "c": 11
+    },
+    "pot": 18,
+    "xp": {
+     "k": 0,
+     "t": 0,
+     "d": 0,
+     "c": 0
+    },
+    "heart": 3,
+    "fit": 100,
+    "last": 0,
+    "talked": -1,
+    "wish": -1,
+    "push": 0,
+    "skin": "#8d5a3b",
+    "hair": "#b5462a",
+    "hs": 0,
+    "nr": 5,
+    "nm0": "Ryan Ashworth",
+    "hs0": 1,
+    "w": 1
+   },
+   {
+    "id": 5004,
+    "name": "Grace Pryce",
+    "pos": "DF",
+    "young": false,
+    "age": 22,
+    "char": "Calm",
+    "a": {
+     "k": 14,
+     "t": 11,
+     "d": 15,
+     "c": 14
+    },
+    "pot": 18,
+    "xp": {
+     "k": 0,
+     "t": 0,
+     "d": 0,
+     "c": 0
+    },
+    "heart": 4,
+    "fit": 100,
+    "last": 0,
+    "talked": -1,
+    "wish": -1,
+    "push": 0,
+    "skin": "#e0ac83",
+    "hair": "#c9a060",
+    "hs": 0,
+    "nr": 3,
+    "nm0": "Harry Pryce",
+    "hs0": 3,
+    "w": 1
+   },
+   {
+    "id": 5005,
+    "name": "Beth Oduya",
+    "pos": "MF",
+    "young": false,
+    "age": 28,
+    "char": "Sensitive",
+    "a": {
+     "k": 17,
+     "t": 14,
+     "d": 11,
+     "c": 11
+    },
+    "pot": 17,
+    "xp": {
+     "k": 0,
+     "t": 0,
+     "d": 0,
+     "c": 0
+    },
+    "heart": 3,
+    "fit": 100,
+    "last": 0,
+    "talked": -1,
+    "wish": -1,
+    "push": 0,
+    "skin": "#f6d7bd",
+    "hair": "#8a6038",
+    "hs": 2,
+    "nr": 6,
+    "nm0": "Alfie Oduya",
+    "hs0": 2,
+    "w": 1
+   },
+   {
+    "id": 5006,
+    "name": "Freya Pemberton",
+    "pos": "ST",
+    "young": false,
+    "age": 22,
+    "char": "Joker",
+    "a": {
+     "k": 11,
+     "t": 17,
+     "d": 10,
+     "c": 10
+    },
+    "pot": 14,
+    "xp": {
+     "k": 0,
+     "t": 0,
+     "d": 0,
+     "c": 0
+    },
+    "heart": 4,
+    "fit": 100,
+    "last": 0,
+    "talked": -1,
+    "wish": -1,
+    "push": 0,
+    "skin": "#c68a62",
+    "hair": "#4a3020",
+    "hs": 1,
+    "nr": 8,
+    "nm0": "Harry Pemberton",
+    "hs0": 0,
+    "w": 1,
+    "gl": 1
+   },
+   {
+    "id": 5007,
+    "name": "Freya Quinn",
+    "pos": "MF",
+    "young": false,
+    "age": 20,
+    "char": "Calm",
+    "a": {
+     "k": 18,
+     "t": 11,
+     "d": 15,
+     "c": 11
+    },
+    "pot": 18,
+    "xp": {
+     "k": 0,
+     "t": 0,
+     "d": 0,
+     "c": 0
+    },
+    "heart": 3,
+    "fit": 100,
+    "last": 0,
+    "talked": -1,
+    "wish": -1,
+    "push": 0,
+    "skin": "#e0ac83",
+    "hair": "#8a6038",
+    "hs": 3,
+    "nr": 10,
+    "nm0": "Luke Quinn",
+    "hs0": 1,
+    "w": 1
+   },
+   {
+    "id": 5008,
+    "name": "Jess Nwosu",
+    "pos": "GK",
+    "young": false,
+    "age": 29,
+    "char": "Pro",
+    "a": {
+     "k": 10,
+     "t": 5,
+     "d": 19,
+     "c": 10
+    },
+    "pot": 15,
+    "xp": {
+     "k": 0,
+     "t": 0,
+     "d": 0,
+     "c": 0
+    },
+    "heart": 2,
+    "fit": 100,
+    "last": 0,
+    "talked": -1,
+    "wish": -1,
+    "push": 0,
+    "skin": "#c68a62",
+    "hair": "#b5462a",
+    "hs": 3,
+    "nr": 7,
+    "nm0": "Liam Nwosu",
+    "hs0": 3,
+    "w": 1
+   },
+   {
+    "id": 5009,
+    "name": "Amelia Doyle",
+    "pos": "DF",
+    "young": false,
+    "age": 27,
+    "char": "Leader",
+    "a": {
+     "k": 13,
+     "t": 13,
+     "d": 14,
+     "c": 10
+    },
+    "pot": 16,
+    "xp": {
+     "k": 0,
+     "t": 0,
+     "d": 0,
+     "c": 0
+    },
+    "heart": 5,
+    "fit": 100,
+    "last": 0,
+    "talked": -1,
+    "wish": -1,
+    "push": 0,
+    "skin": "#5e3a24",
+    "hair": "#d9d0c0",
+    "hs": 3,
+    "nr": 9,
+    "nm0": "Kai Doyle",
+    "hs0": 2,
+    "w": 1
+   },
+   {
+    "id": 5010,
+    "name": "Emma Rowntree",
+    "pos": "DF",
+    "young": false,
+    "age": 31,
+    "char": "Pro",
+    "a": {
+     "k": 14,
+     "t": 14,
+     "d": 15,
+     "c": 14
+    },
+    "pot": 12,
+    "xp": {
+     "k": 0,
+     "t": 0,
+     "d": 0,
+     "c": 0
+    },
+    "heart": 3,
+    "fit": 100,
+    "last": 0,
+    "talked": -1,
+    "wish": 1,
+    "push": 0,
+    "skin": "#8d5a3b",
+    "hair": "#c9a060",
+    "hs": 3,
+    "nr": 11,
+    "nm0": "Charlie Rowntree",
+    "hs0": 3,
+    "w": 1
+   },
+   {
+    "id": 5011,
+    "name": "Daisy Whitmore",
+    "pos": "DF",
+    "young": false,
+    "age": 28,
+    "char": "Ambitious",
+    "a": {
+     "k": 11,
+     "t": 12,
+     "d": 13,
+     "c": 14
+    },
+    "pot": 14,
+    "xp": {
+     "k": 0,
+     "t": 0,
+     "d": 0,
+     "c": 0
+    },
+    "heart": 2,
+    "fit": 100,
+    "last": 0,
+    "talked": -1,
+    "wish": 0,
+    "push": 0,
+    "skin": "#f6d7bd",
+    "hair": "#c9a060",
+    "hs": 3,
+    "nr": 12,
+    "nm0": "Ryan Whitmore",
+    "hs0": 2,
+    "w": 1
+   },
+   {
+    "id": 5012,
+    "name": "Beth Fletcher",
+    "pos": "DF",
+    "young": false,
+    "age": 24,
+    "char": "Leader",
+    "a": {
+     "k": 11,
+     "t": 13,
+     "d": 17,
+     "c": 11
+    },
+    "pot": 17,
+    "xp": {
+     "k": 0,
+     "t": 0,
+     "d": 0,
+     "c": 0
+    },
+    "heart": 5,
+    "fit": 100,
+    "last": 0,
+    "talked": -1,
+    "wish": 2,
+    "push": 0,
+    "skin": "#c68a62",
+    "hair": "#8a6038",
+    "hs": 3,
+    "nr": 15,
+    "nm0": "Kieran Fletcher",
+    "hs0": 2,
+    "w": 1
+   },
+   {
+    "id": 5013,
+    "name": "Amelia Sutton",
+    "pos": "MF",
+    "young": false,
+    "age": 22,
+    "char": "Joker",
+    "a": {
+     "k": 13,
+     "t": 11,
+     "d": 15,
+     "c": 14
+    },
+    "pot": 17,
+    "xp": {
+     "k": 0,
+     "t": 0,
+     "d": 0,
+     "c": 0
+    },
+    "heart": 5,
+    "fit": 100,
+    "last": 0,
+    "talked": -1,
+    "wish": -1,
+    "push": 0,
+    "skin": "#f1c9a5",
+    "hair": "#4a3020",
+    "hs": 2,
+    "nr": 14,
+    "nm0": "Danny Sutton",
+    "hs0": 2,
+    "w": 1
+   }
+  ],
+  "str": 11.97472980653312,
+  "teams": [
+   {
+    "n": "Pilton Park",
+    "str": 11.86,
+    "P": 1,
+    "Sp": 3,
+    "G": 0,
+    "A": 8
+   },
+   {
+    "n": "Redford City",
+    "str": 12.52,
+    "P": 7,
+    "Sp": 3,
+    "G": 8,
+    "A": 0
+   },
+   {
+    "n": "Oakhurst Town",
+    "str": 13.18,
+    "P": 9,
+    "Sp": 3,
+    "G": 10,
+    "A": 1
+   },
+   {
+    "n": "Lowmoor Rovers",
+    "str": 11.53,
+    "P": 0,
+    "Sp": 3,
+    "G": 1,
+    "A": 10
+   },
+   {
+    "n": "Harlow Borough",
+    "str": 12.19,
+    "P": 7,
+    "Sp": 3,
+    "G": 7,
+    "A": 2
+   },
+   {
+    "n": "Fenwick Athletic",
+    "str": 12.85,
+    "P": 5,
+    "Sp": 3,
+    "G": 6,
+    "A": 5
+   },
+   {
+    "n": "Kettlewell Vale",
+    "str": 11.2,
+    "P": 1,
+    "Sp": 3,
+    "G": 4,
+    "A": 9
+   },
+   {
+    "n": "Stanbury Town",
+    "str": 11.86,
+    "P": 4,
+    "Sp": 3,
+    "G": 4,
+    "A": 4
+   },
+   {
+    "n": "Millbrook Albion",
+    "str": 12.52,
+    "P": 4,
+    "Sp": 3,
+    "G": 4,
+    "A": 4
+   }
+  ],
+  "last": {
+   "h": 2,
+   "a": 1,
+   "o": "Kettlewell Vale",
+   "hm": false,
+   "sc": [
+    "Pemberton",
+    "Marsh"
+   ],
+   "pos": 7
+  },
+  "seen": 0,
+  "hist": [],
+  "g": [
+   1,
+   0,
+   2,
+   2,
+   3
+  ],
+  "wk": 3,
+  "ss": 1,
+  "me": {
+   "P": 3,
+   "Sp": 3,
+   "G": 2,
+   "A": 3
+  }
+ },
+ "med": {
+  "w": 3,
+  "cost": 0
+ },
+ "st": {
+  "g": {
+   "h": [
+    1,
+    0,
+    1,
+    4,
+    2
+   ],
+   "a": [
+    0,
+    0,
+    1,
+    0,
+    1
+   ],
+   "o": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "cs": 1,
+  "ws": 0,
+  "bws": 1,
+  "unb": 0,
+  "bunb": 1,
+  "bl": {
+   "h": 0,
+   "a": 2,
+   "o": "Brindle Athletic",
+   "s": 1
+  },
+  "cr": [
+   8000,
+   2,
+   4000
+  ],
+  "pen": [
+   0,
+   0
+  ],
+  "fk": [
+   0,
+   0
+  ],
+  "sv": [
+   0,
+   0
+  ],
+  "tr": 0,
+  "built": 0,
+  "buy": [
+   0,
+   0
+  ],
+  "sell": [
+   0,
+   0
+  ],
+  "nt": [
+   25.5,
+   3,
+   10
+  ],
+  "last": [
+   {
+    "s": 1,
+    "m": 3,
+    "h": 0,
+    "a": 2,
+    "o": "Brindle Athletic",
+    "hm": 1
+   },
+   {
+    "s": 1,
+    "m": 2,
+    "h": 0,
+    "a": 1,
+    "o": "Oakhurst Town",
+    "hm": 0
+   },
+   {
+    "s": 1,
+    "m": 1,
+    "h": 4,
+    "a": 0,
+    "o": "Pilton Park",
+    "hm": 1
+   }
+  ],
+  "rows": [],
+  "late": 0
+ },
+ "led": {
+  "1": {
+   "m0": 250000,
+   "inc": {
+    "Season tickets": 42000,
+    "Tickets": 37068,
+    "Kiosk": 6938,
+    "Catering": 12936,
+    "Women’s team gate": 550
+   },
+   "cost": {
+    "Wages": 20610,
+    "Kiosk supplies": 2913,
+    "Women’s team": 2100
+   },
+   "w0": 1
+  }
+ },
+ "lossRun": 2,
+ "ticketsWeek": 0,
+ "played": false,
+ "last": "Defeat 0:2 vs Brindle Athletic",
+ "promises": {
+  "p": {
+   "0": {
+    "h": [],
+    "run": 0,
+    "cool": 0,
+    "hard": 0,
+    "sad": 0
+   },
+   "1": {
+    "h": [],
+    "run": 0,
+    "cool": 0,
+    "hard": 0,
+    "sad": 0
+   },
+   "2": {
+    "h": [],
+    "run": 0,
+    "cool": 0,
+    "hard": 0,
+    "sad": 0
+   },
+   "3": {
+    "h": [],
+    "run": 0,
+    "cool": 0,
+    "hard": 0,
+    "sad": 0
+   },
+   "4": {
+    "h": [],
+    "run": 0,
+    "cool": 0,
+    "hard": 0,
+    "sad": 0
+   },
+   "5": {
+    "h": [],
+    "run": 0,
+    "cool": 0,
+    "hard": 0,
+    "sad": 0
+   },
+   "6": {
+    "h": [],
+    "run": 0,
+    "cool": 0,
+    "hard": 0,
+    "sad": 0
+   },
+   "7": {
+    "h": [],
+    "run": 0,
+    "cool": 0,
+    "hard": 0,
+    "sad": 0
+   },
+   "8": {
+    "h": [],
+    "run": 0,
+    "cool": 0,
+    "hard": 0,
+    "sad": 0
+   },
+   "9": {
+    "h": [],
+    "run": 0,
+    "cool": 0,
+    "hard": 0,
+    "sad": 0
+   },
+   "10": {
+    "h": [],
+    "run": 0,
+    "cool": 0,
+    "hard": 0,
+    "sad": 0
+   },
+   "11": {
+    "h": [],
+    "run": 0,
+    "cool": 0,
+    "hard": 0,
+    "sad": 0
+   },
+   "12": {
+    "h": [],
+    "run": 0,
+    "cool": 0,
+    "hard": 0,
+    "sad": 0
+   },
+   "13": {
+    "h": [],
+    "run": 0,
+    "cool": 0,
+    "hard": 0,
+    "sad": 0
+   },
+   "14": {
+    "h": [],
+    "run": 0,
+    "cool": 0,
+    "hard": 0,
+    "sad": 0
+   },
+   "15": {
+    "h": [],
+    "run": 0,
+    "cool": 0,
+    "hard": 0,
+    "sad": 0
+   }
+  },
+  "q": []
+ },
+ "trophies": {
+  "list": [
+   {
+    "id": "m_win1",
+    "kind": "mile",
+    "t": "First win",
+    "sub": "The first three points. The start of something.",
+    "s": 1,
+    "w": 1
+   },
+   {
+    "id": "m_thrash",
+    "kind": "mile",
+    "t": "Thrashing",
+    "sub": "Won a game by four goals or more.",
+    "s": 1,
+    "w": 1
+   }
+  ],
+  "hist": [],
+  "rec": {
+   "bigWin": {
+    "h": 4,
+    "a": 0,
+    "opp": "Pilton Park",
+    "s": 1,
+    "w": 1
+   },
+   "seasonGoals": {
+    "n": "Oliver Hargreaves",
+    "g": 2,
+    "s": 1
+   }
+  },
+  "car": {
+   "1": {
+    "n": "Sam Marsh",
+    "pos": "DF",
+    "apps": 3,
+    "sr": 16.9,
+    "good": 0,
+    "g": 0,
+    "from": 1,
+    "gone": 0,
+    "last": 1
+   },
+   "2": {
+    "n": "Sam Yardley",
+    "pos": "DF",
+    "apps": 3,
+    "sr": 17.5,
+    "good": 0,
+    "g": 0,
+    "from": 1,
+    "gone": 0,
+    "last": 1
+   },
+   "4": {
+    "n": "Reece Pryce",
+    "pos": "DF",
+    "apps": 3,
+    "sr": 17,
+    "good": 0,
+    "g": 0,
+    "from": 1,
+    "gone": 0,
+    "last": 1
+   },
+   "5": {
+    "n": "Reece Oduya",
+    "pos": "MF",
+    "apps": 3,
+    "sr": 21,
+    "good": 0,
+    "g": 0,
+    "from": 1,
+    "gone": 0,
+    "last": 1
+   },
+   "6": {
+    "n": "Kieran Pemberton",
+    "pos": "MF",
+    "apps": 3,
+    "sr": 22.3,
+    "good": 2,
+    "g": 1,
+    "from": 1,
+    "gone": 0,
+    "last": 1
+   },
+   "8": {
+    "n": "Ben Nwosu",
+    "pos": "MF",
+    "apps": 3,
+    "sr": 20.1,
+    "good": 1,
+    "g": 0,
+    "from": 1,
+    "gone": 0,
+    "last": 1
+   },
+   "9": {
+    "n": "Ollie Doyle",
+    "pos": "ST",
+    "apps": 3,
+    "sr": 20.1,
+    "good": 0,
+    "g": 1,
+    "from": 1,
+    "gone": 0,
+    "last": 1
+   },
+   "11": {
+    "n": "Ben Whitmore",
+    "pos": "GK",
+    "apps": 3,
+    "sr": 21.9,
+    "good": 1,
+    "g": 0,
+    "from": 1,
+    "gone": 0,
+    "last": 1
+   },
+   "12": {
+    "n": "Luke Fletcher",
+    "pos": "DF",
+    "apps": 3,
+    "sr": 18.2,
+    "good": 0,
+    "g": 0,
+    "from": 1,
+    "gone": 0,
+    "last": 1
+   },
+   "14": {
+    "n": "Oliver Hargreaves",
+    "pos": "ST",
+    "apps": 3,
+    "sr": 20,
+    "good": 1,
+    "g": 2,
+    "from": 1,
+    "gone": 0,
+    "last": 1
+   },
+   "15": {
+    "n": "Callum Gallagher",
+    "pos": "MF",
+    "apps": 3,
+    "sr": 18.7,
+    "good": 0,
+    "g": 0,
+    "from": 1,
+    "gone": 0,
+    "last": 1
+   }
+  },
+  "cur": {
+   "w": 1,
+   "d": 0,
+   "l": 2,
+   "gf": 4,
+   "ga": 3,
+   "g": {
+    "6": 1,
+    "9": 1,
+    "14": 2
+   },
+   "r": {
+    "1": [
+     16.9,
+     3,
+     "Sam Marsh"
+    ],
+    "2": [
+     17.5,
+     3,
+     "Sam Yardley"
+    ],
+    "4": [
+     17,
+     3,
+     "Reece Pryce"
+    ],
+    "5": [
+     21,
+     3,
+     "Reece Oduya"
+    ],
+    "6": [
+     22.3,
+     3,
+     "Kieran Pemberton"
+    ],
+    "8": [
+     20.1,
+     3,
+     "Ben Nwosu"
+    ],
+    "9": [
+     20.1,
+     3,
+     "Ollie Doyle"
+    ],
+    "11": [
+     21.9,
+     3,
+     "Ben Whitmore"
+    ],
+    "12": [
+     18.2,
+     3,
+     "Luke Fletcher"
+    ],
+    "14": [
+     20,
+     3,
+     "Oliver Hargreaves"
+    ],
+    "15": [
+     18.7,
+     3,
+     "Callum Gallagher"
+    ]
+   }
+  },
+  "wins": 1,
+  "unb": 0,
+  "cs": 0,
+  "games": 3,
+  "done": {}
+ },
+ "res": {
+  "s": 1,
+  "m": {
+   "1": [
+    4,
+    0
+   ],
+   "2": [
+    0,
+    1
+   ],
+   "3": [
+    0,
+    2
+   ]
+  }
+ },
+ "shop": {
+  "it": {},
+  "h": [],
+  "auto": true,
+  "feat": "home",
+  "drop": null,
+  "bz": 0,
+  "lastDrop": -10,
+  "mood": ""
+ },
+ "deadline": {
+  "done": {},
+  "win": null
+ },
+ "tvBoost": 0
+}

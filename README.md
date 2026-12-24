@@ -14,6 +14,13 @@ Open the GitHub Pages link in Safari or Chrome. Choose "Add to Home Screen". The
 
 The order of the parts is listed in `build.py`.
 
+## Test
+
+    npm ci
+    npm test
+
+The list of features and how each one is checked is in [docs/features](docs/features/README.md). Rules for changes are in [CLAUDE.md](CLAUDE.md).
+
 ## Third party
 
 - [three.js](https://threejs.org) r128, MIT License
