@@ -125,8 +125,10 @@ test('UI-18 the game stays paused under How to play opened from the menu', async
   // BUG: menuAct() opens How to play (and the title screen) 380 ms after closing the drawer.
   // The drawer animation ends later than that and drwSettled() sets PAUSE=false again.
   // The player can then also swipe the menu open on top of How to play.
+  // Real devices can end the animation before or after 380 ms. Force the late case.
   test.fail();
   await openMenu(game);
+  await game.ev(`drwSpring = () => setTimeout(() => { DRW.x = DRW.target; drwSettled() }, 900)`);
   await game.page.click('#drawer [data-gm="help"]');
   await game.waitFor(`!!HT && !MENU`);
   expect(await game.ev(`PAUSE`)).toBe(true);
