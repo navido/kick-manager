@@ -12,7 +12,18 @@ Open the GitHub Pages link in Safari or Chrome. Choose "Add to Home Screen". The
     pip install pillow
     python3 pwa/pwa.py        # writes pwa/dist (needs npm)
 
-The order of the parts is listed in `build.py`.
+The order of the parts is listed in `build.py`. The start screen is in `0_intro.html`.
+
+## Languages
+
+The game text in the source is English. `0_lang.js` translates it while the game runs. It uses the browser language first and English if there is no match. Players can change the language on the start screen and in the menu.
+
+To add a language:
+
+1. Copy `lang/de.json` to `lang/<code>.json` and translate the values. Keep `{0}`, `{0#one|many}` and `[men|women]`.
+2. Add one line with the code, name and flag to `KML.list` in `0_lang.js`.
+
+Text that is missing in a language file stays English.
 
 ## Third party
 
