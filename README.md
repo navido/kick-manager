@@ -14,6 +14,10 @@ Open the GitHub Pages link in Safari or Chrome. Choose "Add to Home Screen". The
 
 The order of the parts is listed in `build.py`.
 
+## Godot port
+
+The folder `godot/` holds a native port of the core game for Android, iOS and the browser. It does not have every feature yet. See `godot/README.md`.
+
 ## Third party
 
 - [three.js](https://threejs.org) r128, MIT License

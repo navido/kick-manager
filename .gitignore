@@ -3,3 +3,8 @@ __pycache__/
 pwa/.deps/
 pwa/dist/
 pwa/*.zip
+
+# Godot port
+godot/.godot/
+godot/build/
+godot/android/

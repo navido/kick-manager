@@ -1,0 +1,3683 @@
+{
+ "UP": {
+  "passwand": {
+   "tab": "training",
+   "n": "Passing station",
+   "cat": "k",
+   "where": "Training pitch",
+   "lv": [
+    [
+     "Rebounder row",
+     "Creativity training +25 %"
+    ],
+    [
+     "Passing cage 360",
+     "+50 %, key moment One-two"
+    ]
+   ],
+   "cost": [
+    {
+     "k": 90,
+     "m": 15000
+    },
+    {
+     "k": 260,
+     "m": 60000
+    }
+   ]
+  },
+  "torwand": {
+   "tab": "training",
+   "n": "Shooting station",
+   "cat": "t",
+   "where": "Training pitch",
+   "lv": [
+    [
+     "Shooting robot",
+     "Threat training +25 %"
+    ],
+    [
+     "Goalkeeper hologram",
+     "+50 %, key moment Chip"
+    ]
+   ],
+   "cost": [
+    {
+     "t": 90,
+     "m": 15000
+    },
+    {
+     "t": 260,
+     "m": 60000
+    }
+   ]
+  },
+  "dummies": {
+   "tab": "training",
+   "n": "Duel garden",
+   "cat": "d",
+   "where": "Training pitch",
+   "lv": [
+    [
+     "Blocking sled",
+     "Defence training +25 %"
+    ],
+    [
+     "Sensor vests",
+     "+50 %, opponents shoot worse"
+    ]
+   ],
+   "cost": [
+    {
+     "d": 90,
+     "m": 15000
+    },
+    {
+     "d": 260,
+     "m": 60000
+    }
+   ]
+  },
+  "lounge": {
+   "tab": "verein",
+   "n": "Team lounge",
+   "cat": "c",
+   "where": "Clubhouse",
+   "lv": [
+    [
+     "Beer garden",
+     "Chemistry training +25 %, mood +"
+    ],
+    [
+     "Lounge with table football",
+     "+50 %, talks count more"
+    ],
+    [
+     "Dressing room cinema",
+     "+100 %, chemistry never drops"
+    ]
+   ],
+   "cost": [
+    {
+     "c": 50,
+     "m": 8000
+    },
+    {
+     "c": 150,
+     "m": 30000
+    },
+    {
+     "c": 320,
+     "m": 80000
+    }
+   ]
+  },
+  "gym": {
+   "tab": "training",
+   "n": "Gym & wellness",
+   "cat": "d",
+   "where": "Dressing rooms",
+   "lv": [
+    [
+     "Weights room",
+     "Glass gym. Fitness +3 per day"
+    ],
+    [
+     "Physio floor",
+     "Second floor. Injuries heal faster"
+    ],
+    [
+     "Sauna",
+     "Fitness +6 per day"
+    ],
+    [
+     "Outdoor pool",
+     "Recovery +12 fitness"
+    ],
+    [
+     "Pool hall",
+     "Fitness +10 per day, fewer injuries"
+    ]
+   ],
+   "cost": [
+    {
+     "d": 60,
+     "m": 20000
+    },
+    {
+     "d": 140,
+     "m": 60000
+    },
+    {
+     "d": 240,
+     "m": 150000
+    },
+    {
+     "d": 360,
+     "m": 300000
+    },
+    {
+     "d": 520,
+     "m": 600000
+    }
+   ]
+  },
+  "clubhaus": {
+   "tab": "verein",
+   "n": "Clubhouse",
+   "cat": "c",
+   "where": "Clubhouse",
+   "lv": [
+    [
+     "Terrace",
+     "Beer terrace. +€3k per week"
+    ],
+    [
+     "Function room",
+     "Glass wing. Sponsor offers +15 %"
+    ],
+    [
+     "Second floor",
+     "Offices on top. +€7k per week"
+    ],
+    [
+     "Modern clubhouse",
+     "Glass atrium, roof terrace. +€12k per week, offers +30 %"
+    ]
+   ],
+   "cost": [
+    {
+     "c": 60,
+     "m": 25000
+    },
+    {
+     "c": 140,
+     "m": 80000
+    },
+    {
+     "c": 260,
+     "m": 200000
+    },
+    {
+     "c": 420,
+     "m": 500000
+    }
+   ]
+  },
+  "taktik": {
+   "tab": "x",
+   "n": "Tactics lab",
+   "cat": "k",
+   "where": "Clubhouse",
+   "lv": [
+    [
+     "Tactics lab",
+     "Every match rating +0.3."
+    ]
+   ],
+   "cost": [
+    {
+     "k": 300,
+     "t": 200,
+     "m": 150000
+    }
+   ]
+  },
+  "recov": {
+   "tab": "x",
+   "n": "Recovery centre",
+   "cat": "d",
+   "where": "Dressing rooms",
+   "lv": [
+    [
+     "Recovery centre",
+     "Fitness +8 per day."
+    ]
+   ],
+   "cost": [
+    {
+     "d": 400,
+     "c": 200,
+     "m": 800000
+    }
+   ]
+  },
+  "akademie": {
+   "tab": "x",
+   "n": "Youth academy",
+   "cat": "c",
+   "where": "Youth pitch",
+   "lv": [
+    [
+     "Youth academy",
+     "Youngsters learn twice as fast."
+    ]
+   ],
+   "cost": [
+    {
+     "c": 220,
+     "k": 120,
+     "m": 150000
+    }
+   ]
+  },
+  "derby": {
+   "tab": "x",
+   "n": "Derby day",
+   "cat": "c",
+   "where": "Stadium",
+   "lv": [
+    [
+     "Derby day",
+     "Fans +10 and media +10 at once."
+    ]
+   ],
+   "cost": [
+    {
+     "c": 300,
+     "m": 150000
+    }
+   ]
+  },
+  "icebath": {
+   "tab": "x",
+   "n": "Ice baths",
+   "cat": "d",
+   "where": "Dressing rooms",
+   "lv": [
+    [
+     "Ice baths",
+     "Injuries heal one day faster."
+    ]
+   ],
+   "cost": [
+    {
+     "d": 120,
+     "m": 40000
+    }
+   ]
+  },
+  "video": {
+   "tab": "x",
+   "n": "Video room",
+   "cat": "k",
+   "where": "Clubhouse",
+   "lv": [
+    [
+     "Video room",
+     "Every match rating +0.2."
+    ]
+   ],
+   "cost": [
+    {
+     "k": 260,
+     "t": 120,
+     "m": 120000
+    }
+   ]
+  },
+  "museum": {
+   "tab": "x",
+   "n": "Club museum",
+   "cat": "c",
+   "where": "Behind the clubhouse",
+   "lv": [
+    [
+     "Club museum",
+     "Fans +1 and media +1 every week."
+    ]
+   ],
+   "cost": [
+    {
+     "c": 240,
+     "m": 160000
+    }
+   ]
+  },
+  "fanzone": {
+   "tab": "x",
+   "n": "Fan zone",
+   "cat": "c",
+   "where": "Next to the tea hut",
+   "lv": [
+    [
+     "Fan zone",
+     "Food trucks and music. Fans +6, ticket money +20 %."
+    ]
+   ],
+   "cost": [
+    {
+     "c": 180,
+     "m": 90000
+    }
+   ]
+  },
+  "screen": {
+   "tab": "x",
+   "n": "Big screen",
+   "cat": "k",
+   "where": "Training pitch",
+   "lv": [
+    [
+     "Big screen",
+     "Sponsors pay 10 % more."
+    ]
+   ],
+   "cost": [
+    {
+     "k": 200,
+     "m": 180000
+    }
+   ]
+  },
+  "smallpitch": {
+   "tab": "x",
+   "n": "Small pitches",
+   "cat": "k",
+   "where": "North of the pitch",
+   "lv": [
+    [
+     "Two small pitches",
+     "Creativity and Chemistry training +15 %"
+    ],
+    [
+     "3G cages with lights",
+     "+30 %, small games all year"
+    ]
+   ],
+   "cost": [
+    {
+     "k": 120,
+     "c": 60,
+     "m": 60000
+    },
+    {
+     "k": 260,
+     "c": 140,
+     "m": 160000
+    }
+   ]
+  },
+  "padel": {
+   "tab": "x",
+   "n": "Padel court",
+   "cat": "c",
+   "where": "North of the pitch",
+   "lv": [
+    [
+     "Padel court",
+     "Players play in the evening. Chemistry +5 and morale +1 every week."
+    ]
+   ],
+   "cost": [
+    {
+     "c": 110,
+     "m": 70000
+    }
+   ]
+  },
+  "bball": {
+   "tab": "x",
+   "n": "Basketball court",
+   "cat": "c",
+   "where": "North of the pitch",
+   "lv": [
+    [
+     "Basketball court",
+     "Players play in the evening. Chemistry +5 and morale +1 every week."
+    ]
+   ],
+   "cost": [
+    {
+     "c": 90,
+     "m": 50000
+    }
+   ]
+  },
+  "secret": {
+   "tab": "x",
+   "n": "Closed pitch",
+   "cat": "t",
+   "where": "Behind the car park",
+   "lv": [
+    [
+     "Curtained pitch",
+     "Secret sessions, no press. Every match rating +0.25."
+    ]
+   ],
+   "cost": [
+    {
+     "t": 220,
+     "d": 120,
+     "m": 140000
+    }
+   ]
+  },
+  "st_main": {
+   "tab": "x",
+   "n": "Main stand",
+   "cat": "c",
+   "where": "Stadium",
+   "lv": [
+    [
+     "Seated main stand",
+     "+3,500 seats"
+    ],
+    [
+     "Two tiers with boxes",
+     "+5,500 seats, VIP boxes, sponsors +10 %"
+    ]
+   ],
+   "cost": [
+    {
+     "c": 120,
+     "m": 250000
+    },
+    {
+     "c": 320,
+     "m": 1200000
+    }
+   ]
+  },
+  "st_back": {
+   "tab": "x",
+   "n": "Back stand",
+   "cat": "c",
+   "where": "Stadium",
+   "lv": [
+    [
+     "Seated back stand",
+     "+3,000 seats"
+    ],
+    [
+     "Two tiers",
+     "+5,500 seats"
+    ]
+   ],
+   "cost": [
+    {
+     "c": 100,
+     "m": 200000
+    },
+    {
+     "c": 280,
+     "m": 900000
+    }
+   ]
+  },
+  "st_west": {
+   "tab": "x",
+   "n": "West end",
+   "cat": "c",
+   "where": "Stadium",
+   "lv": [
+    [
+     "Seated west end",
+     "+4,000 seats"
+    ]
+   ],
+   "cost": [
+    {
+     "c": 110,
+     "m": 240000
+    }
+   ]
+  },
+  "st_wall": {
+   "tab": "x",
+   "n": "East end",
+   "cat": "c",
+   "where": "Stadium",
+   "lv": [
+    [
+     "Big terrace",
+     "+7,500 standing places"
+    ],
+    [
+     "The Wall",
+     "One giant steep stand, +15,500 places. Home games +0.3 rating."
+    ]
+   ],
+   "cost": [
+    {
+     "c": 160,
+     "m": 300000
+    },
+    {
+     "c": 420,
+     "m": 1800000
+    }
+   ]
+  },
+  "stadlights": {
+   "tab": "x",
+   "n": "Stadium lights",
+   "cat": "t",
+   "where": "Stadium",
+   "lv": [
+    [
+     "Floodlight towers",
+     "Evening kick-offs, fans +2"
+    ]
+   ],
+   "cost": [
+    {
+     "t": 80,
+     "m": 120000
+    }
+   ]
+  },
+  "corners": {
+   "tab": "x",
+   "n": "Corner stands",
+   "cat": "c",
+   "where": "Stadium",
+   "lv": [
+    [
+     "Closed corners",
+     "+6,000 seats, louder ground"
+    ]
+   ],
+   "cost": [
+    {
+     "c": 260,
+     "m": 1100000
+    }
+   ]
+  },
+  "roof": {
+   "tab": "x",
+   "n": "Roof",
+   "cat": "c",
+   "where": "Stadium",
+   "lv": [
+    [
+     "Roof with pylons",
+     "Full roof on yellow masts. Home games +0.2 rating, fans +5."
+    ]
+   ],
+   "cost": [
+    {
+     "c": 380,
+     "m": 2600000
+    }
+   ]
+  },
+  "rasen": {
+   "tab": "training",
+   "n": "Pitch",
+   "cat": "d",
+   "where": "Groundsman",
+   "lv": [
+    [
+     "Mown grass",
+     "All training +10 %"
+    ],
+    [
+     "Pro pitch",
+     "+20 %, fewer injuries"
+    ],
+    [
+     "Hybrid pitch",
+     "+35 %"
+    ]
+   ],
+   "cost": [
+    {
+     "d": 40,
+     "k": 40,
+     "m": 10000
+    },
+    {
+     "d": 110,
+     "k": 110,
+     "m": 40000
+    },
+    {
+     "d": 240,
+     "k": 240,
+     "m": 100000
+    }
+   ]
+  },
+  "flutlicht": {
+   "tab": "training",
+   "n": "Floodlights",
+   "cat": "t",
+   "where": "Training pitch",
+   "lv": [
+    [
+     "Floodlights",
+     "Training in the evening too"
+    ]
+   ],
+   "cost": [
+    {
+     "t": 100,
+     "k": 80,
+     "m": 45000
+    }
+   ]
+  },
+  "jugend": {
+   "tab": "verein",
+   "n": "Youth pitch",
+   "cat": "c",
+   "where": "Groundsman",
+   "lv": [
+    [
+     "Youth pitch",
+     "Youngsters train along"
+    ]
+   ],
+   "cost": [
+    {
+     "c": 120,
+     "k": 80,
+     "m": 60000
+    }
+   ]
+  },
+  "bus": {
+   "tab": "verein",
+   "n": "Team bus",
+   "cat": "c",
+   "where": "Car park",
+   "lv": [
+    [
+     "Coach",
+     "Fresher away"
+    ],
+    [
+     "Luxury coach",
+     "Away +morale, club livery"
+    ]
+   ],
+   "cost": [
+    {
+     "c": 100,
+     "m": 90000
+    },
+    {
+     "c": 260,
+     "m": 240000
+    }
+   ]
+  },
+  "fanshop": {
+   "tab": "fans",
+   "n": "Club shop",
+   "cat": "c",
+   "where": "next to the kiosk",
+   "lv": [
+    [
+     "Merch stall",
+     "Sell shirts"
+    ],
+    [
+     "Club shop",
+     "double sales"
+    ],
+    [
+     "Megastore",
+     "triple sales"
+    ]
+   ],
+   "cost": [
+    {
+     "c": 40,
+     "m": 20000
+    },
+    {
+     "c": 140,
+     "m": 80000
+    },
+    {
+     "c": 300,
+     "m": 250000
+    }
+   ]
+  },
+  "fanclub": {
+   "tab": "fans",
+   "n": "Supporters club",
+   "cat": "c",
+   "where": "behind the groundsman",
+   "lv": [
+    [
+     "Club pub",
+     "Fan events, fans +"
+    ],
+    [
+     "Supporters club",
+     "Tifos at home games"
+    ]
+   ],
+   "cost": [
+    {
+     "c": 70,
+     "m": 30000
+    },
+    {
+     "c": 220,
+     "m": 100000
+    }
+   ]
+  },
+  "marketing": {
+   "tab": "medien",
+   "n": "Marketing office",
+   "cat": "k",
+   "where": "next to the clubhouse",
+   "lv": [
+    [
+     "One desk",
+     "Social Media"
+    ],
+    [
+     "Agency",
+     "Posters and radio"
+    ],
+    [
+     "Media department",
+     "TV ad, campaigns −25 %"
+    ]
+   ],
+   "cost": [
+    {
+     "k": 50,
+     "m": 15000
+    },
+    {
+     "k": 150,
+     "m": 60000
+    },
+    {
+     "k": 300,
+     "m": 180000
+    }
+   ]
+  },
+  "presse": {
+   "tab": "medien",
+   "n": "Press area",
+   "cat": "t",
+   "where": "next to the dressing rooms",
+   "lv": [
+    [
+     "Press cabin",
+     "Interviews"
+    ],
+    [
+     "Media centre",
+     "Exclusive stories"
+    ]
+   ],
+   "cost": [
+    {
+     "t": 60,
+     "m": 25000
+    },
+    {
+     "t": 200,
+     "m": 120000
+    }
+   ]
+  },
+  "banden": {
+   "tab": "sponsor",
+   "n": "Pitchside boards",
+   "cat": "k",
+   "where": "Training pitch",
+   "lv": [
+    [
+     "4 boards",
+     "4 ad slots"
+    ],
+    [
+     "8 boards",
+     "8 ad slots"
+    ],
+    [
+     "LED boards",
+     "12 slots, double price"
+    ]
+   ],
+   "cost": [
+    {
+     "k": 40,
+     "m": 10000
+    },
+    {
+     "k": 120,
+     "m": 40000
+    },
+    {
+     "k": 260,
+     "m": 150000
+    }
+   ]
+  },
+  "slounge": {
+   "tab": "sponsor",
+   "n": "Sponsor lounge",
+   "cat": "c",
+   "where": "behind the clubhouse",
+   "lv": [
+    [
+     "Lounge",
+     "Offers +30 %"
+    ],
+    [
+     "Business club",
+     "+70 %, stadium naming rights"
+    ]
+   ],
+   "cost": [
+    {
+     "c": 90,
+     "m": 50000
+    },
+    {
+     "c": 260,
+     "m": 200000
+    }
+   ]
+  },
+  "tribuene": {
+   "tab": "fans",
+   "n": "Training stand",
+   "cat": "c",
+   "where": "Training pitch",
+   "lv": [
+    [
+     "Wooden stand",
+     "Fans watch, chemistry +"
+    ],
+    [
+     "Covered stand",
+     "More fans, sponsors come"
+    ]
+   ],
+   "cost": [
+    {
+     "c": 80,
+     "m": 20000
+    },
+    {
+     "c": 200,
+     "m": 70000
+    }
+   ]
+  }
+ },
+ "FIRST": [
+  "Harry",
+  "Jack",
+  "Oliver",
+  "Charlie",
+  "George",
+  "Alfie",
+  "Callum",
+  "Ryan",
+  "Jamie",
+  "Kieran",
+  "Danny",
+  "Luke",
+  "Tom",
+  "Josh",
+  "Liam",
+  "Ben",
+  "Sam",
+  "Reece",
+  "Kai",
+  "Ollie"
+ ],
+ "LAST": [
+  "Whitmore",
+  "Hargreaves",
+  "Bentley",
+  "Coates",
+  "Ashworth",
+  "Pemberton",
+  "Doyle",
+  "Fletcher",
+  "Gallagher",
+  "Haines",
+  "Marsh",
+  "Pryce",
+  "Quinn",
+  "Rowntree",
+  "Sutton",
+  "Tilley",
+  "Walsh",
+  "Yardley",
+  "Oduya",
+  "Nwosu"
+ ],
+ "SKIN": [
+  "#f1c9a5",
+  "#e0ac83",
+  "#c68a62",
+  "#8d5a3b",
+  "#f6d7bd",
+  "#5e3a24"
+ ],
+ "HAIR": [
+  "#2a1c12",
+  "#4a3020",
+  "#8a6038",
+  "#c9a060",
+  "#1a1a1a",
+  "#b5462a",
+  "#d9d0c0"
+ ],
+ "POSL": [
+  "GK",
+  "DF",
+  "DF",
+  "DF",
+  "DF",
+  "MF",
+  "MF",
+  "MF",
+  "MF",
+  "ST",
+  "ST",
+  "GK",
+  "DF",
+  "MF",
+  "ST",
+  "MF"
+ ],
+ "CHAR": [
+  "Leader",
+  "Joker",
+  "Calm",
+  "Ambitious",
+  "Sensitive",
+  "Pro"
+ ],
+ "OPP": [
+  [
+   "Fenwick Athletic",
+   "#6a3fa0",
+   "#f2f2f2"
+  ],
+  [
+   "Lowmoor Rovers",
+   "#1f5fbf",
+   "#f2c200"
+  ],
+  [
+   "Stanbury Town",
+   "#1e8c45",
+   "#f2f2f2"
+  ],
+  [
+   "Crossgate United",
+   "#111111",
+   "#d62d20"
+  ],
+  [
+   "Ashby Wanderers",
+   "#e67e22",
+   "#111111"
+  ],
+  [
+   "Kettlewell Vale",
+   "#2b59c3",
+   "#f2f2f2"
+  ],
+  [
+   "Harlow Borough",
+   "#7a1f1f",
+   "#f2c200"
+  ],
+  [
+   "Millbrook Albion",
+   "#2c2c2c",
+   "#f2f2f2"
+  ],
+  [
+   "Redford City",
+   "#c0392b",
+   "#f2f2f2"
+  ]
+ ],
+ "LEAGUES": {
+  "1": [
+   "Royal Ashford",
+   "Albion Crown",
+   "Kingsway City",
+   "Northbridge United",
+   "Thamesmead Athletic",
+   "Hollowmere Vale",
+   "Grand Union",
+   "Belgrave City",
+   "Sovereign Rovers",
+   "Regent Athletic",
+   "Crownhill United",
+   "Marlowe Park",
+   "Saint Aldric"
+  ],
+  "2": [
+   "Port Ellery",
+   "Ironbridge City",
+   "Dunmore United",
+   "Calder Rovers",
+   "Southmead Athletic",
+   "Kingsholme",
+   "Harrowgate City",
+   "Lyndon Albion",
+   "Westbury Town",
+   "Eastfield United",
+   "Redcliffe Borough",
+   "Merrow Vale",
+   "Greenhithe Athletic"
+  ],
+  "3": [
+   "Northgate City",
+   "Westholm United",
+   "Kingsferry Town",
+   "Hartcliffe Athletic",
+   "Abbotsford Rovers",
+   "Carrow Vale",
+   "Stonebridge Albion",
+   "Fairhaven City",
+   "Mortlake Borough",
+   "Blackwater Town",
+   "Highcross United",
+   "Wendham Athletic",
+   "Silverdale"
+  ],
+  "4": [
+   "Thornbury Town",
+   "Castlebridge",
+   "Hollins Athletic",
+   "Marsden Vale",
+   "Elmstead United",
+   "Ravensworth",
+   "Coldharbour Town",
+   "Penford Rovers",
+   "Ashwick Borough",
+   "Saltmarsh City",
+   "Linwood Albion",
+   "Greystone United",
+   "Bramley Heath"
+  ],
+  "5": [
+   "Fenwick Athletic",
+   "Lowmoor Rovers",
+   "Stanbury Town",
+   "Crossgate United",
+   "Ashby Wanderers",
+   "Kettlewell Vale",
+   "Harlow Borough",
+   "Millbrook Albion",
+   "Redford City",
+   "Pilton Park",
+   "Oakhurst Town",
+   "Brindle Athletic",
+   "Wexcombe Rovers",
+   "Shepley Dale"
+  ]
+ },
+ "TCOLS": [
+  [
+   "#6a3fa0",
+   "#f2f2f2"
+  ],
+  [
+   "#1f5fbf",
+   "#f2c200"
+  ],
+  [
+   "#1e8c45",
+   "#f2f2f2"
+  ],
+  [
+   "#111111",
+   "#d62d20"
+  ],
+  [
+   "#e67e22",
+   "#111111"
+  ],
+  [
+   "#2b59c3",
+   "#f2f2f2"
+  ],
+  [
+   "#7a1f1f",
+   "#f2c200"
+  ],
+  [
+   "#2c2c2c",
+   "#f2f2f2"
+  ],
+  [
+   "#c0392b",
+   "#f2f2f2"
+  ],
+  [
+   "#00838f",
+   "#f2f2f2"
+  ],
+  [
+   "#f2c200",
+   "#1d2a5a"
+  ],
+  [
+   "#5d4037",
+   "#f2c200"
+  ],
+  [
+   "#9e9e9e",
+   "#111111"
+  ]
+ ],
+ "FORMS": {
+  "4-4-2": [
+   [
+    0.05,
+    0.5
+   ],
+   [
+    0.22,
+    0.14
+   ],
+   [
+    0.2,
+    0.38
+   ],
+   [
+    0.2,
+    0.62
+   ],
+   [
+    0.22,
+    0.86
+   ],
+   [
+    0.42,
+    0.16
+   ],
+   [
+    0.4,
+    0.4
+   ],
+   [
+    0.4,
+    0.6
+   ],
+   [
+    0.42,
+    0.84
+   ],
+   [
+    0.62,
+    0.36
+   ],
+   [
+    0.62,
+    0.64
+   ]
+  ],
+  "4-3-3": [
+   [
+    0.05,
+    0.5
+   ],
+   [
+    0.22,
+    0.14
+   ],
+   [
+    0.2,
+    0.38
+   ],
+   [
+    0.2,
+    0.62
+   ],
+   [
+    0.22,
+    0.86
+   ],
+   [
+    0.4,
+    0.28
+   ],
+   [
+    0.38,
+    0.5
+   ],
+   [
+    0.4,
+    0.72
+   ],
+   [
+    0.62,
+    0.18
+   ],
+   [
+    0.64,
+    0.5
+   ],
+   [
+    0.62,
+    0.82
+   ]
+  ],
+  "3-5-2": [
+   [
+    0.05,
+    0.5
+   ],
+   [
+    0.2,
+    0.25
+   ],
+   [
+    0.18,
+    0.5
+   ],
+   [
+    0.2,
+    0.75
+   ],
+   [
+    0.42,
+    0.1
+   ],
+   [
+    0.38,
+    0.32
+   ],
+   [
+    0.36,
+    0.5
+   ],
+   [
+    0.38,
+    0.68
+   ],
+   [
+    0.42,
+    0.9
+   ],
+   [
+    0.62,
+    0.36
+   ],
+   [
+    0.62,
+    0.64
+   ]
+  ],
+  "5-3-2": [
+   [
+    0.05,
+    0.5
+   ],
+   [
+    0.25,
+    0.1
+   ],
+   [
+    0.2,
+    0.3
+   ],
+   [
+    0.18,
+    0.5
+   ],
+   [
+    0.2,
+    0.7
+   ],
+   [
+    0.25,
+    0.9
+   ],
+   [
+    0.4,
+    0.28
+   ],
+   [
+    0.38,
+    0.5
+   ],
+   [
+    0.4,
+    0.72
+   ],
+   [
+    0.62,
+    0.36
+   ],
+   [
+    0.62,
+    0.64
+   ]
+  ],
+  "4-2-3-1": [
+   [
+    0.05,
+    0.5
+   ],
+   [
+    0.22,
+    0.14
+   ],
+   [
+    0.2,
+    0.38
+   ],
+   [
+    0.2,
+    0.62
+   ],
+   [
+    0.22,
+    0.86
+   ],
+   [
+    0.34,
+    0.38
+   ],
+   [
+    0.34,
+    0.62
+   ],
+   [
+    0.48,
+    0.18
+   ],
+   [
+    0.5,
+    0.5
+   ],
+   [
+    0.48,
+    0.82
+   ],
+   [
+    0.64,
+    0.5
+   ]
+  ]
+ },
+ "FORM_INFO": {
+  "4-4-2": "Solid and simple. Good for every team.",
+  "4-3-3": "Three up front. More chances, a bit thinner in midfield.",
+  "3-5-2": "Crowded midfield. Strong passing, open on the wings.",
+  "5-3-2": "Five at the back. Hard to break down, fewer chances.",
+  "4-2-3-1": "Two shields in midfield, one striker with three behind him."
+ },
+ "PRESS_INFO": [
+  "Low press: stay compact, save energy.",
+  "Normal press.",
+  "High press: win the ball early, but legs get tired faster."
+ ],
+ "MIX": [
+  {
+   "k": 0.2,
+   "t": 0.14,
+   "d": 0.46,
+   "c": 0.2
+  },
+  {
+   "k": 0.28,
+   "t": 0.24,
+   "d": 0.26,
+   "c": 0.22
+  },
+  {
+   "k": 0.32,
+   "t": 0.34,
+   "d": 0.14,
+   "c": 0.2
+  }
+ ],
+ "CMDS": [
+  {
+   "k": "press",
+   "n": "Press"
+  },
+  {
+   "k": "build",
+   "n": "Build-up"
+  },
+  {
+   "k": "attack",
+   "n": "Attack"
+  },
+  {
+   "k": "park",
+   "n": "Park the bus"
+  },
+  {
+   "k": "focus",
+   "n": "Focus"
+  }
+ ],
+ "TOPICS": [
+  {
+   "q": "Gaffer, I am not getting enough minutes.",
+   "o": [
+    [
+     "“Earn it in training.”",
+     {
+      "heart": -0.5,
+      "push": 1
+     }
+    ],
+    [
+     "“You play on Saturday.”",
+     {
+      "heart": 1.5,
+      "promise": 1
+     }
+    ],
+    [
+     "“We will talk after the match.”",
+     {
+      "heart": 0
+     }
+    ]
+   ]
+  },
+  {
+   "q": "My girlfriend wants to move to Manchester.",
+   "o": [
+    [
+     "“Family first. We will find a solution.”",
+     {
+      "heart": 1.5
+     }
+    ],
+    [
+     "“Here you are somebody. Remember that.”",
+     {
+      "heart": 0.5
+     }
+    ],
+    [
+     "“Football first.”",
+     {
+      "heart": -1,
+      "push": 1
+     }
+    ]
+   ]
+  },
+  {
+   "q": "I feel really sharp right now.",
+   "o": [
+    [
+     "“Then show it on Saturday.”",
+     {
+      "heart": 0.5,
+      "form": 1
+     }
+    ],
+    [
+     "“Stay grounded.”",
+     {
+      "heart": 0,
+      "push": 1
+     }
+    ],
+    [
+     "“I can see it. Keep going!”",
+     {
+      "heart": 1
+     }
+    ]
+   ]
+  },
+  {
+   "q": "The pitch is a disaster, gaffer.",
+   "o": [
+    [
+     "“I will talk to Kowalski.”",
+     {
+      "heart": 1
+     }
+    ],
+    [
+     "“Pros do not moan.”",
+     {
+      "heart": -0.5,
+      "push": 1
+     }
+    ],
+    [
+     "“Points will make it better.”",
+     {
+      "heart": 0.5
+     }
+    ]
+   ]
+  },
+  {
+   "q": "I do not get along with the new lad.",
+   "o": [
+    [
+     "“I will sit you down together.”",
+     {
+      "heart": 1,
+      "chem": 6
+     }
+    ],
+    [
+     "“Sort it out yourselves.”",
+     {
+      "heart": -0.5
+     }
+    ],
+    [
+     "“Team first.”",
+     {
+      "heart": 0.5,
+      "chem": 3
+     }
+    ]
+   ]
+  },
+  {
+   "q": "When do we finally get a proper bus?",
+   "o": [
+    [
+     "“Win and the bus will come.”",
+     {
+      "heart": 0.5,
+      "push": 1
+     }
+    ],
+    [
+     "“The minibus has character.”",
+     {
+      "heart": 0
+     }
+    ],
+    [
+     "“I will sort it.”",
+     {
+      "heart": 1
+     }
+    ]
+   ]
+  }
+ ],
+ "WISHQ": [
+  [
+   "k",
+   "Can we do passing drills again?"
+  ],
+  [
+   "t",
+   "Gaffer, I need shooting practice."
+  ],
+  [
+   "d",
+   "Some duel work would be good."
+  ],
+  [
+   "c",
+   "How about something for the team?"
+  ]
+ ],
+ "EV2": [
+  {
+   "who": "praes",
+   "t": "A Texas investor wants to move the club to Houston. “Same name, more sun.”",
+   "o": [
+    [
+     "Throw him out",
+     {
+      "fans": 12,
+      "media": 5
+     },
+     "The town loves you"
+    ],
+    [
+     "Listen over coffee",
+     {
+      "money": 15000,
+      "fans": -8
+     },
+     "+£15,000 consulting fee, fans sceptical"
+    ]
+   ],
+   "pl": {
+    "id": 7,
+    "name": "George Quinn",
+    "pos": "MF",
+    "young": false,
+    "age": 26,
+    "char": "Joker",
+    "a": {
+     "k": 20,
+     "t": 22,
+     "d": 20,
+     "c": 20
+    },
+    "pot": 20,
+    "xp": {
+     "k": 19,
+     "t": 19,
+     "d": 19,
+     "c": 19
+    },
+    "heart": 6.799999999999998,
+    "fit": 2,
+    "last": 8.5,
+    "talked": -1,
+    "wish": -1,
+    "push": 0,
+    "skin": "#f6d7bd",
+    "hair": "#2a1c12",
+    "hs": 3,
+    "nr": 10,
+    "promise": null,
+    "inj": 0,
+    "sal": 2050,
+    "cy": 2
+   }
+  },
+  {
+   "who": "praes",
+   "t": "The mayor wants to take the ceremonial kick-off. The election is next week.",
+   "o": [
+    [
+     "Be my guest",
+     {
+      "money": 8000,
+      "media": -3
+     },
+     "+£8,000 grant, press needles you"
+    ],
+    [
+     "No campaigning at the ground",
+     {
+      "media": 4,
+      "fans": 2
+     },
+     "Media +4"
+    ]
+   ],
+   "pl": {
+    "id": 2,
+    "name": "Sam Yardley",
+    "pos": "DF",
+    "young": false,
+    "age": 29,
+    "char": "Pro",
+    "a": {
+     "k": 22,
+     "t": 20,
+     "d": 20,
+     "c": 21
+    },
+    "pot": 20,
+    "xp": {
+     "k": 19,
+     "t": 19,
+     "d": 19,
+     "c": 19
+    },
+    "heart": 10,
+    "fit": 35,
+    "last": 5.8,
+    "talked": -1,
+    "wish": -1,
+    "push": 0,
+    "skin": "#5e3a24",
+    "hair": "#4a3020",
+    "hs": 1,
+    "nr": 4,
+    "inj": 0,
+    "sal": 1580,
+    "cy": 3,
+    "promise": null
+   }
+  },
+  {
+   "who": "pl",
+   "t": "Your striker got a tattoo of the club crest. Sadly with a spelling mistake.",
+   "o": [
+    [
+     "Tattoo studio sponsors the fix",
+     {
+      "money": 3000,
+      "c": 5
+     },
+     "+£3,000, dressing room laughs"
+    ],
+    [
+     "Say nothing",
+     {},
+     "nothing"
+    ]
+   ],
+   "pl": {
+    "id": 4,
+    "name": "Reece Pryce",
+    "pos": "DF",
+    "young": false,
+    "age": 22,
+    "char": "Pro",
+    "a": {
+     "k": 19,
+     "t": 22,
+     "d": 21,
+     "c": 21
+    },
+    "pot": 19,
+    "xp": {
+     "k": 19,
+     "t": 19,
+     "d": 19,
+     "c": 19
+    },
+    "heart": 10,
+    "fit": 2,
+    "last": 6.8,
+    "talked": -1,
+    "wish": -1,
+    "push": 0,
+    "skin": "#f6d7bd",
+    "hair": "#c9a060",
+    "hs": 0,
+    "nr": 3,
+    "promise": null,
+    "sal": 2990,
+    "cy": 2,
+    "inj": 0
+   }
+  },
+  {
+   "who": "pl",
+   "t": "A player wants to start a podcast: “Pitch Talk”.",
+   "o": [
+    [
+     "Good idea!",
+     {
+      "fans": 5,
+      "media": 4,
+      "moral": -2
+     },
+     "Fans +5"
+    ],
+    [
+     "Performance first",
+     {
+      "heartOne": -1,
+      "d": 4
+     },
+     "He is gutted"
+    ]
+   ],
+   "pl": {
+    "id": 7,
+    "name": "George Quinn",
+    "pos": "MF",
+    "young": false,
+    "age": 26,
+    "char": "Joker",
+    "a": {
+     "k": 20,
+     "t": 22,
+     "d": 20,
+     "c": 20
+    },
+    "pot": 20,
+    "xp": {
+     "k": 19,
+     "t": 19,
+     "d": 19,
+     "c": 19
+    },
+    "heart": 6.799999999999998,
+    "fit": 2,
+    "last": 8.5,
+    "talked": -1,
+    "wish": -1,
+    "push": 0,
+    "skin": "#f6d7bd",
+    "hair": "#2a1c12",
+    "hs": 3,
+    "nr": 10,
+    "promise": null,
+    "inj": 0,
+    "sal": 2050,
+    "cy": 2
+   }
+  },
+  {
+   "who": "co",
+   "t": "A data analyst offers a tool that measures “xG for feelings”.",
+   "o": [
+    [
+     "Buy, £5,000",
+     {
+      "money": -5000,
+      "c": 12
+     },
+     "+12 Chemistry, somehow it works"
+    ],
+    [
+     "Gut feeling is enough",
+     {},
+     "nothing"
+    ]
+   ],
+   "pl": {
+    "id": 5,
+    "name": "Reece Oduya",
+    "pos": "MF",
+    "young": false,
+    "age": 26,
+    "char": "Sensitive",
+    "a": {
+     "k": 25,
+     "t": 20,
+     "d": 20,
+     "c": 20
+    },
+    "pot": 23,
+    "xp": {
+     "k": 19,
+     "t": 19,
+     "d": 19,
+     "c": 19
+    },
+    "heart": 10,
+    "fit": 2,
+    "last": 7.9,
+    "talked": -1,
+    "wish": -1,
+    "push": 0,
+    "skin": "#8d5a3b",
+    "hair": "#1a1a1a",
+    "hs": 2,
+    "nr": 6,
+    "inj": 0,
+    "sal": 1910,
+    "cy": 3,
+    "promise": null
+   }
+  },
+  {
+   "who": "wart",
+   "t": "Kowalski accidentally mowed the club crest into the pitch. It looks great.",
+   "o": [
+    [
+     "Photo for social media",
+     {
+      "fans": 6,
+      "media": 4
+     },
+     "Fans +6"
+    ],
+    [
+     "Protect the pitch",
+     {
+      "d": 4
+     },
+     "+4 Defence"
+    ]
+   ],
+   "pl": {
+    "id": 5,
+    "name": "Reece Oduya",
+    "pos": "MF",
+    "young": false,
+    "age": 26,
+    "char": "Sensitive",
+    "a": {
+     "k": 25,
+     "t": 20,
+     "d": 20,
+     "c": 20
+    },
+    "pot": 23,
+    "xp": {
+     "k": 19,
+     "t": 19,
+     "d": 19,
+     "c": 19
+    },
+    "heart": 10,
+    "fit": 2,
+    "last": 7.9,
+    "talked": -1,
+    "wish": -1,
+    "push": 0,
+    "skin": "#8d5a3b",
+    "hair": "#1a1a1a",
+    "hs": 2,
+    "nr": 6,
+    "inj": 0,
+    "sal": 1910,
+    "cy": 3,
+    "promise": null
+   }
+  },
+  {
+   "who": "praes",
+   "t": "A celebrity chef wants to take over the tea hut. Pies only with truffle.",
+   "o": [
+    [
+     "Hipster tea hut",
+     {
+      "money": 12000,
+      "fans": -4
+     },
+     "+£12,000, regulars grumble"
+    ],
+    [
+     "The pie stays",
+     {
+      "fans": 5
+     },
+     "Fans +5"
+    ]
+   ],
+   "pl": {
+    "id": 10,
+    "name": "Tom Rowntree",
+    "pos": "ST",
+    "young": false,
+    "age": 29,
+    "char": "Sensitive",
+    "a": {
+     "k": 22,
+     "t": 21,
+     "d": 21,
+     "c": 20
+    },
+    "pot": 18,
+    "xp": {
+     "k": 19,
+     "t": 19,
+     "d": 19,
+     "c": 19
+    },
+    "heart": 8.6,
+    "fit": 2,
+    "last": 7.7,
+    "talked": -1,
+    "wish": 0,
+    "push": 0,
+    "skin": "#5e3a24",
+    "hair": "#d9d0c0",
+    "hs": 1,
+    "nr": 11,
+    "sal": 2020,
+    "cy": 2,
+    "inj": 0,
+    "promise": null
+   }
+  },
+  {
+   "who": "physio",
+   "t": "Half the squad got food poisoning at the captain’s kid’s birthday party.",
+   "o": [
+    [
+     "Rest day",
+     {
+      "fit": 10,
+      "slot": 1
+     },
+     "Fitness +10, slot lost"
+    ],
+    [
+     "Train anyway",
+     {
+      "fit": -12,
+      "d": 6
+     },
+     "Fitness −12"
+    ]
+   ],
+   "pl": {
+    "id": 7,
+    "name": "George Quinn",
+    "pos": "MF",
+    "young": false,
+    "age": 26,
+    "char": "Joker",
+    "a": {
+     "k": 20,
+     "t": 22,
+     "d": 20,
+     "c": 20
+    },
+    "pot": 20,
+    "xp": {
+     "k": 19,
+     "t": 19,
+     "d": 19,
+     "c": 19
+    },
+    "heart": 6.799999999999998,
+    "fit": 2,
+    "last": 8.5,
+    "talked": -1,
+    "wish": -1,
+    "push": 0,
+    "skin": "#f6d7bd",
+    "hair": "#2a1c12",
+    "hs": 3,
+    "nr": 10,
+    "promise": null,
+    "inj": 0,
+    "sal": 2050,
+    "cy": 2
+   }
+  },
+  {
+   "who": "praes",
+   "t": "The league moves your home game to Friday 9 pm for a streaming service.",
+   "o": [
+    [
+     "Lodge a protest",
+     {
+      "fans": 6,
+      "media": -2
+     },
+     "Fans +6"
+    ],
+    [
+     "Take the money",
+     {
+      "money": 20000,
+      "fans": -6
+     },
+     "+£20,000, fans angry"
+    ]
+   ],
+   "pl": {
+    "id": 7,
+    "name": "George Quinn",
+    "pos": "MF",
+    "young": false,
+    "age": 26,
+    "char": "Joker",
+    "a": {
+     "k": 20,
+     "t": 22,
+     "d": 20,
+     "c": 20
+    },
+    "pot": 20,
+    "xp": {
+     "k": 19,
+     "t": 19,
+     "d": 19,
+     "c": 19
+    },
+    "heart": 6.799999999999998,
+    "fit": 2,
+    "last": 8.5,
+    "talked": -1,
+    "wish": -1,
+    "push": 0,
+    "skin": "#f6d7bd",
+    "hair": "#2a1c12",
+    "hs": 3,
+    "nr": 10,
+    "promise": null,
+    "inj": 0,
+    "sal": 2050,
+    "cy": 2
+   }
+  },
+  {
+   "who": "pl",
+   "t": "A defender was filmed doing karaoke at the pub. People love him.",
+   "o": [
+    [
+     "Record a club song",
+     {
+      "fans": 8,
+      "money": 4000,
+      "c": 4
+     },
+     "Fans +8, +£4,000"
+    ],
+    [
+     "Warn him",
+     {
+      "heartOne": -1
+     },
+     "Trust −1"
+    ]
+   ],
+   "pl": {
+    "id": 11,
+    "name": "Ben Whitmore",
+    "pos": "GK",
+    "young": false,
+    "age": 19,
+    "char": "Joker",
+    "a": {
+     "k": 22,
+     "t": 20,
+     "d": 23,
+     "c": 21
+    },
+    "pot": 22,
+    "xp": {
+     "k": 19,
+     "t": 19,
+     "d": 19,
+     "c": 19
+    },
+    "heart": 10,
+    "fit": 2,
+    "last": 5.4,
+    "talked": -1,
+    "wish": -1,
+    "push": 0,
+    "skin": "#f6d7bd",
+    "hair": "#2a1c12",
+    "hs": 0,
+    "nr": 12,
+    "promise": null,
+    "inj": 0,
+    "sal": 12110,
+    "cy": 3
+   }
+  },
+  {
+   "who": "co",
+   "t": "A club legend wants to help as a coach. Unpaid, but loud.",
+   "o": [
+    [
+     "Welcome!",
+     {
+      "c": 8,
+      "media": 5,
+      "moral": 3
+     },
+     "Chemistry +8"
+    ],
+    [
+     "Too many cooks",
+     {},
+     "nothing"
+    ]
+   ],
+   "pl": {
+    "id": 8,
+    "name": "Ben Nwosu",
+    "pos": "MF",
+    "young": false,
+    "age": 22,
+    "char": "Pro",
+    "a": {
+     "k": 22,
+     "t": 19,
+     "d": 20,
+     "c": 20
+    },
+    "pot": 19,
+    "xp": {
+     "k": 19,
+     "t": 19,
+     "d": 19,
+     "c": 19
+    },
+    "heart": 10,
+    "fit": 2,
+    "last": 7.3,
+    "talked": -1,
+    "wish": 0,
+    "push": 0,
+    "skin": "#f6d7bd",
+    "hair": "#4a3020",
+    "hs": 2,
+    "nr": 7,
+    "sal": 2550,
+    "cy": 3,
+    "promise": null,
+    "inj": 0
+   }
+  },
+  {
+   "who": "praes",
+   "t": "The rivals from the next town stole your mascot. It is a man in a rooster costume.",
+   "o": [
+    [
+     "Rescue mission with fans",
+     {
+      "fans": 10,
+      "media": 6,
+      "slot": 1
+     },
+     "Fans +10, costs the slot"
+    ],
+    [
+     "Buy a new costume, £2,000",
+     {
+      "money": -2000
+     },
+     "Boring, but quiet"
+    ]
+   ],
+   "pl": {
+    "id": 6,
+    "name": "Kieran Pemberton",
+    "pos": "MF",
+    "young": false,
+    "age": 20,
+    "char": "Joker",
+    "a": {
+     "k": 22,
+     "t": 22,
+     "d": 20,
+     "c": 19
+    },
+    "pot": 18,
+    "xp": {
+     "k": 19,
+     "t": 19,
+     "d": 19,
+     "c": 19
+    },
+    "heart": 10,
+    "fit": 2,
+    "last": 7.8,
+    "talked": -1,
+    "wish": -1,
+    "push": 0,
+    "skin": "#f6d7bd",
+    "hair": "#1a1a1a",
+    "hs": 1,
+    "nr": 8,
+    "promise": null,
+    "sal": 3760,
+    "cy": 1,
+    "inj": 0
+   }
+  },
+  {
+   "who": "praes",
+   "t": "Chairman Ashcroft found a sponsor: a mattress chain. The logo goes right across the shirt numbers.",
+   "o": [
+    [
+     "Accept",
+     {
+      "money": 40000,
+      "fans": -4
+     },
+     "+£40,000, fans grumble"
+    ],
+    [
+     "Decline",
+     {
+      "fans": 3,
+      "moral": 2
+     },
+     "Fans +3"
+    ]
+   ],
+   "pl": {
+    "id": 3,
+    "name": "Ben Ashworth",
+    "pos": "DF",
+    "young": false,
+    "age": 26,
+    "char": "Ambitious",
+    "a": {
+     "k": 21,
+     "t": 20,
+     "d": 20,
+     "c": 21
+    },
+    "pot": 23,
+    "xp": {
+     "k": 19,
+     "t": 19,
+     "d": 19,
+     "c": 19
+    },
+    "heart": 9.7,
+    "fit": 2,
+    "last": 5.3,
+    "talked": -1,
+    "wish": -1,
+    "push": 0,
+    "skin": "#f6d7bd",
+    "hair": "#4a3020",
+    "hs": 1,
+    "nr": 5,
+    "promise": null,
+    "sal": 2830,
+    "cy": 1,
+    "inj": 0
+   }
+  },
+  {
+   "who": "praes",
+   "t": "A sovereign fund from nowhere offers 2 million for 60 % of the club.",
+   "o": [
+    [
+     "Never. The club belongs to its members!",
+     {
+      "fans": 10,
+      "media": 4
+     },
+     "Fans celebrate you"
+    ],
+    [
+     "At least talk …",
+     {
+      "money": 20000,
+      "fans": -12,
+      "media": -4
+     },
+     "+£20,000 signing fee, fans furious"
+    ]
+   ],
+   "pl": {
+    "id": 13,
+    "name": "George Sutton",
+    "pos": "MF",
+    "young": false,
+    "age": 20,
+    "char": "Calm",
+    "a": {
+     "k": 20,
+     "t": 22,
+     "d": 19,
+     "c": 19
+    },
+    "pot": 19,
+    "xp": {
+     "k": 19,
+     "t": 19,
+     "d": 19,
+     "c": 19
+    },
+    "heart": 7.299999999999996,
+    "fit": 27,
+    "last": 6.5,
+    "talked": -1,
+    "wish": -1,
+    "push": 0,
+    "skin": "#f1c9a5",
+    "hair": "#c9a060",
+    "hs": 1,
+    "nr": 14,
+    "promise": null,
+    "sal": 2620,
+    "cy": 2,
+    "inj": 0
+   }
+  },
+  {
+   "who": "praes",
+   "t": "A Hollywood actor wants to film the club for a docuseries.",
+   "o": [
+    [
+     "Cameras in!",
+     {
+      "fans": 8,
+      "media": 10,
+      "moral": -4
+     },
+     "Fans +8, media +10, dressing room annoyed"
+    ],
+    [
+     "No circus here.",
+     {
+      "moral": 3
+     },
+     "Morale +3"
+    ]
+   ],
+   "pl": {
+    "id": 8,
+    "name": "Ben Nwosu",
+    "pos": "MF",
+    "young": false,
+    "age": 22,
+    "char": "Pro",
+    "a": {
+     "k": 22,
+     "t": 19,
+     "d": 20,
+     "c": 20
+    },
+    "pot": 19,
+    "xp": {
+     "k": 19,
+     "t": 19,
+     "d": 19,
+     "c": 19
+    },
+    "heart": 10,
+    "fit": 2,
+    "last": 7.3,
+    "talked": -1,
+    "wish": 0,
+    "push": 0,
+    "skin": "#f6d7bd",
+    "hair": "#4a3020",
+    "hs": 2,
+    "nr": 7,
+    "sal": 2550,
+    "cy": 3,
+    "promise": null,
+    "inj": 0
+   }
+  },
+  {
+   "who": "praes",
+   "t": "Lord Ashworth, the club’s ancient benefactor, calls you “a stopgap” in the paper.",
+   "o": [
+    [
+     "Hit back",
+     {
+      "media": 5,
+      "moral": 2,
+      "fans": 2
+     },
+     "Media +5"
+    ],
+    [
+     "Stay silent",
+     {
+      "media": -2
+     },
+     "Media −2"
+    ]
+   ],
+   "pl": {
+    "id": 6,
+    "name": "Kieran Pemberton",
+    "pos": "MF",
+    "young": false,
+    "age": 20,
+    "char": "Joker",
+    "a": {
+     "k": 22,
+     "t": 22,
+     "d": 20,
+     "c": 19
+    },
+    "pot": 18,
+    "xp": {
+     "k": 19,
+     "t": 19,
+     "d": 19,
+     "c": 19
+    },
+    "heart": 10,
+    "fit": 2,
+    "last": 7.8,
+    "talked": -1,
+    "wish": -1,
+    "push": 0,
+    "skin": "#f6d7bd",
+    "hair": "#1a1a1a",
+    "hs": 1,
+    "nr": 8,
+    "promise": null,
+    "sal": 3760,
+    "cy": 1,
+    "inj": 0
+   }
+  },
+  {
+   "who": "wart",
+   "t": "Kowalski watered the pitch overnight. Unfortunately also the gym.",
+   "o": [
+    [
+     "Lend a hand",
+     {
+      "heart": 0.5,
+      "slot": 1
+     },
+     "Costs the slot, the team likes it"
+    ],
+    [
+     "Laugh and carry on",
+     {
+      "c": 6
+     },
+     "+6 Chemistry"
+    ]
+   ],
+   "pl": {
+    "id": 9,
+    "name": "Ollie Doyle",
+    "pos": "ST",
+    "young": false,
+    "age": 20,
+    "char": "Leader",
+    "a": {
+     "k": 21,
+     "t": 22,
+     "d": 22,
+     "c": 20
+    },
+    "pot": 21,
+    "xp": {
+     "k": 19,
+     "t": 19,
+     "d": 19,
+     "c": 19
+    },
+    "heart": 10,
+    "fit": 2,
+    "last": 5.3,
+    "talked": -1,
+    "wish": -1,
+    "push": 0,
+    "skin": "#5e3a24",
+    "hair": "#d9d0c0",
+    "hs": 3,
+    "nr": 9,
+    "sal": 4480,
+    "cy": 1,
+    "promise": null,
+    "inj": 0
+   }
+  },
+  {
+   "who": "wart",
+   "t": "A school class wants to watch training.",
+   "o": [
+    [
+     "Sure, come in!",
+     {
+      "fans": 5,
+      "c": 3
+     },
+     "Fans +5"
+    ],
+    [
+     "Not today",
+     {},
+     "nothing"
+    ]
+   ],
+   "pl": {
+    "id": 1,
+    "name": "Sam Marsh",
+    "pos": "DF",
+    "young": false,
+    "age": 27,
+    "char": "Joker",
+    "a": {
+     "k": 20,
+     "t": 20,
+     "d": 23,
+     "c": 20
+    },
+    "pot": 23,
+    "xp": {
+     "k": 19,
+     "t": 19,
+     "d": 19,
+     "c": 19
+    },
+    "heart": 10,
+    "fit": 2,
+    "last": 5.3,
+    "talked": -1,
+    "wish": -1,
+    "push": 0,
+    "skin": "#8d5a3b",
+    "hair": "#1a1a1a",
+    "hs": 0,
+    "nr": 2,
+    "inj": 0,
+    "sal": 2230,
+    "cy": 2,
+    "promise": null
+   }
+  },
+  {
+   "who": "wart",
+   "t": "A fox has moved in under the stand. Kowalski wants to call it “Gaffer”.",
+   "o": [
+    [
+     "Gaffer becomes the mascot",
+     {
+      "fans": 6,
+      "media": 3
+     },
+     "Fans love Gaffer"
+    ],
+    [
+     "Call animal rescue",
+     {},
+     "nothing"
+    ]
+   ],
+   "pl": {
+    "id": 8,
+    "name": "Ben Nwosu",
+    "pos": "MF",
+    "young": false,
+    "age": 22,
+    "char": "Pro",
+    "a": {
+     "k": 22,
+     "t": 19,
+     "d": 20,
+     "c": 20
+    },
+    "pot": 19,
+    "xp": {
+     "k": 19,
+     "t": 19,
+     "d": 19,
+     "c": 19
+    },
+    "heart": 10,
+    "fit": 2,
+    "last": 7.3,
+    "talked": -1,
+    "wish": 0,
+    "push": 0,
+    "skin": "#f6d7bd",
+    "hair": "#4a3020",
+    "hs": 2,
+    "nr": 7,
+    "sal": 2550,
+    "cy": 3,
+    "promise": null,
+    "inj": 0
+   }
+  },
+  {
+   "who": "pl",
+   "t": "A player filmed a video in the dressing room. It went viral.",
+   "o": [
+    [
+     "Celebrate",
+     {
+      "fans": 6,
+      "c": 4,
+      "media": 3
+     },
+     "Fans +6"
+    ],
+    [
+     "Fine: £500",
+     {
+      "heart": -1,
+      "money": 500
+     },
+     "Trust −1"
+    ]
+   ],
+   "pl": {
+    "id": 3,
+    "name": "Ben Ashworth",
+    "pos": "DF",
+    "young": false,
+    "age": 26,
+    "char": "Ambitious",
+    "a": {
+     "k": 21,
+     "t": 20,
+     "d": 20,
+     "c": 21
+    },
+    "pot": 23,
+    "xp": {
+     "k": 19,
+     "t": 19,
+     "d": 19,
+     "c": 19
+    },
+    "heart": 9.7,
+    "fit": 2,
+    "last": 5.3,
+    "talked": -1,
+    "wish": -1,
+    "push": 0,
+    "skin": "#f6d7bd",
+    "hair": "#4a3020",
+    "hs": 1,
+    "nr": 5,
+    "promise": null,
+    "sal": 2830,
+    "cy": 1,
+    "inj": 0
+   }
+  },
+  {
+   "who": "pl",
+   "t": "Two players argue about the dressing room music.",
+   "o": [
+    [
+     "You decide: 80s synth-pop",
+     {
+      "c": -4,
+      "fans": 2
+     },
+     "Chemistry −4"
+    ],
+    [
+     "Everyone picks a song",
+     {
+      "c": 6
+     },
+     "Chemistry +6"
+    ]
+   ],
+   "pl": {
+    "id": 11,
+    "name": "Ben Whitmore",
+    "pos": "GK",
+    "young": false,
+    "age": 19,
+    "char": "Joker",
+    "a": {
+     "k": 22,
+     "t": 20,
+     "d": 23,
+     "c": 21
+    },
+    "pot": 22,
+    "xp": {
+     "k": 19,
+     "t": 19,
+     "d": 19,
+     "c": 19
+    },
+    "heart": 10,
+    "fit": 2,
+    "last": 5.4,
+    "talked": -1,
+    "wish": -1,
+    "push": 0,
+    "skin": "#f6d7bd",
+    "hair": "#2a1c12",
+    "hs": 0,
+    "nr": 12,
+    "promise": null,
+    "inj": 0,
+    "sal": 12110,
+    "cy": 3
+   }
+  },
+  {
+   "who": "pl",
+   "t": "A player wants to fly to his cousin’s wedding in Gibraltar. Midweek.",
+   "o": [
+    [
+     "Go!",
+     {
+      "heartOne": 2
+     },
+     "He is grateful"
+    ],
+    [
+     "No, training.",
+     {
+      "heartOne": -2,
+      "d": 5
+     },
+     "He is angry"
+    ]
+   ],
+   "pl": {
+    "id": 14,
+    "name": "Oliver Hargreaves",
+    "pos": "ST",
+    "young": false,
+    "age": 26,
+    "char": "Leader",
+    "a": {
+     "k": 20,
+     "t": 22,
+     "d": 20,
+     "c": 21
+    },
+    "pot": 24,
+    "xp": {
+     "k": 19,
+     "t": 19,
+     "d": 19,
+     "c": 19
+    },
+    "heart": 9.399999999999999,
+    "fit": 100,
+    "last": 5,
+    "talked": -1,
+    "wish": -1,
+    "push": 0,
+    "skin": "#c68a62",
+    "hair": "#d9d0c0",
+    "hs": 2,
+    "nr": 19,
+    "sal": 2130,
+    "cy": 3,
+    "promise": null,
+    "inj": 2
+   }
+  },
+  {
+   "who": "physio",
+   "t": "The physio suggests ice baths for everyone.",
+   "o": [
+    [
+     "Everyone in!",
+     {
+      "fit": 15,
+      "heart": -0.3
+     },
+     "Fitness +15"
+    ],
+    [
+     "Volunteers only",
+     {
+      "fit": 6
+     },
+     "Fitness +6"
+    ]
+   ],
+   "pl": {
+    "id": 1,
+    "name": "Sam Marsh",
+    "pos": "DF",
+    "young": false,
+    "age": 27,
+    "char": "Joker",
+    "a": {
+     "k": 20,
+     "t": 20,
+     "d": 23,
+     "c": 20
+    },
+    "pot": 23,
+    "xp": {
+     "k": 19,
+     "t": 19,
+     "d": 19,
+     "c": 19
+    },
+    "heart": 10,
+    "fit": 2,
+    "last": 5.3,
+    "talked": -1,
+    "wish": -1,
+    "push": 0,
+    "skin": "#8d5a3b",
+    "hair": "#1a1a1a",
+    "hs": 0,
+    "nr": 2,
+    "inj": 0,
+    "sal": 2230,
+    "cy": 2,
+    "promise": null
+   }
+  },
+  {
+   "who": "physio",
+   "t": "An influencer sells the players “miracle socks” for £200 a pair.",
+   "o": [
+    [
+     "Ban it",
+     {
+      "moral": -2,
+      "fit": 4
+     },
+     "Common sense"
+    ],
+    [
+     "Whatever, placebo works",
+     {
+      "moral": 4,
+      "money": -1000
+     },
+     "Morale +4"
+    ]
+   ],
+   "pl": {
+    "id": 1,
+    "name": "Sam Marsh",
+    "pos": "DF",
+    "young": false,
+    "age": 27,
+    "char": "Joker",
+    "a": {
+     "k": 20,
+     "t": 20,
+     "d": 23,
+     "c": 20
+    },
+    "pot": 23,
+    "xp": {
+     "k": 19,
+     "t": 19,
+     "d": 19,
+     "c": 19
+    },
+    "heart": 10,
+    "fit": 2,
+    "last": 5.3,
+    "talked": -1,
+    "wish": -1,
+    "push": 0,
+    "skin": "#8d5a3b",
+    "hair": "#1a1a1a",
+    "hs": 0,
+    "nr": 2,
+    "inj": 0,
+    "sal": 2230,
+    "cy": 2,
+    "promise": null
+   }
+  },
+  {
+   "who": "co",
+   "t": "Brennan scouted the next opponent: they counter down the left.",
+   "o": [
+    [
+     "Watch video",
+     {
+      "d": 10,
+      "slot": 1
+     },
+     "+10 Defence, costs the slot"
+    ],
+    [
+     "Later",
+     {},
+     "nothing"
+    ]
+   ],
+   "pl": {
+    "id": 14,
+    "name": "Oliver Hargreaves",
+    "pos": "ST",
+    "young": false,
+    "age": 26,
+    "char": "Leader",
+    "a": {
+     "k": 20,
+     "t": 22,
+     "d": 20,
+     "c": 21
+    },
+    "pot": 24,
+    "xp": {
+     "k": 19,
+     "t": 19,
+     "d": 19,
+     "c": 19
+    },
+    "heart": 9.399999999999999,
+    "fit": 100,
+    "last": 5,
+    "talked": -1,
+    "wish": -1,
+    "push": 0,
+    "skin": "#c68a62",
+    "hair": "#d9d0c0",
+    "hs": 2,
+    "nr": 19,
+    "sal": 2130,
+    "cy": 3,
+    "promise": null,
+    "inj": 2
+   }
+  },
+  {
+   "who": "co",
+   "t": "The San Marino national team asks for a friendly on your pitch.",
+   "o": [
+    [
+     "Gladly!",
+     {
+      "fans": 4,
+      "media": 6,
+      "money": 5000
+     },
+     "Media +6, +£5,000"
+    ],
+    [
+     "No room",
+     {},
+     "nothing"
+    ]
+   ],
+   "pl": {
+    "id": 7,
+    "name": "George Quinn",
+    "pos": "MF",
+    "young": false,
+    "age": 26,
+    "char": "Joker",
+    "a": {
+     "k": 20,
+     "t": 22,
+     "d": 20,
+     "c": 20
+    },
+    "pot": 20,
+    "xp": {
+     "k": 19,
+     "t": 19,
+     "d": 19,
+     "c": 19
+    },
+    "heart": 6.799999999999998,
+    "fit": 2,
+    "last": 8.5,
+    "talked": -1,
+    "wish": -1,
+    "push": 0,
+    "skin": "#f6d7bd",
+    "hair": "#2a1c12",
+    "hs": 3,
+    "nr": 10,
+    "promise": null,
+    "inj": 0,
+    "sal": 2050,
+    "cy": 2
+   }
+  },
+  {
+   "who": "praes",
+   "t": "The FA is debating a World Cup boycott. A reporter wants your opinion.",
+   "o": [
+    [
+     "Take a clear stance",
+     {
+      "media": 6,
+      "fans": 2,
+      "moral": -1
+     },
+     "Media +6"
+    ],
+    [
+     "“I am a football manager.”",
+     {
+      "media": -2
+     },
+     "Media −2"
+    ]
+   ],
+   "pl": {
+    "id": 1,
+    "name": "Sam Marsh",
+    "pos": "DF",
+    "young": false,
+    "age": 27,
+    "char": "Joker",
+    "a": {
+     "k": 20,
+     "t": 20,
+     "d": 23,
+     "c": 20
+    },
+    "pot": 23,
+    "xp": {
+     "k": 19,
+     "t": 19,
+     "d": 19,
+     "c": 19
+    },
+    "heart": 10,
+    "fit": 2,
+    "last": 5.3,
+    "talked": -1,
+    "wish": -1,
+    "push": 0,
+    "skin": "#8d5a3b",
+    "hair": "#1a1a1a",
+    "hs": 0,
+    "nr": 2,
+    "inj": 0,
+    "sal": 2230,
+    "cy": 2,
+    "promise": null
+   }
+  },
+  {
+   "who": "praes",
+   "t": "A crypto start-up pays £100,000 if the club promotes its “FanCoin”.",
+   "o": [
+    [
+     "To the moon!",
+     {
+      "money": 100000,
+      "fans": -10,
+      "media": -8
+     },
+     "+£100,000, fans and press appalled"
+    ],
+    [
+     "No thanks",
+     {
+      "fans": 2,
+      "media": 2
+     },
+     "Clean record"
+    ]
+   ],
+   "pl": {
+    "id": 3,
+    "name": "Ben Ashworth",
+    "pos": "DF",
+    "young": false,
+    "age": 26,
+    "char": "Ambitious",
+    "a": {
+     "k": 21,
+     "t": 20,
+     "d": 20,
+     "c": 21
+    },
+    "pot": 23,
+    "xp": {
+     "k": 19,
+     "t": 19,
+     "d": 19,
+     "c": 19
+    },
+    "heart": 9.7,
+    "fit": 2,
+    "last": 5.3,
+    "talked": -1,
+    "wish": -1,
+    "push": 0,
+    "skin": "#f6d7bd",
+    "hair": "#4a3020",
+    "hs": 1,
+    "nr": 5,
+    "promise": null,
+    "sal": 2830,
+    "cy": 1,
+    "inj": 0
+   }
+  }
+ ],
+ "PQ": [
+  {
+   "q": "Gaffer, your team is tipped for promotion. Rightly so?",
+   "o": [
+    [
+     "“We want to go up. Full stop.”",
+     {
+      "fans": 5,
+      "media": 3,
+      "moral": -2
+     }
+    ],
+    [
+     "“We stay humble.”",
+     {
+      "media": 1,
+      "moral": 2
+     }
+    ],
+    [
+     "“Ask me after the match.”",
+     {
+      "media": -3
+     }
+    ]
+   ]
+  },
+  {
+   "q": "Rumour says your keeper wants out. True?",
+   "o": [
+    [
+     "“Nonsense. He stays.”",
+     {
+      "media": 2,
+      "heartAll": 0.3
+     }
+    ],
+    [
+     "“Everyone has a price.”",
+     {
+      "media": 4,
+      "moral": -4
+     }
+    ],
+    [
+     "“No comment.”",
+     {
+      "media": -1
+     }
+    ]
+   ]
+  },
+  {
+   "q": "What do you say about the new sponsor?",
+   "o": [
+    [
+     "“A partner on equal terms.”",
+     {
+      "media": 2
+     }
+    ],
+    [
+     "“Money does not score goals, but it helps.”",
+     {
+      "media": 4,
+      "fans": 1
+     }
+    ],
+    [
+     "“I only wear the shirt to training.”",
+     {
+      "media": 5,
+      "fans": -2
+     }
+    ]
+   ]
+  },
+  {
+   "q": "Your bus coughs. Is that still pro football?",
+   "o": [
+    [
+     "“The bus has more character than some leagues.”",
+     {
+      "media": 5,
+      "fans": 2
+     }
+    ],
+    [
+     "“A new bus is coming.”",
+     {
+      "media": 1
+     }
+    ],
+    [
+     "“We will walk if we must.”",
+     {
+      "media": 3,
+      "moral": 1
+     }
+    ]
+   ]
+  },
+  {
+   "q": "How big is Saturday’s derby?",
+   "o": [
+    [
+     "“Bigger than Christmas.”",
+     {
+      "fans": 6,
+      "media": 2,
+      "moral": -1
+     }
+    ],
+    [
+     "“Three points like any game.”",
+     {
+      "media": -1,
+      "moral": 2
+     }
+    ],
+    [
+     "“We have respect.”",
+     {
+      "media": 1
+     }
+    ]
+   ]
+  },
+  {
+   "q": "Your chairman showed up in the dressing room. Is he meddling?",
+   "o": [
+    [
+     "“He is very welcome.”",
+     {
+      "media": 1,
+      "moral": -1
+     }
+    ],
+    [
+     "“The dressing room belongs to the team.”",
+     {
+      "media": 3,
+      "moral": 3
+     }
+    ],
+    [
+     "“He brought biscuits.”",
+     {
+      "media": 4,
+      "fans": 2
+     }
+    ]
+   ]
+  }
+ ],
+ "PAL": [
+  "#f4f4f2",
+  "#1d2a5a",
+  "#d62d20",
+  "#111111",
+  "#f2c200",
+  "#1e8c45",
+  "#2b59c3",
+  "#7a1f1f",
+  "#e67e22",
+  "#6a3fa0",
+  "#8fd3ff",
+  "#9aa3a8"
+ ],
+ "SPN": [
+  "Gran's Pies",
+  "Dave's Carpets",
+  "Mattress Kingdom",
+  "Pixel Pizza",
+  "Tipsy Owl Brewery",
+  "Stonewell Insurance",
+  "NovaPhone",
+  "Greaseworks Garage",
+  "Sunny Caravans",
+  "Royal Sauna Supply",
+  "Hyperion Air",
+  "CryptoKebab",
+  "Bridgeway Bank",
+  "Lord Ashworth Estates",
+  "Fizzbolt Energy",
+  "Moorside Dairy",
+  "Quantum Plumbing",
+  "Brexley Biscuits",
+  "Glow-Up Tanning",
+  "Old Tom's Gin"
+ ],
+ "QUIRKS": [
+  [
+   null,
+   "no conditions"
+  ],
+  [
+   "win",
+   "+50 % bonus per win"
+  ],
+  [
+   "fans",
+   "Fans find it embarrassing: fans −4"
+  ],
+  [
+   "press",
+   "requires a press event per month"
+  ],
+  [
+   "long",
+   "long term only"
+  ],
+  [
+   "mascot",
+   "wants its own mascot at the ground"
+  ]
+ ],
+ "SLOTS": {
+  "main": {
+   "n": "Shirt sponsor",
+   "base": [
+    5500,
+    13000
+   ]
+  },
+  "sleeve": {
+   "n": "Sleeve sponsor",
+   "base": [
+    1400,
+    3600
+   ]
+  },
+  "board": {
+   "n": "Board",
+   "base": [
+    350,
+    1100
+   ]
+  },
+  "naming": {
+   "n": "Stadium naming rights",
+   "base": [
+    16000,
+    34000
+   ]
+  }
+ },
+ "CAMPS": {
+  "flyer": {
+   "n": "Flyers in town",
+   "lv": 0,
+   "cost": 3000,
+   "weeks": 2,
+   "fans": 2,
+   "d": "Fans +2 per week"
+  },
+  "social": {
+   "n": "Social media push",
+   "lv": 1,
+   "cost": 8000,
+   "weeks": 3,
+   "fans": 3,
+   "media": 2,
+   "d": "Fans +3, press +2 per week"
+  },
+  "plakat": {
+   "n": "Posters on the high street",
+   "lv": 2,
+   "cost": 20000,
+   "weeks": 4,
+   "fans": 4,
+   "merch": 0.2,
+   "d": "Fans +4 per week, club shop +20 %"
+  },
+  "radio": {
+   "n": "Radio ad",
+   "lv": 2,
+   "cost": 30000,
+   "weeks": 2,
+   "fans": 6,
+   "d": "Fans +6 per week"
+  },
+  "tv": {
+   "n": "Prime-time TV ad",
+   "lv": 3,
+   "cost": 90000,
+   "weeks": 3,
+   "fans": 10,
+   "media": 5,
+   "tv": 1,
+   "d": "Fans +10, press +5, sponsors pay 20 % more"
+  }
+ },
+ "LVLN": {
+  "1": "Top Division",
+  "2": "Division Two",
+  "3": "Division Three",
+  "4": "Division Four",
+  "5": "Division Five"
+ },
+ "UNIT": {
+  "k": {
+   "n": "Passing",
+   "d": "Rondos in groups",
+   "st": "passwand"
+  },
+  "t": {
+   "n": "Shooting",
+   "d": "Finishing against the keeper",
+   "st": "torwand"
+  },
+  "d": {
+   "n": "Duels",
+   "d": "One against one",
+   "st": "dummies"
+  },
+  "c": {
+   "n": "Team play",
+   "d": "Circles, small games, fun",
+   "st": "lounge"
+  }
+ },
+ "LIGHT": {
+  "0": {
+   "sun": [
+    -70,
+    34,
+    55
+   ],
+   "sc": "#ffcd92",
+   "si": 1.95,
+   "hi": 0.4,
+   "hs": "#b7d2ff",
+   "hg": "#5f6a38",
+   "top": "#83b6e6",
+   "bot": "#ffd2a2",
+   "fog": "#efd5b6",
+   "exp": 0.93,
+   "win": 0,
+   "lamp": 0
+  },
+  "1": {
+   "sun": [
+    30,
+    74,
+    -55
+   ],
+   "sc": "#ffeccc",
+   "si": 1.5,
+   "hi": 0.3,
+   "hs": "#b8d4ff",
+   "hg": "#3e6a2c",
+   "top": "#2f78d0",
+   "bot": "#bcdaf2",
+   "fog": "#bcd4e6",
+   "exp": 0.76,
+   "win": 0,
+   "lamp": 0
+  },
+  "2": {
+   "sun": [
+    80,
+    22,
+    -20
+   ],
+   "sc": "#ff8a4c",
+   "si": 1.15,
+   "hi": 0.3,
+   "top": "#2a3f74",
+   "bot": "#f39a6b",
+   "fog": "#d79a7c",
+   "exp": 0.92,
+   "win": 1,
+   "lamp": 1
+  },
+  "3": {
+   "sun": [
+    60,
+    40,
+    -40
+   ],
+   "sc": "#8aa0ff",
+   "si": 0.25,
+   "hi": 0.18,
+   "top": "#060a18",
+   "bot": "#1d2a4a",
+   "fog": "#141c30",
+   "exp": 1.1,
+   "win": 1,
+   "lamp": 1
+  }
+ },
+ "CAT": {
+  "d": {
+   "n": "Defence",
+   "c": "#5ee08a"
+  },
+  "k": {
+   "n": "Creativity",
+   "c": "#ff7eb6"
+  },
+  "t": {
+   "n": "Threat",
+   "c": "#ff8f2e"
+  },
+  "c": {
+   "n": "Chemistry",
+   "c": "#3fd0e8"
+  }
+ },
+ "STAFF": [
+  {
+   "id": "co",
+   "name": "Assistant Coach Brennan",
+   "role": "Assistant",
+   "look": {
+    "shirt": "#2b3a4a",
+    "shorts": "#2b3a4a",
+    "track": 1,
+    "skin": "#e0ac83",
+    "hair": "#2a1c12",
+    "hs": 0
+   },
+   "x": -30,
+   "z": 24
+  },
+  {
+   "id": "wart",
+   "name": "Groundsman Kowalski",
+   "role": "Groundsman",
+   "look": {
+    "shirt": "#5a6b3e",
+    "shorts": "#3b4a2a",
+    "track": 1,
+    "skin": "#e0ac83",
+    "hair": "#a0a0a0",
+    "hs": 3,
+    "cap": 1
+   },
+   "x": 58,
+   "z": -18
+  },
+  {
+   "id": "physio",
+   "name": "Dr. Lena Moll",
+   "role": "Physio",
+   "look": {
+    "shirt": "#f4f6f7",
+    "shorts": "#2b3a4a",
+    "track": 1,
+    "skin": "#f1c9a5",
+    "hair": "#4a3020",
+    "hs": 1
+   },
+   "x": -46,
+   "z": 20
+  },
+  {
+   "id": "praes",
+   "name": "Chairman Ashcroft",
+   "role": "Chairman",
+   "look": {
+    "shirt": "#22303c",
+    "shorts": "#22303c",
+    "track": 1,
+    "skin": "#f1c9a5",
+    "hair": "#d9d9d9",
+    "hs": 3
+   },
+   "x": -46,
+   "z": -6
+  }
+ ]
+}
