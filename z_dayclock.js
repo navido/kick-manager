@@ -2,7 +2,7 @@
 const DAYLEN=40,DCNIGHT=8,DC={k:'',s:-1,t:0,from:0,end:0,last:0,free:0,busy:0,ctx:0,skip:0,auto:0,rep:0};
 /* seconds a planned slot needs on screen, so it starts early enough to end with the slot */
 function dcNeed(){if(flNow())return 0;if(twBlock(twNow()))return 1.3;const x=twItem(twNow());return !x?0:TWI[x.k].tr?7.8:x.k==='fam'?6.5:1.5}
-const dcStop=()=>document.hidden||!S.club||WZ||M||MG.on||HT||GD.mow||CTL.mow||(CINE?CINE.kind!=='day':PAUSE);
+const dcStop=()=>document.hidden||!S.club||document.getElementById('intro')||WZ||M||MG.on||HT||GD.mow||CTL.mow||(CINE?CINE.kind!=='day':PAUSE);
 const dcNext=nextBtn;
 /* a tap on Next jumps the clock to the end of the slot, so the rest of the day keeps its pace */
 nextBtn=function(){if(!PAUSE&&!CINE&&S.club&&S.day<5)DC.skip=1;return dcNext.apply(this,arguments)};

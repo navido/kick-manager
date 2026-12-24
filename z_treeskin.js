@@ -4,7 +4,7 @@
 (function(){const css=`
 .ttint{background:linear-gradient(rgba(11,13,12,.15),rgba(11,13,12,.55) 16%,rgba(11,13,12,.86) 38%,rgba(11,13,12,.93))!important}
 .tsk-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 14px 0}
-.tsk-back{height:40px;padding:0 14px 0 10px;border:0;border-radius:99px;background:rgba(0,0,0,.4);color:#f3f5f4;font:700 14px Barlow;backdrop-filter:blur(8px)}
+.tsk-back{white-space:nowrap;height:40px;padding:0 14px 0 10px;border:0;border-radius:99px;background:rgba(0,0,0,.4);color:#f3f5f4;font:700 14px Barlow;backdrop-filter:blur(8px)}
 .tsk-chips{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}.tsk-chips span{padding:6px 8px;border-radius:99px;background:rgba(0,0,0,.4);font:700 12px Barlow}
 .tsk-tabs{display:flex;gap:4px;margin:12px 12px 0;padding:4px;border-radius:16px;background:rgba(20,24,23,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.08)}
 .tsk-tabs button{flex:1;height:40px;border:0;border-radius:12px;background:transparent;color:#c4cac7;font:700 13px Barlow}.tsk-tabs button.on{background:#f3f5f4;color:#0b0d0c}
