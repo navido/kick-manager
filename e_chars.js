@@ -48,7 +48,7 @@ function blocked(x,z){return navBlocked(x,z)}
 /* Personal */
 const STAFF=[{id:'co',name:'Assistant Coach Brennan',role:'Assistant',look:{shirt:'#2b3a4a',shorts:'#2b3a4a',track:1,skin:'#e0ac83',hair:'#2a1c12',hs:0},x:-30,z:24},
   {id:'wart',name:'Groundsman Kowalski',role:'Groundsman',look:{shirt:'#5a6b3e',shorts:'#3b4a2a',track:1,skin:'#e0ac83',hair:'#a0a0a0',hs:3,cap:1},x:58,z:-18},
-  {id:'physio',name:'Dr. Lena Moll',role:'Physio',look:{shirt:'#f4f6f7',shorts:'#2b3a4a',track:1,skin:'#f1c9a5',hair:'#4a3020',hs:1},x:-46,z:20},
+  {id:'physio',name:'Dr. Lena Moll',role:'Physio',look:{shirt:'#f4f6f7',shorts:'#2b3a4a',track:1,skin:'#f1c9a5',hair:'#4a3020',hs:1,w:1},x:-46,z:20},
   {id:'praes',name:'Chairman Ashcroft',role:'Chairman',look:{shirt:'#22303c',shorts:'#22303c',track:1,skin:'#f1c9a5',hair:'#d9d9d9',hs:3},x:-46,z:-6}];
 function spawnAll(){T.me=new Ent({kind:'me',x:S.me[0],z:S.me[1],speed:6.2,look:meLook()});
   T.pl={};allPlayers().forEach(p=>{T.pl[p.id]=new Ent({kind:'pl',p,x:-40+R()*20,z:20+R()*8,speed:2.4+R()*.8,look:kitLook(p)})});

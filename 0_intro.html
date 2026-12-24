@@ -44,6 +44,7 @@
 #intro .w1{margin-top:.08em;animation:inSlamL .42s cubic-bezier(.15,1.35,.4,1) .7s both}
 #intro .w2{font-size:clamp(50px,min(20.5vw,11.6vh),130px);animation:inSlamR .42s cubic-bezier(.15,1.35,.4,1) 1.05s both}
 #intro .w3{margin-top:20px!important;font-size:clamp(17px,min(5.4vw,2.8vh),28px);text-transform:none;letter-spacing:.02em;text-shadow:0 2px 8px rgba(5,20,80,.7);animation:inFade .4s 1.5s both}
+#intro .w3:empty{display:none}
 #intro .stage{position:absolute;inset:0;animation:inShake .3s linear .77s 1,inShake2 .3s linear 1.12s 1}
 /* player: a figure of simple blocks, running on the spot while the pitch rolls by */
 #intro .pl{position:absolute;left:50%;bottom:var(--fy);width:120px;height:200px;margin-left:-92px;transform-origin:50% 100%;animation:inRunIn 1s cubic-bezier(.2,.8,.3,1) 1.75s both}
@@ -116,7 +117,7 @@
     </div>
     <div class="near"><span class="cl" style="--w:130vmin;--x:-42%;--y:52%"></span><span class="cl" style="--w:120vmin;--x:34%;--y:63%;--s:1.7s"></span><span class="cl" style="--w:150vmin;--x:-25%;--y:78%;--s:2.1s"></span><span class="cl" style="--w:90vmin;--x:58%;--y:42%;--s:1.6s"></span></div>
     <div class="pb p1"></div><div class="pb p2"></div><div class="pb p3"></div>
-    <div class="ttl"><span class="w0">Welcome to</span><span class="w1" data-raw>Kick</span><span class="w2" data-raw>Manager</span><span class="w3">Friday night under the lights</span></div>
+    <div class="ttl"><span class="w0">Welcome to</span><span class="w1" data-raw>Kick</span><span class="w2" data-raw>Manager</span><span class="w3"></span></div>
   </div>
   <div class="ft"><div class="slot"><div class="ld" role="status"><span class="lt"></span><u><i></i></u></div><button type="button" class="kick">Tap to kick off</button></div><div class="lgs" role="group" aria-label="Language"></div></div>
   <div class="wh"></div>
