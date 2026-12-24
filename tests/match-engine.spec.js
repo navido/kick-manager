@@ -15,7 +15,7 @@ const test = base.test.extend({
     await context.close();
   }, { scope: 'worker', timeout: 120_000 }],
   game: async ({ world: game }, use) => {
-    await game.ev(`(()=>{ if(MG.on)mgEnd(); if(CINE)endCine(true); M=null; $('#match').classList.remove('on');
+    await game.ev(`(()=>{ if(MG.on)mgEnd(); if(CINE)endCine(true); M=null; $('#match').classList.remove('on'); if($('#lslots'))lineupEnd();
       $('#hud').classList.remove('hide'); $('#dock').classList.remove('hide'); FL.q.length=0; TRQ.length=0; })()`);
     await game.closeSheet();
     await game.page.waitForTimeout(150);
