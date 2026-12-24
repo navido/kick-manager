@@ -34,7 +34,7 @@ When you fix a bug, remove the mark.
 | MATCH-20 | A sent-off goalkeeper keeps saving shots. |
 | MATCH-38 | With a mouse, the Leave and Skip buttons of a mini game do nothing. |
 | UI-42 | With a mouse, the Leave button of the bus drive does nothing. |
-| UI-18 | "How to play" opened from the menu does not pause the game. |
+| UI-18 | "How to play" opened from the menu can leave the game running, depending on animation timing. |
 | UI-27 | Tapping a point in the top bar shows no explanation. |
 | WEEK-15 | A training wish deletes a "you play on Saturday" promise. |
 | WEEK-16 | Some training stations allow evening training without floodlights. |
