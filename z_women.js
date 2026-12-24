@@ -6,10 +6,11 @@ function wmSet(p,w){if(!p)return p;if(!!p.w===!!w)return p;if(w){p.nm0=p.name;p.
 {const _m=mkPlayer;mkPlayer=function(){const p=_m.apply(this,arguments);return wmSet(p,WMG===null?wmOn():WMG)}}
 function wmTurn(g){if((S.gen||'m')===g)return;S.gen=g;[...S.players,...S.youth].forEach(p=>wmSet(p,g==='w'));if(S.tm)S.tm=null;S.t2=null;for(const k in PCACHE)delete PCACHE[k]}
 {const _k=kitLook;kitLook=function(p){const r=_k.apply(this,arguments);if(p&&p.w){r.w=1}return r}}
-/* words: he and she */
+/* words: he and she. Other languages carry both forms in their file (0_lang.js) */
+KML.fem=()=>!!S&&wmOn();
 function wmTx(t){if(/chairman|Kowalski|father|grandad|binocular|streaker|biscuits|Brennan|Bloke/i.test(t))return t;const M_={he:'she',his:'her',him:'her',himself:'herself',lad:'lass',lads:'girls'};return t.replace(/\b(he|his|him|himself|lads|lad)\b/gi,m=>{const r=M_[m.toLowerCase()];return m[0]===m[0].toUpperCase()?r[0].toUpperCase()+r.slice(1):r})}
 {const walk=n=>{if(n.nodeType===3){const v=wmTx(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v;return}if(n.nodeType!==1||/^(SCRIPT|STYLE|INPUT|CANVAS|SVG)$/i.test(n.tagName))return;n.childNodes.forEach(walk)};
- const ob=new MutationObserver(L=>{if(!S||!wmOn())return;L.forEach(m=>m.addedNodes.forEach(walk))});ob.observe($('#app'),{childList:true,subtree:true})}
+ const ob=new MutationObserver(L=>{if(!S||!wmOn()||KML.id!=='en')return;L.forEach(m=>m.addedNodes.forEach(walk))});ob.observe($('#app'),{childList:true,subtree:true})}
 /* ---------- wizard: the first question ---------- */
 WZS.unshift({id:'gen',k:'Your job',c:'var(--ok)',t:'Which team do you manage?',f:.42,shot:()=>({c:[8,1.06,5],d:[0,.05,1],w:2.5,h:2.2,fov:30})});
 {const _i=wzInit;wzInit=function(){const r=_i.apply(this,arguments);SETUP.gen=SETUP.gen||'m';return r};
