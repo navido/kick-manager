@@ -62,8 +62,11 @@ async function startNext(game, number) {
 
 test('MATCH-81 two seasons with promotion and relegation keep the game consistent', async ({ game }) => {
   test.setTimeout(600_000);
-  // A trophy reveal can open at any moment and covers the buttons. A player taps it away.
-  await game.page.addLocatorHandler(game.page.locator('#trrev.on'), () => game.ev('trNext()'));
+  // Trophy, youth intake and deadline day scenes can open at any moment and cover the
+  // buttons, mostly on slow machines. A player closes them, so the test does too.
+  for (const [scene, close] of [['#trrev.on', 'trNext()'], ['#wkx.on', 'wkClose()'], ['#ddx.on', 'ddShut(),ddEnd()']]) {
+    await game.page.addLocatorHandler(game.page.locator(scene), () => game.ev(close));
+  }
 
   // Season 1: the club wins the league.
   await season(game, `S.teams[0].P+=100`);
