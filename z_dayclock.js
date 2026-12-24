@@ -1,5 +1,5 @@
 /* ===== The day runs by itself: 40 seconds from one morning to the next, the night included. Next only skips ahead (z_dayclock.js) ===== */
-const DAYLEN=40,DC={k:'',s:-1,t:0,from:0,end:0,last:0,free:0,busy:0,ctx:0,skip:0,auto:0,rep:0};
+const DAYLEN=40,DCNIGHT=8,DC={k:'',s:-1,t:0,from:0,end:0,last:0,free:0,busy:0,ctx:0,skip:0,auto:0,rep:0};
 /* seconds a planned slot needs on screen, so it starts early enough to end with the slot */
 function dcNeed(){if(flNow())return 0;if(twBlock(twNow()))return 1.3;const x=twItem(twNow());return !x?0:TWI[x.k].tr?7.8:x.k==='fam'?6.5:1.5}
 const dcStop=()=>document.hidden||!S.club||WZ||M||MG.on||HT||GD.mow||CTL.mow||(CINE?CINE.kind!=='day':PAUSE);
@@ -12,7 +12,8 @@ function dcTick(){const now=performance.now(),dt=Math.min(1,(now-DC.last)/1000);
   const k=S.season+'_'+S.week+'_'+S.day;
   if(k!==DC.k){const c=S.clk;DC.t=!DC.k&&c&&c.k===k?c.t:0;DC.k=k;DC.s=-1;DC.skip=0}
   DC.t+=dt;
-  if(CINE){DC.s=-1;DC.free=0;dcBar();return}
+  /* the night scene follows the frame rate, so a slow phone gets it cut short */
+  if(CINE){DC.s=-1;DC.free=0;dcBar();if(DC.t>DCNIGHT)endCine(true);return}
   if(DC.s!==S.slot){if(DC.skip&&DC.s>=0)DC.t=Math.max(DC.t,DC.end);DC.s=S.slot;DC.skip=0;DC.auto=0;DC.busy=0;DC.ctx=0;dcSplit()}
   S.clk={k,t:Math.min(DC.t,DAYLEN)};dcBar();
   if(TR.on||TWU.busy){if(TR.on&&DC.auto)TR.dur=Math.min(TR.dur,5800);DC.free=0;return}
