@@ -10,7 +10,10 @@ function flNext(){const o=FL.on=FL.q.shift();if(!o)return;const e=flEl(),h=$('#h
    ${g.length?`<div class="flg">${g.map(k=>`<span data-fk="${k}" style="color:${CAT[k].c}">${stIc(k,14)}<b>+${num(Math.round(o.gains[k]))}</b></span>`).join('')}</div>`:''}<div class="flr">${flRows(o.rows)}</div>${o.act?`<button data-flact="1">${esc(o.act[0])}</button>`:''}`;
   const c=e.querySelector('canvas[data-por]');if(c){const id=c.dataset.por,p=id.startsWith('s:')?staffP(id.slice(2)):findP(+id);if(p)putCanvas(c,portrait(p,44,44))}
   e.className='on';$('#app').classList.add('flon');if(o.pay)g.forEach((k,i)=>setTimeout(()=>{const s=FL.on===o&&e.querySelector(`[data-fk="${k}"]`),v=Math.round(o.gains[k]);if(!s){gain(k,v);return}const r=s.getBoundingClientRect();gain(k,v,r.left+r.width/2,r.top+r.height/2);s.classList.add('gone')},850+i*170));
-  clearTimeout(FL.t);if(!o.live)FL.t=setTimeout(flOut,o.ms||3200)}
+  clearTimeout(FL.t);if(!o.live)FL.t=setTimeout(flOut,o.ms||3200);if(o.run)flRun(e,o.ms)}
+/* the training card stays 5 seconds, a bar shows how long */
+const FL_TRAIN=5000;
+function flRun(e,ms){const b=document.createElement('i');b.className='flrun';e.appendChild(b);b.animate([{transform:'scaleX(1)'},{transform:'scaleX(0)'}],{duration:ms,fill:'forwards'})}
 const flRows=r=>(r||[]).map(([t,c])=>`<span${c?` style="color:${c}"`:''}>${esc(t)}</span>`).join('');
 function flOut(){const e=FL.el;clearTimeout(FL.t);if(!e||!FL.on)return;const o=FL.on;e.className='on out';FL.t=setTimeout(()=>{if(FL.on!==o)return;e.className='';$('#app').classList.remove('flon');FL.on=null;if(FL.q.length)flNext()},230)}
 /* short text that rises from somebody's head */
@@ -24,8 +27,8 @@ trainReport=function(){const ups=UPS||[],cat=TR.cat,sum=Math.round(TR.sum||0),o=
   const hurt=TR.ps.filter(p=>p.inj),last=n=>n.split(' ').pop(),rows=ups.slice(0,4).map(([p,k])=>[`${last(p.name)} · ${CAT[k].n} ${p.a[k]}`,CAT[k].c]);if(ups.length>4)rows.push([`+${ups.length-4} more improved`]);hurt.forEach(p=>rows.push([`${last(p.name)} is hurt · ${p.inj} days`,'#ff8a7e']));
   ups.slice(0,8).forEach(([p,k],i)=>flPop(T.pl[p.id],`▲ ${CAT[k].n} ${p.a[k]}`,CAT[k].c,i*130));
   const b=e&&FL.on===o&&o&&e.querySelector('.flb');
-  if(b){b.querySelector('b').textContent='+'+num(sum);e.querySelector('.flr').innerHTML=flRows(rows);const r=b.getBoundingClientRect();setTimeout(()=>{gain(cat,sum,r.left+r.width/2,r.top+r.height/2);b.classList.add('gone')},450);o.live=0;o.t0=performance.now();clearTimeout(FL.t);FL.t=setTimeout(flOut,rows.length?3600:2000)}
-  else{if(sum)gain(cat,sum);if(rows.length)flow({title:'Training done',rows})}
+  if(b){b.querySelector('b').textContent='+'+num(sum);e.querySelector('.flr').innerHTML=flRows(rows);const r=b.getBoundingClientRect();setTimeout(()=>{gain(cat,sum,r.left+r.width/2,r.top+r.height/2);b.classList.add('gone')},450);o.live=0;o.res=1;o.t0=performance.now();clearTimeout(FL.t);FL.t=setTimeout(flOut,FL_TRAIN);flRun(e,FL_TRAIN)}
+  else{if(sum)gain(cat,sum);if(rows.length)flow({title:'Training done',rows,ms:FL_TRAIN,run:1})}
   twWait(1500)};
 /* ---- a talk is answered on the spot ---- */
 function flAnswer(p,e){const up=e.heart>0,pr=typeof p.promise==='number'?CK[p.promise]:null;
@@ -51,6 +54,7 @@ function flWait(ms){TWU.busy=1;TWU.done=()=>{clearTimeout(TWU.t);TWU.busy=0;TWU.
 {const st=document.createElement('style');st.textContent=`
 #flc{position:absolute;left:12px;right:12px;max-width:420px;margin:0 auto;z-index:8;display:none;padding:11px 14px 12px;border-radius:16px;background:rgba(14,18,18,.9);color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.1);font-family:Barlow,sans-serif}
 #flc.on{display:block;animation:flin .34s cubic-bezier(.2,.9,.25,1.1)}#flc.out{opacity:0;transform:translateY(-10px);transition:opacity .2s,transform .2s}@keyframes flin{from{opacity:0;transform:translateY(-16px) scale(.97)}}
+#flc .flrun{display:block;height:4px;border-radius:2px;margin-top:10px;background:#21d07a;transform-origin:0 50%}
 #flc .flh{display:flex;align-items:center;gap:11px}#flc canvas{border-radius:10px;flex:none}#flc .flt{flex:1;min-width:0}#flc .flt b{display:block;font:800 21px/1.08 'Barlow Condensed',Barlow}#flc .flt small{display:block;font:500 13.5px/1.3 Barlow;color:rgba(255,255,255,.72);margin-top:2px}
 #flc .flsay{margin:7px 0 0;font:600 15.5px/1.35 Barlow}#flc .flb{display:flex;align-items:center;gap:4px;font:800 30px/1 'Barlow Condensed',Barlow;transition:opacity .25s}#flc .flb b{font:inherit;min-width:46px;text-align:right}#flc .flb.hit b{animation:flhit .22s}@keyframes flhit{40%{transform:scale(1.16)}}
 #flc .flg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:9px}#flc .flg span{display:flex;align-items:center;font:800 20px/1 'Barlow Condensed',Barlow;transition:opacity .25s}#flc .gone{opacity:.28}
