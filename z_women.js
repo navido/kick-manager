@@ -5,12 +5,7 @@ const wmOn=()=>S.gen==='w';let WMG=null;
 function wmSet(p,w){if(!p)return p;if(!!p.w===!!w)return p;if(w){p.nm0=p.name;p.hs0=p.hs;const r=rng(p.id*613+7),l=String(p.name).split(' ').slice(1).join(' ');p.name=WF[Math.floor(r()*WF.length)]+' '+l;p.hs=Math.floor(r()*4);p.w=1}else{p.name=p.nm0||p.name;p.hs=p.hs0===undefined?p.hs:p.hs0;p.w=0}return p}
 {const _m=mkPlayer;mkPlayer=function(){const p=_m.apply(this,arguments);return wmSet(p,WMG===null?wmOn():WMG)}}
 function wmTurn(g){if((S.gen||'m')===g)return;S.gen=g;[...S.players,...S.youth].forEach(p=>wmSet(p,g==='w'));if(S.tm)S.tm=null;S.t2=null;for(const k in PCACHE)delete PCACHE[k]}
-{const _k=kitLook;kitLook=function(p){const r=_k.apply(this,arguments);if(p&&p.w){r.hw=[3,4,2,3][p.hs|0];r.scale=.965}return r}}
-/* portrait: long hair, bun, curls */
-{const _p=portrait;portrait=function(p,w,h){if(!p||!p.w)return _p.apply(this,arguments);const key='w'+p.id+'_'+w+'_'+h;if(PCACHE[key])return PCACHE[key];const q=Object.assign({},p,{id:'w_'+p.id,hs:1}),base=_p.call(this,q,w,h),c=document.createElement('canvas');c.width=base.width;c.height=base.height;const g=c.getContext('2d');g.drawImage(base,0,0);g.scale(2,2);
-  const cx=w/2,b=h,hs=Math.min(w,h)*.26,s=p.hs|0;g.fillStyle=p.hair;const cap=()=>{g.beginPath();g.ellipse(cx,b-hs*3.5,hs*.95,hs*.8,0,Math.PI,0);g.quadraticCurveTo(cx+hs*.5,b-hs*3.75,cx-hs*.1,b-hs*3.95);g.quadraticCurveTo(cx-hs*.6,b-hs*3.7,cx-hs*.95,b-hs*3.45);g.fill()},side=(q,l)=>{g.beginPath();g.moveTo(cx+q*hs*.62,b-hs*3.75);g.quadraticCurveTo(cx+q*hs*1.35,b-hs*3.2,cx+q*hs*(l>1.5?1.15:1.02),b-hs*(3.1-l));g.quadraticCurveTo(cx+q*hs*.62,b-hs*(3-l),cx+q*hs*.74,b-hs*2.9);g.closePath();g.fill()};
-  if(s===0||s===3){side(1,1.75);side(-1,1.75);cap()}else if(s===1){g.beginPath();g.arc(cx,b-hs*4.42,hs*.42,0,7);g.fill();cap()}else{for(let i=0;i<13;i++){const a=Math.PI*(.86+i/12*1.28);g.beginPath();g.arc(cx+Math.cos(a)*hs*.98,b-hs*3.2+Math.sin(a)*hs*1.02,hs*.3,0,7);g.fill()}}
-  return PCACHE[key]=c}}
+{const _k=kitLook;kitLook=function(p){const r=_k.apply(this,arguments);if(p&&p.w){r.w=1}return r}}
 /* words: he and she */
 function wmTx(t){if(/chairman|Kowalski|father|grandad|binocular|streaker|biscuits|Brennan|Bloke/i.test(t))return t;const M_={he:'she',his:'her',him:'her',himself:'herself',lad:'lass',lads:'girls'};return t.replace(/\b(he|his|him|himself|lads|lad)\b/gi,m=>{const r=M_[m.toLowerCase()];return m[0]===m[0].toUpperCase()?r[0].toUpperCase()+r.slice(1):r})}
 {const walk=n=>{if(n.nodeType===3){const v=wmTx(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v;return}if(n.nodeType!==1||/^(SCRIPT|STYLE|INPUT|CANVAS|SVG)$/i.test(n.tagName))return;n.childNodes.forEach(walk)};
@@ -20,7 +15,6 @@ WZS.unshift({id:'gen',k:'Your job',c:'var(--ok)',t:'Which team do you manage?',f
 {const _i=wzInit;wzInit=function(){const r=_i.apply(this,arguments);SETUP.gen=SETUP.gen||'m';return r};
  const _s=wzSync;wzSync=function(){wmTurn(SETUP.gen||'m');return _s.apply(this,arguments)};
  const _c=wzCast;wzCast=function(anim){if(!WZ||WZS[WZ.i].id!=='gen')return _c.apply(this,arguments);const i=WZ.i;WZ.i=WZS.findIndex(q=>q.id==='kit');try{return _c.call(this,anim==='gen'?'kit':anim)}finally{WZ.i=i}};
- const _h=hero;hero=function(o){if(o&&o.kit&&wmOn())o=Object.assign({},o,{hs:({0:3,1:4,5:2})[o.hs|0]});return _h.call(this,o)};
  const _p=wzPanel;wzPanel=function(){if(WZS[WZ.i].id!=='gen')return _p.apply(this,arguments);return `<div class="wzgn">${[['w','Women'],['m','Men']].map(([k,n])=>`<button data-wz="gen:${k}" aria-pressed="${(SETUP.gen||'m')===k}"><b>${n}</b></button>`).join('')}</div><p class="wzn" style="margin-top:14px">The club has both. You run this one, the other plays its own league and you decide how much the club puts into it.</p>`};
  const _a=wzAct;wzAct=function(a){if(a.startsWith('gen:')){SETUP.gen=a.slice(4);wzPan();wzPaint('gen');return}return _a.apply(this,arguments)}}
 /* ---------- the other team ---------- */
