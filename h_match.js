@@ -11,7 +11,7 @@ function formCounts(f){const p=f.split('-').map(Number);return {DF:p[0],MF:p.sli
 function applyForm(){const f=FORMS[S.form]?S.form:'4-4-2';FORM=FORMS[f];const c=formCounts(f);SLOTPOS=['GK',...Array(c.DF).fill('DF'),...Array(c.MF).fill('MF'),...Array(c.ST).fill('ST')]}
 applyForm();
 const MIX=[{k:.2,t:.14,d:.46,c:.2},{k:.28,t:.24,d:.26,c:.22},{k:.32,t:.34,d:.14,c:.2}];
-const CMDS=[{k:'press',n:'Press'},{k:'build',n:'Build-up'},{k:'attack',n:'Attack'},{k:'park',n:'Park the bus'},{k:'focus',n:'Focus'}];
+const CMDS=[{k:'press',n:'Pressing'},{k:'build',n:'Build-up'},{k:'attack',n:'Attack'},{k:'park',n:'Park the bus'},{k:'focus',n:'Focus'}];
 function autoLineup(){const av=S.players.filter(p=>!p.inj),used=new Set(),take=(pos,key,n)=>av.filter(p=>!used.has(p.id)).sort((a,b)=>(b.pos===pos)-(a.pos===pos)||b.a[key]-a.a[key]).slice(0,n).map(p=>{used.add(p.id);return p.id});
   const c=formCounts(FORMS[S.form]?S.form:'4-4-2');return [...take('GK','d',1),...take('DF','d',c.DF),...take('MF','k',c.MF),...take('ST','t',c.ST)]}
 let LSEL=-1;

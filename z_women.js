@@ -11,10 +11,11 @@ function wmTurn(g){if((S.gen||'m')===g)return;S.gen=g;[...S.players,...S.youth].
   const cx=w/2,b=h,hs=Math.min(w,h)*.26,s=p.hs|0;g.fillStyle=p.hair;const cap=()=>{g.beginPath();g.ellipse(cx,b-hs*3.5,hs*.95,hs*.8,0,Math.PI,0);g.quadraticCurveTo(cx+hs*.5,b-hs*3.75,cx-hs*.1,b-hs*3.95);g.quadraticCurveTo(cx-hs*.6,b-hs*3.7,cx-hs*.95,b-hs*3.45);g.fill()},side=(q,l)=>{g.beginPath();g.moveTo(cx+q*hs*.62,b-hs*3.75);g.quadraticCurveTo(cx+q*hs*1.35,b-hs*3.2,cx+q*hs*(l>1.5?1.15:1.02),b-hs*(3.1-l));g.quadraticCurveTo(cx+q*hs*.62,b-hs*(3-l),cx+q*hs*.74,b-hs*2.9);g.closePath();g.fill()};
   if(s===0||s===3){side(1,1.75);side(-1,1.75);cap()}else if(s===1){g.beginPath();g.arc(cx,b-hs*4.42,hs*.42,0,7);g.fill();cap()}else{for(let i=0;i<13;i++){const a=Math.PI*(.86+i/12*1.28);g.beginPath();g.arc(cx+Math.cos(a)*hs*.98,b-hs*3.2+Math.sin(a)*hs*1.02,hs*.3,0,7);g.fill()}}
   return PCACHE[key]=c}}
-/* words: he and she */
+/* words: he and she. Other languages carry both forms in their file (0_lang.js) */
+KML.fem=()=>!!S&&wmOn();
 function wmTx(t){if(/chairman|Kowalski|father|grandad|binocular|streaker|biscuits|Brennan|Bloke/i.test(t))return t;const M_={he:'she',his:'her',him:'her',himself:'herself',lad:'lass',lads:'girls'};return t.replace(/\b(he|his|him|himself|lads|lad)\b/gi,m=>{const r=M_[m.toLowerCase()];return m[0]===m[0].toUpperCase()?r[0].toUpperCase()+r.slice(1):r})}
 {const walk=n=>{if(n.nodeType===3){const v=wmTx(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v;return}if(n.nodeType!==1||/^(SCRIPT|STYLE|INPUT|CANVAS|SVG)$/i.test(n.tagName))return;n.childNodes.forEach(walk)};
- const ob=new MutationObserver(L=>{if(!S||!wmOn())return;L.forEach(m=>m.addedNodes.forEach(walk))});ob.observe($('#app'),{childList:true,subtree:true})}
+ const ob=new MutationObserver(L=>{if(!S||!wmOn()||KML.id!=='en')return;L.forEach(m=>m.addedNodes.forEach(walk))});ob.observe($('#app'),{childList:true,subtree:true})}
 /* ---------- wizard: the first question ---------- */
 WZS.unshift({id:'gen',k:'Your job',c:'var(--ok)',t:'Which team do you manage?',f:.42,shot:()=>({c:[8,1.06,5],d:[0,.05,1],w:2.5,h:2.2,fov:30})});
 {const _i=wzInit;wzInit=function(){const r=_i.apply(this,arguments);SETUP.gen=SETUP.gen||'m';return r};
