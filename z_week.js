@@ -126,7 +126,7 @@ function twHtml(){const nx=S.day>=5,w=twS(),l=twLoad(nx),L=twLoadTxt(l),e=twEst(
   <div class="twg"><div class="twr hd"><span></span><small>Morning</small><small>Afternoon</small><small>Evening</small></div>${[0,1,2,3,4,5,6].map(row).join('')}</div>
   ${tc?`<p class="twn">Travel and hotel this week: ${fmt(tc)}, paid with the weekly bills.</p>`:''}
   <div class="gl"><span>Start from a template</span></div><div class="twt">${Object.entries(TWT).map(([k,[n,d]])=>`<button data-tw="tpl:${k}" ${k==='last'&&!w.last?'disabled':''}><b>${n}</b><small>${k==='last'&&!w.last?'From week 2':d}</small></button>`).join('')}</div>
-  <p class="twn">Next runs the planned slot. Planned training gives ${Math.round(TW_BON*100)} % more. You can always do something else instead. The plan carries over to the next week.</p>
+  <p class="twn">Planned slots run by themselves. Next only skips ahead. Planned training gives ${Math.round(TW_BON*100)} % more. You can always do something else instead. The plan carries over to the next week.</p>
   ${S.day<5?`<button class="btn" data-autoweek="1" style="margin-top:14px">Skip to Saturday</button><p class="twn" style="text-align:center">Skipping is quicker. Leading sessions yourself earns more, above all with good facilities.</p>`:''}<button class="btn ghost" data-close>Close</button>`}
 calendar=function(){TWU.sel=-1;twS();save();openPage(twHtml(),{back:'Grounds'})};
 function twPaint(){const y=card.scrollTop;card.innerHTML='<div class="grab"></div>'+twHtml();card.scrollTop=y}
