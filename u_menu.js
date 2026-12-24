@@ -89,11 +89,15 @@ function howGo(i,first){if(!HT)return;if(i>=HOW.length){howEnd();return}if(i<0)r
   <div class="hwdots">${HOW.map((_,j)=>`<button data-hw="${j}" aria-label="Step ${j+1}" class="${j===i?'on':''}"></button>`).join('')}</div>
   <div class="hwbtn">${i?'<button class="btn ghost" data-hw="back">Back</button>':'<span></span>'}<button class="btn" data-hw="next">${i===HOW.length-1?'Let’s go':'Next'}</button></div></div></div>`}
 function howEnd(){if(!HT)return;const p=HT.prev;HT=null;$('#app').classList.remove('howon');const el=$('#howto');el.classList.add('out');setTimeout(()=>{el.classList.remove('on','out');el.innerHTML=''},380);CAM.focus=null;camTween({yaw:p.yaw,el:p.el,zoom:p.zoom},900);PAUSE=false;save()}
+/* back to the start screen: save and load the page again */
+function toStart(){save();location.reload()}
+/* phones keep the game open in the background. Back after ten minutes: start screen, but never in the middle of a match, a training or a sheet */
+{let away=0;document.addEventListener('visibilitychange',()=>{if(document.hidden){away=Date.now();return}if(away&&Date.now()-away>6e5&&mgCan()&&!MENU&&!document.getElementById('intro'))toStart()})}
 function showTitle(){save();PAUSE=true;let t=$('#title');if(!t){t=document.createElement('div');t.id='title';$('#app').appendChild(t)}
   t.innerHTML=`<div class="tt"><canvas id="ttCrest" width="240" height="240"></canvas><h1>Kick Manager</h1><p>${esc(CLUB)} · ${LVLN[lvl()]} · Week ${S.week}</p>
   <button class="btn" data-tt="go">Continue</button><button class="btn ghost" data-tt="new">New game</button><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn ghost" data-tt="exp" style="margin-top:0">Export save</button><button class="btn ghost" data-tt="imp" style="margin-top:0">Import save</button></div></div>`;t.classList.add('on');
   drawCrest($('#ttCrest').getContext('2d'),120,124,215,CC[0],CC[1]);
-  t.onclick=e=>{const b=e.target.closest('[data-tt]');if(!b)return;const k=b.dataset.tt;if(k==='exp'){exportSave();return}if(k==='imp'){$('#importSave').click();return}t.classList.remove('on');PAUSE=false;if(k==='new')menuAct('reset')}}
+  t.onclick=e=>{const b=e.target.closest('[data-tt]');if(!b)return;const k=b.dataset.tt;if(k==='exp'){exportSave();return}if(k==='imp'){$('#importSave').click();return}if(k==='go'){toStart();return}t.classList.remove('on');PAUSE=false;if(k==='new')menuAct('reset')}}
 
 let DLNS;
 try{if(window.claude&&window.claude.use)window.claude.use('downloads').then(ns=>{DLNS=ns}).catch(()=>{DLNS=null})}catch(e){}
