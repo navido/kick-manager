@@ -59,7 +59,7 @@ function trainSheet(){let int=1;const w=CK.map(k=>allPlayers().filter(p=>p.wish=
   <p class="sub" id="intD">Normal: full XP, fitness −10</p><div class="gl">Session</div>${CK.map(k=>{const l=S.up[UNIT[k].st]||0;return `<button class="row" data-train="${k}"><span class="ic" style="background:${CAT[k].c}">${CAT[k].n[0]}</span><span>${UNIT[k].n}<small>${UNIT[k].d}${l?` · facility level ${l}`:''}${w[CK.indexOf(k)]?` · ${w[CK.indexOf(k)]} want this`:''}</small></span><span class="cost" style="color:${CAT[k].c}">${stIc(k,13)}${CAT[k].n}</span></button>`}).join('')}<button class="btn ghost" data-close>Cancel</button>`);TR.int=1}
 const TR={on:false,balls:[],int:1};
 function startTraining(cat){closeSheet().then(()=>{hideCtx();T.ents.forEach(e=>e.release&&e.release());const ps=allPlayers().filter(p=>!p.inj);TR.on=true;TR.cat=cat;TR.t0=performance.now();TR.dur=7500;TR.ps=ps;TR.next=0;TR.queue=[];UPS=[];
-  CAM.focus=[8,-2];CAM.zoom=.82;
+  if(!TR.quiet){CAM.focus=[8,-2];CAM.zoom=.82}
   const mult=(1+.25*(cat==='c'?S.up.lounge:S.up[UNIT[cat].st])*((S.up[UNIT[cat].st]||0)>=UP[UNIT[cat].st].lv.length?1.33:1))*(1+[0,.1,.2,.35][S.up.rasen]+S.up.tribuene*.05),inten=[.65,1,1.45][TR.int];const ssgB=(cat==='k'||cat==='c')?1+.15*(S.up.smallpitch||0):1;
   ps.forEach((p,i)=>{let x,z;const n=ps.length;
     if(cat==='k'){const gI=i%3,m=Math.floor(i/3),cx=[-10,8,26][gI],cz=-4,a=m/5*Math.PI*2;x=cx+Math.cos(a)*4;z=cz+Math.sin(a)*4}
@@ -80,7 +80,7 @@ function trainTick(dt,t){if(!TR.on)return;const el=t-TR.t0,cat=TR.cat;
     else if(cat==='c'){const a=T.pl[pick(ps).id],b=T.pl[pick(ps).id];if(a!==b)ball([a.x,.2,a.z],[b.x,.2,b.z],.8,2.4)}
     else{const i=Math.floor(R()*ps.length/2)*2,a=T.pl[ps[i]&&ps[i].id],b=T.pl[ps[i+1]&&ps[i+1].id];if(a&&b){a.G.position.x+=(b.x-a.x)*.15;ball([a.x,.2,a.z],[b.x,.2,b.z],.3,.2)}}}
   TR.balls=TR.balls.filter(B=>{B.t+=dt/B.dur;const k=Math.min(1,B.t);B.m.position.set(lerp(B.a[0],B.b[0],k),lerp(B.a[1],B.b[1],k)+Math.sin(k*Math.PI)*B.h,lerp(B.a[2],B.b[2],k));B.m.rotation.x+=dt*12;if(k>=1){if(B.end==='net'&&!B.fx){B.fx=1;B.b=[B.b[0]+.8,B.b[1]*.4,B.b[2]];B.a=[B.m.position.x,B.m.position.y,B.m.position.z];B.t=0;B.dur=.3;B.h=0;return true}T.sc.remove(B.m);return false}return true});
-  if(el>TR.dur&&!TR.queue.length){TR.on=false;CAM.focus=null;CAM.zoom=1;TR.ps.forEach(p=>{const e=T.pl[p.id];e.speed=2.4+R()*.8;e.act=null});CAM.zoom=CAM.uz;trainReport()}}
+  if(el>TR.dur&&!TR.queue.length){TR.on=false;if(!TR.quiet){CAM.focus=null;CAM.zoom=CAM.uz}TR.ps.forEach(p=>{const e=T.pl[p.id];e.speed=2.4+R()*.8;e.act=null});trainReport()}}
 const BALLG=new THREE.SphereGeometry(.13,12,8),BALLM=new THREE.MeshStandardMaterial({color:'#ffffff',roughness:.5});
 function ball(a,b,dur,h,end){const m=new THREE.Mesh(BALLG,BALLM);m.castShadow=true;T.sc.add(m);TR.balls.push({m,a,b,dur,h,t:0,end})}
 function trainReport(){const ups=UPS||[];UPS=null;openSheet(`<h2>Training report</h2><p class="sub">${UNIT[TR.cat].n} · ${['light','normal','hard'][TR.int]}</p>${ups.length?`<div class="gl">Improved</div>${ups.map(([p,k])=>`<div class="row" style="min-height:48px">${por(p.id,34,34)}<span>${esc(p.name)}<small>${CAT[k].n} now ${p.a[k]}</small></span><span class="cost" style="color:${CAT[k].c}">+1</span></div>`).join('')}`:'<p class="sub">No one levelled up today. The XP is saved.</p>'}
