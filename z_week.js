@@ -87,10 +87,10 @@ function twOver(hard){const l=twLoad();if(l<=17||!hard)return;if(R()<(l-17)*.02)
 function twShow(a,b){hideCtx();slotFx(a,b)}
 function twWait(ms,end){TWU.busy=1;TWU.done=()=>{TWU.busy=0;TWU.done=null;if(end)end();endSlot()};TWU.t=setTimeout(()=>{const f=()=>{if(!TWU.busy)return;if(TR.on){TWU.busy=0;TWU.done=null;if(end)end();return}if(PAUSE){TWU.t=setTimeout(f,400);return}TWU.done()};f()},ms)}
 /* family day: children run over the pitch for a few seconds */
-function twFamily(){try{if(!TWU.kids)TWU.kids=Array.from({length:12},(_,i)=>{const r=rng(i*31+5),big=i>8,e=new Ent({kind:'ex',id:'kid'+i,name:'Family',role:'Family',noPick:1,speed:big?2.2:3.6+r()*1.6,x:-20+i*2,z:24,look:{shirt:['#ff8f2e','#3fd0e8','#ff7eb6','#ffd23a','#f4f4f2',CC[0]][i%6],shorts:['#263238','#3b5ea8','#7a4a34'][i%3],track:big?1:0,skin:SKIN[Math.floor(r()*SKIN.length)],hair:HAIR[Math.floor(r()*HAIR.length)],hs:Math.floor(r()*4),scale:big?.95:.58+r()*.14}});return e});
+function twFamily(){try{if(!TWU.kids)TWU.kids=Array.from({length:12},(_,i)=>{const r=rng(i*31+5),big=i>8,e=new Ent({kind:'ex',id:'kid'+i,name:'Family',role:'Family',noPick:1,speed:big?2.2:3.6+r()*1.6,x:-20+i*2,z:24,look:{shirt:['#ff8f2e','#3fd0e8','#ff7eb6','#ffd23a','#f4f4f2',CC[0]][i%6],shorts:['#263238','#3b5ea8','#7a4a34'][i%3],track:big?1:0,skin:SKIN[Math.floor(r()*SKIN.length)],hair:HAIR[Math.floor(r()*HAIR.length)],hs:Math.floor(r()*4),scale:big?.95:.58+r()*.14,w:i%2,sd:i+90}});return e});
    TWU.kids.forEach((e,i)=>showEnt(e,-16+(i%6)*8+R()*3,16+R()*4));const run=()=>{if(!TWU.busy)return;TWU.kids.forEach((e,i)=>{if(i>8&&R()<.7)return;e.go(-14+R()*44,-14+R()*26)});TWU.kt=setTimeout(run,1700)};
-   allPlayers().forEach((p,i)=>{const e=T.pl[p.id];if(e&&e.G.visible&&!e.away&&!e.hold)e.go(-8+(i%8)*5,-6+Math.floor(i/8)*8)});CAM.focus=[8,2];const z=CAM.zoom;CAM.zoom=Math.min(z,.7);
-   twWait(6500,()=>{clearTimeout(TWU.kt);TWU.kids.forEach(e=>hideEnt(e,OUT[0],OUT[1]));CAM.focus=null;CAM.zoom=z});run()}catch(e){console.error(e);TWU.busy=0;twWait(1200)}}
+   allPlayers().forEach((p,i)=>{const e=T.pl[p.id];if(e&&e.G.visible&&!e.away&&!e.hold)e.go(-8+(i%8)*5,-6+Math.floor(i/8)*8)});const q=DC.run,z=CAM.zoom;if(!q){CAM.focus=[8,2];CAM.zoom=Math.min(z,.7)}
+   twWait(6500,()=>{clearTimeout(TWU.kt);TWU.kids.forEach(e=>hideEnt(e,OUT[0],OUT[1]));if(!q){CAM.focus=null;CAM.zoom=z}});run()}catch(e){console.error(e);TWU.busy=0;twWait(1200)}}
 /* ---- Skip to Saturday: the same plan, all at once ---- */
 autoWeek=function(){if(S.day>=5||TWU.busy||TR.on)return;closeSheet().then(()=>simRequest('week',()=>{const tot={k:0,t:0,d:0,c:0},did={};let as=0;UPS=[];twS();const inj0=new Set(allPlayers().filter(p=>p.inj).map(p=>p.id)),hurt=new Set();
   const note=n=>did[n]=(did[n]||0)+1;
@@ -126,7 +126,7 @@ function twHtml(){const nx=S.day>=5,w=twS(),l=twLoad(nx),L=twLoadTxt(l),e=twEst(
   <div class="twg"><div class="twr hd"><span></span><small>Morning</small><small>Afternoon</small><small>Evening</small></div>${[0,1,2,3,4,5,6].map(row).join('')}</div>
   ${tc?`<p class="twn">Travel and hotel this week: ${fmt(tc)}, paid with the weekly bills.</p>`:''}
   <div class="gl"><span>Start from a template</span></div><div class="twt">${Object.entries(TWT).map(([k,[n,d]])=>`<button data-tw="tpl:${k}" ${k==='last'&&!w.last?'disabled':''}><b>${n}</b><small>${k==='last'&&!w.last?'From week 2':d}</small></button>`).join('')}</div>
-  <p class="twn">Next runs the planned slot. Planned training gives ${Math.round(TW_BON*100)} % more. You can always do something else instead. The plan carries over to the next week.</p>
+  <p class="twn">Planned slots run by themselves. Next only skips ahead. Planned training gives ${Math.round(TW_BON*100)} % more. You can always do something else instead. The plan carries over to the next week.</p>
   ${S.day<5?`<button class="btn" data-autoweek="1" style="margin-top:14px">Skip to Saturday</button><p class="twn" style="text-align:center">Skipping is quicker. Leading sessions yourself earns more, above all with good facilities.</p>`:''}<button class="btn ghost" data-close>Close</button>`}
 calendar=function(){TWU.sel=-1;twS();save();openPage(twHtml(),{back:'Grounds'})};
 function twPaint(){const y=card.scrollTop;card.innerHTML='<div class="grab"></div>'+twHtml();card.scrollTop=y}

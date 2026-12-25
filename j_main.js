@@ -104,10 +104,17 @@ function foundClub(){const v=(x,d)=>(x||'').trim()||d;S.club={name:v(SETUP.name,
     if(b>0){[...S.players,...S.youth].forEach(p=>{CK.forEach(k=>p.a[k]+=Math.round(b*2.4));p.pot+=b*2});S.money=[0,2e6,1.2e6,7e5,4e5,25e4][lv];CK.forEach(k=>S.pts[k]+=b*40)}
     if(SETUP.mode==='built'){for(const k in UP)S.up[k]=UP[k].lv.length;S.cheat=true;CK.forEach(k=>S.pts[k]=9999);S.seen.intro=1}}
   applyClub()}
-function boot(){applyClub();initWorld();bakeStatic();buildNav();menuInit();spawnAll();if(!WZ)lifeInit();makeGhost();CAM.zoom=CAM.uz;setLight(S.day>=5?1:S.slot,true);CAM.tx=CAM.home[0];CAM.tz=CAM.home[1];hud();requestAnimationFrame(frame);
-if(!WZ&&!S.seen.intro){S.seen.intro=1;setTimeout(()=>howToPlay(true),700)}
-}
-if(!S.club)setupScreen();else boot();
+const BOOT=[()=>{applyClub();initWorld()},()=>bakeStatic(),()=>{buildNav();menuInit();spawnAll();if(!WZ)lifeInit();makeGhost()},()=>{CAM.zoom=CAM.uz;setLight(S.day>=5?1:S.slot,true);CAM.tx=CAM.home[0];CAM.tz=CAM.home[1];hud();requestAnimationFrame(frame)}];
+function boot(){BOOT.forEach(f=>f())}
+/* The start screen (0_intro.html) covers the world while it loads. Between two steps the browser may paint */
+{const wait=()=>new Promise(r=>setTimeout(r,60)),I=window.KMIntro;
+  const start=async()=>{PAUSE=true;await wait();
+    if(!S.club){setupScreen();I.step(.4);while(!T.sc||!WZ||!WZ.cam)await wait()}
+    else for(let i=0;i<BOOT.length;i++){BOOT[i]();I.step((i+1)/BOOT.length);await wait()}
+    I.ready({sound:()=>{sndUnlock();if(!SND.on||!SND.ctx)return;const go=()=>{SFX.kick();SFX.whistle(1);setTimeout(SFX.roar,250);I.say()};SND.ctx.state==='running'?go():SND.ctx.resume().then(go)},touch:()=>SFX.kick(),
+      done:o=>{if(WZ){if(WZ.cam&&!WZ.i){const s=wzShot(WZS[0]);WZ.v={p:s.p.map((v,i)=>v+[5,9,14][i]),l:s.l.slice(),fov:s.fov,f:s.f};wzFly(1900)}return}
+        PAUSE=false;if(!o.fast){const z=CAM.uz;CAM.zoom=z*2.6;camTween({yaw:CAM.yaw,el:CAM.el||.6155,zoom:z},1700)}if(!S.seen.intro){S.seen.intro=1;setTimeout(()=>howToPlay(true),700)}}})};
+  start().catch(e=>{console.error(e);I.fail()})}
 /* Tap a marker: act at once, no walking needed */
 document.getElementById('tags').addEventListener('pointerdown',ev=>{const el=ev.target.closest('.tap');if(!el||PAUSE||TR.on||M)return;ev.stopPropagation();ev.preventDefault();const k=el.dataset.k;
   if(k==='ev'){evNow();return}

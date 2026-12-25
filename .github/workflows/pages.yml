@@ -18,6 +18,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the version number counts the commits
       - run: pip install pillow
       - run: python3 build.py && python3 pwa/pwa.py
       - uses: actions/upload-pages-artifact@v3

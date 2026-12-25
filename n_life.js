@@ -2,13 +2,13 @@
 const EXTRA=[
   {id:'gk',name:'Goalkeeper Coach Okafor',role:'Goalkeeper coach',look:{shirt:'#2f3d22',shorts:'#2f3d22',track:1,skin:'#8d5a3b',hair:'#1a1310',hs:3},prop:'clip',plan:'gk'},
   {id:'fit',name:'Fitness Coach Ruiz',role:'Fitness coach',look:{shirt:'#c62828',shorts:'#1b2229',skin:'#c99a72',hair:'#2a1c12',hs:0},prop:'whistle',plan:'gym'},
-  {id:'ana',name:'Analyst Priya',role:'Video analyst',look:{shirt:'#37474f',shorts:'#263238',track:1,skin:'#b98a63',hair:'#120c08',hs:1},prop:'tab',plan:'ana'},
+  {id:'ana',name:'Analyst Priya',role:'Video analyst',look:{shirt:'#37474f',shorts:'#263238',track:1,skin:'#b98a63',hair:'#120c08',hs:1,w:1},prop:'tab',plan:'ana'},
   {id:'phx',name:'Physio Assistant Tom',role:'Physio assistant',look:{shirt:'#f4f6f7',shorts:'#2b3a4a',track:1,skin:'#f1c9a5',hair:'#b5835a',hs:0},prop:null,plan:'physio'},
   {id:'kitm',name:'Kit Man Derek',role:'Kit man',look:{shirt:'#1f2a33',shorts:'#1f2a33',track:1,skin:'#e8b996',hair:'#9a9a9a',hs:3,cap:1},prop:'basket',plan:'kit'},
-  {id:'clean',name:'Maureen',role:'Cleaner',look:{shirt:'#5c6bc0',shorts:'#3949ab',track:1,skin:'#f1c9a5',hair:'#c9c9c9',hs:1},prop:'broom',plan:'clean'},
+  {id:'clean',name:'Maureen',role:'Cleaner',look:{shirt:'#5c6bc0',shorts:'#3949ab',track:1,skin:'#f1c9a5',hair:'#c9c9c9',hs:1,w:1},prop:'broom',plan:'clean'},
   {id:'rep1',name:'Reporter, Hotham Echo',role:'Press',look:{shirt:'#8d6e63',shorts:'#4e342e',track:1,skin:'#e0ac83',hair:'#6d4c41',hs:1},prop:'pad',plan:'press',media:0},
   {id:'pho',name:'Photographer',role:'Press',look:{shirt:'#212121',shorts:'#424242',track:1,skin:'#f1c9a5',hair:'#3e2723',hs:0,cap:1},prop:'camera',plan:'photo',media:20},
-  {id:'tv',name:'TV Reporter',role:'Press',look:{shirt:'#0d47a1',shorts:'#1a237e',track:1,skin:'#c99a72',hair:'#1a1310',hs:1},prop:'mic',plan:'tv',media:50},
+  {id:'tv',name:'TV Reporter',role:'Press',look:{shirt:'#0d47a1',shorts:'#1a237e',track:1,skin:'#c99a72',hair:'#1a1310',hs:1,w:1},prop:'mic',plan:'tv',media:50},
   {id:'tvc',name:'Camera Operator',role:'Press',look:{shirt:'#455a64',shorts:'#263238',track:1,skin:'#e0ac83',hair:'#2a1c12',hs:0,cap:1},prop:'tvcam',plan:'tvc',media:50}];
 const EXLINES={gk:['“Hands like buckets today, gaffer.”','“The new hologram? I talk to it more than to my wife.”'],gym:['“Core, core, core. Nobody skips leg day here.”','“Ten more reps and they can go home.”'],
   ana:['“Their left back pushes up. We can hurt them there.”','“I clipped 40 minutes of throw-ins. You’re welcome.”'],physio:['“Ice, then stretching. Then more ice.”'],kit:['“Somebody keeps stealing the left socks.”','“Washed, dried, folded. Every single shirt.”'],
@@ -17,13 +17,13 @@ const LIFE={ex:{},fans:[],balls:[],t:0,flash:null,van:null,birds:null,birdT:20,v
 const PITCH={x0:-24,x1:40,z0:-22,z1:18},GOALS=[[-24,-2],[40,-2]],GYM=[-43,25],TABLE=[-41,19.6],KIOSK=[-24,39],BENCH=[[-20,26.6],[0,26.6],[20,26.6]];
 function lrand(a,b){return a+R()*(b-a)}
 /* Requisiten in die Hand */
-function addProp(e,kind){const h=e.c.A2,M=(g,c,x,y,z)=>{const m=new THREE.Mesh(g,LM(c));m.position.set(x,y,z);m.castShadow=true;h.add(m);return m};
+function addProp(e,kind){const h=e.c.A2,M=(g,c,x,y,z)=>{const m=new THREE.Mesh(g,LM(c));m.position.set(x+.08,y+.05,z);m.castShadow=true;h.add(m);return m};
   if(kind==='clip')M(new THREE.BoxGeometry(.04,.32,.24),'#d7ccc8',0,-.62,.12);
   if(kind==='tab')M(new THREE.BoxGeometry(.03,.26,.36),'#212121',0,-.62,.12);
   if(kind==='pad')M(new THREE.BoxGeometry(.03,.2,.14),'#fff8e1',0,-.62,.08);
   if(kind==='mic'){M(new THREE.CylinderGeometry(.03,.03,.22,6),'#212121',0,-.66,.1);M(new THREE.SphereGeometry(.06,8,6),'#424242',0,-.54,.1)}
   if(kind==='camera'){M(new THREE.BoxGeometry(.2,.16,.14),'#111',0,-.64,.12);M(new THREE.CylinderGeometry(.05,.05,.16,8),'#222',0,-.64,.24).rotation.x=Math.PI/2}
-  if(kind==='tvcam'){const m=M(new THREE.BoxGeometry(.22,.26,.5),'#263238',.05,-.3,.2);m.position.set(-.1,-.05,.15)}
+  if(kind==='tvcam'){const m=M(new THREE.BoxGeometry(.22,.26,.5),'#263238',.05,-.3,.2);m.position.set(.03,0,.15)}
   if(kind==='basket')M(new THREE.BoxGeometry(.4,.3,.3),'#8d6e63',-.2,-.62,.22);
   if(kind==='broom'){M(new THREE.CylinderGeometry(.02,.02,1.4,5),'#a1887f',0,-.9,.15);M(new THREE.BoxGeometry(.3,.12,.08),'#5d4037',0,-1.55,.15)}
   if(kind==='whistle')M(new THREE.SphereGeometry(.04,6,4),'#ffd600',0,-.62,.08)}
