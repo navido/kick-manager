@@ -32,3 +32,4 @@ For the offline app tests, first run `pip install pillow && python3 pwa/pwa.py`.
 - `game.ev(code)` runs code inside the game closure.
 - Helpers: `settle()`, `toSaturday()`, `playMatch()`, `nextWeek()`, `reload()`.
 - Tests do not draw the 3D world and use no network. Randomness is seeded.
+- Tests pass the start screen, run in English and stop the day clock. `prepare({ startScreen, dayClock })` turns them on.
