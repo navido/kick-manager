@@ -8,7 +8,9 @@ module.exports = defineConfig({
   fullyParallel: true,
   workers: process.env.CI ? 2 : 4,
   forbidOnly: !!process.env.CI,
-  reporter: process.env.CI ? [['list'], ['html', { open: 'never' }]] : 'list',
+  // One retry on the slow CI machines. A test that needs it is reported as "flaky".
+  retries: process.env.CI ? 1 : 0,
+  reporter: process.env.CI ? [['list'], ['github'], ['html', { open: 'never' }]] : 'list',
   use: {
     viewport: { width: 390, height: 844 },
     isMobile: true,
