@@ -48,6 +48,8 @@ test('UI-02 every wizard choice is in the saved game after Found club', async ({
   await wz(page, 'shorts:#111111');
   await wz(page, 'next');
   await page.fill('#su-mgr', 'Pat Vogel');
+  await wz(page, 'm.w:1');
+  await wz(page, 'tab:mgr:skin');
   await wz(page, 'm.skin:#8d5a3b');
   for (const [tab, action] of [['hair', 'm.hair:#b5462a'], ['hs', 'm.hs:4'], ['be', 'm.be:2'], ['fit', 'm.fit:1'], ['ex', 'm.ex:1']]) {
     await wz(page, `tab:mgr:${tab}`);
@@ -63,7 +65,7 @@ test('UI-02 every wizard choice is in the saved game after Found club', async ({
   const save = await game.stored();
   expect(save.club).toEqual({ name: 'Quill "Town" <b>', nick: 'The Quills', stadium: 'Inkpot Park', c1: '#d62d20', c2: '#f4f4f2', crest: { sh: 9, em: 13 } });
   expect(save.kit).toEqual({ pat: 'hoops', c1: '#f4f4f2', c2: '#d62d20', sh: '#111111' });
-  expect(save.mgr).toEqual({ name: 'Pat Vogel', skin: '#8d5a3b', hair: '#b5462a', hs: 4, be: 2, fit: 1, ex: 1 });
+  expect(save.mgr).toEqual({ name: 'Pat Vogel', w: 1, skin: '#8d5a3b', hair: '#b5462a', hs: 4, be: 2, fit: 1, ex: 1 });
   expect(save.arch).toBe(2);
   expect(save.gen).toBe('w');
   expect(save.players.every(p => p.w)).toBe(true);

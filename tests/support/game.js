@@ -15,7 +15,8 @@ class Game {
     this.blocked = [];
   }
 
-  async prepare({ save, seed = 1 } = {}) {
+  async prepare({ save, seed = 1, startScreen = false, dayClock = false } = {}) {
+    this.dayClock = dayClock;
     const page = this.page;
     page.on('pageerror', e => this.errors.push(e.stack || e.message));
     page.on('console', m => { if (m.type() === 'error') this.errors.push('console: ' + m.text()); });
@@ -27,7 +28,9 @@ class Game {
       this.blocked.push(url);
       return route.abort();
     });
-    await page.addInitScript(({ seed, save, key }) => {
+    await page.addInitScript(({ seed, save, key, startScreen }) => {
+      // "game" is the game's own flag for: pass the start screen without a tap.
+      if (!startScreen) sessionStorage.setItem('km-intro', 'game');
       let s = seed;
       Math.random = () => {
         s |= 0; s = s + 0x6D2B79F5 | 0;
@@ -40,7 +43,8 @@ class Game {
         localStorage.setItem(key, save);
         sessionStorage.setItem('seeded', '1');
       }
-    }, { seed, save: save ? JSON.stringify(save) : null, key: SAVE_KEY });
+    }, { seed, save: save ? JSON.stringify(save) : null, key: SAVE_KEY, startScreen });
+    this.startScreen = startScreen;
     this.seed = seed;
   }
 
@@ -56,6 +60,10 @@ class Game {
 
   async afterLoad() {
     await this.page.waitForFunction(() => window.__g && window.__g.T && window.__g.T.r, null, { timeout: 90_000 });
+    // The start screen covers the game while it loads.
+    if (!this.startScreen) await this.page.waitForFunction(() => !document.getElementById('intro'), null, { timeout: 90_000 });
+    // The day runs by itself in 40 seconds. Tests move time themselves.
+    if (!this.dayClock) await this.page.evaluate(() => __g.ev('dcTick = function () {}'));
     // Drawing is slow without a GPU. Tests check game state and DOM, not pixels.
     await this.page.evaluate(seed => {
       window.__realRender = __g.T.r.render.bind(__g.T.r);

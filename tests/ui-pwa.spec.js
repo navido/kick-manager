@@ -19,7 +19,7 @@ test('UI-60 the app folder has a manifest, icons, a service worker and no extern
 
   const html = file('index.html').toString();
   expect(html).toContain('<link rel="manifest" href="manifest.webmanifest">');
-  expect(html).toContain("serviceWorker.register('sw.js')");
+  expect(html).toContain("serviceWorker.register('sw.js'");
   // Nothing may be loaded from another server: no URL in a tag, a CSS url() or an import.
   expect(html.match(/(?:src|href)\s*=\s*["'](?:https?:)?\/\/[^"']+/g)).toBeNull();
   expect(html.match(/url\(\s*["']?(?:https?:)?\/\/[^)]+/g)).toBeNull();

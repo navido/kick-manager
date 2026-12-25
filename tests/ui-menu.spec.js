@@ -14,7 +14,7 @@ test('UI-10 the menu pauses the game, shows the club and Continue closes it', as
   expect(await game.ev(`[MENU, PAUSE]`)).toEqual([true, true]);
   await expect(page.locator('#drawer .dh b')).toHaveText('Hotham Bees');
   await expect(page.locator('#drawer .dh small')).toContainText('Division Five · Pos.');
-  await expect(page.locator('#drawer .df')).toHaveText('Manager: Alex HartleyWeek 1 · Monday · Season 1');
+  await expect(page.locator('#drawer .df')).toHaveText(/^Manager: Alex HartleyWeek 1 · Monday · Season 1Version \S+/);
   await page.click('#drawer [data-gm="resume"]');
   await menuClosed(game);
 });
@@ -64,8 +64,11 @@ test('UI-14 Quit shows the title screen and Continue goes back', async ({ game }
   await page.click('#drawer [data-gm="quit"]');
   await expect(page.locator('#title h1')).toHaveText('Kick Manager');
   await expect(page.locator('#title p')).toHaveText('Hotham Bees · Division Five · Week 1');
-  await page.click('#title [data-tt="go"]');
-  await expect(page.locator('#title')).not.toHaveClass(/on/);
+  // Continue saves and loads the page again, by way of the start screen.
+  await Promise.all([page.waitForEvent('load'), page.click('#title [data-tt="go"]')]);
+  await game.afterLoad();
+  await expect(page.locator('#title')).toHaveCount(0);
+  await game.waitFor(`!PAUSE`);
   expect(await game.ev(`PAUSE`)).toBe(false);
 });
 
