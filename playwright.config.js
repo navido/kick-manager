@@ -4,7 +4,9 @@ module.exports = defineConfig({
   testDir: 'tests',
   testMatch: '**/*.spec.js',
   // Each test boots a full WebGL game without a GPU, so it needs time.
-  timeout: 120_000,
+  timeout: process.env.CI ? 240_000 : 120_000,
+  // CI draws in software and can need more than the default 5 s for one screen.
+  expect: { timeout: process.env.CI ? 30_000 : 5_000 },
   fullyParallel: true,
   workers: process.env.CI ? 2 : 4,
   forbidOnly: !!process.env.CI,
