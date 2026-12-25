@@ -48,14 +48,16 @@ function drawerGestures(app,main,sh,d){
   app.addEventListener('pointerup',end,true);app.addEventListener('pointercancel',end,true);
   addEventListener('resize',()=>{if(MENU){DRW.W=drwW();DRW.x=DRW.target=DRW.W;drwRender()}})}
 let MENU=false;
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#drawer [data-lang]');if(!b)return;save();KML.set(b.dataset.lang,'game')});
 function openMenu(){if(PAUSE||TR.on||M||CINE)return;menuInit();drwTo(true)}
 function closeMenu(){if(!MENU)return;drwTo(false)}
 function renderMenu(){const d=$('#drawer');if(!d)return;const pos=table().findIndex(t=>t.n===CLUB)+1;
   const item=(k,ic,label,cls)=>`<button class="di ${cls||''}" data-gm="${k}">${mic(ic,24)}<span>${label}</span></button>`;
   d.innerHTML=`<div class="dh"><canvas id="gmCrest" width="104" height="104"></canvas><div><b>${esc(CLUB)}</b><small>${LVLN[lvl()]} · Pos. ${pos}</small></div></div>
   <nav>${item('resume','play','Continue')}${item('save','save','Save')}${item('help','help','How to play')}${item('quit','quit','Quit')}${item('reset','reset','New game','warn')}</nav>
-  <button data-cheat="menu" style="display:flex;align-items:center;gap:12px;width:100%;margin-top:10px;padding:12px 4px;border:0;border-top:1px solid rgba(255,255,255,.1);background:none;color:#fff;text-align:left"><span style="flex:1"><b style="display:block;font:700 16px Barlow">Test mode</b><small style="display:block;font:500 13px Barlow;color:rgba(255,255,255,.6)">${S.cheat?'On · unlimited money':'Off · unlimited money for testing'}</small></span><span style="flex:none;width:44px;height:26px;border-radius:13px;background:${S.cheat?'#21d07a':'rgba(255,255,255,.18)'};position:relative"><i style="position:absolute;top:3px;left:${S.cheat?21:3}px;width:20px;height:20px;border-radius:50%;background:#fff"></i></span></button>
-  <div class="df">${mgr()?`Manager: ${esc(mgr().name)}<br>`:''}Week ${S.week} · ${DAYS[S.day]} · Season ${S.season||1}</div>`;
+  <div class="dlang" role="group" aria-label="Language"><b>Language</b><div>${KML.picker('data-lang')}</div></div>
+  <button data-cheat="menu" style="display:flex;align-items:center;gap:12px;width:100%;margin-top:0;padding:12px 4px;border:0;border-top:1px solid rgba(255,255,255,.1);background:none;color:#fff;text-align:left"><span style="flex:1"><b style="display:block;font:700 16px Barlow">Test mode</b><small style="display:block;font:500 13px Barlow;color:rgba(255,255,255,.6)">${S.cheat?'On · unlimited money':'Off · unlimited money for testing'}</small></span><span style="flex:none;width:44px;height:26px;border-radius:13px;background:${S.cheat?'#21d07a':'rgba(255,255,255,.18)'};position:relative"><i style="position:absolute;top:3px;left:${S.cheat?21:3}px;width:20px;height:20px;border-radius:50%;background:#fff"></i></span></button>
+  <div class="df">${mgr()?`Manager: ${esc(mgr().name)}<br>`:''}Week ${S.week} · ${DAYS[S.day]} · Season ${S.season||1}<br><span id="gmVer">Version @@VERSION@@</span></div>`;
   drawCrest($('#gmCrest').getContext('2d'),52,54,92,CC[0],CC[1]);$('#gmCrest').addEventListener('click',crestTap)}
 function menuAct(k){if(k==='close'||k==='resume'){closeMenu();return}
   if(k==='save'){save();toast('Game saved');setTimeout(closeMenu,350);return}
@@ -67,7 +69,7 @@ function menuAct(k){if(k==='close'||k==='resume'){closeMenu();return}
 function importSave(e){const f=e.target.files&&e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d||d.v!==5||!d.club)throw 0;localStorage.setItem('km-gelaende-5',JSON.stringify(d));RESETTING=true;location.reload()}catch(err){toast('That file is not a Kick Manager save')}};r.readAsText(f);e.target.value=''}
 /* How to play: a full-page wizard. Each step flies the camera to its own place on the grounds. */
 const HOW=[
-  {at:()=>sceneAt(-50,-16,{el:.9,zoom:.5,frac:.42,yaw:Math.PI/4}),c:'var(--warn)',k:'Your week',t:'Three slots a day',d:'Monday to Friday each day has a morning, an afternoon and an evening. Set them up in Plan. Next runs the planned slot, or tap someone and do something else instead.'},
+  {at:()=>sceneAt(-50,-16,{el:.9,zoom:.5,frac:.42,yaw:Math.PI/4}),c:'var(--warn)',k:'Your week',t:'Three slots a day',d:'Monday to Friday each day has a morning, an afternoon and an evening. Set them up in Plan. A day runs by itself in 40 seconds, open pages stop the clock. Tap someone to do something else instead. Next skips ahead.'},
   {at:()=>sceneAt(8,-2,{el:1.05,zoom:.75,frac:.42,yaw:-Math.PI/2}),c:'var(--ok)',k:'Your people',t:'Drag, tap, take over',d:'Drag the map with one finger, pinch to zoom and turn. Tap a person or a building and the actions appear at once. Choose Control to walk around as that person. A white ! means a player wants something.'},
   {at:()=>sceneAt(8,-2,{el:.9,zoom:.42,frac:.3,yaw:Math.PI/4}),c:'#fff',k:'Always at the top',t:'Your four points',d:'Training and matches earn them. Building spends them.',x:()=>`<div class="hwst">${CK.map(k=>`<div>${stIc(k,24)}<span><b>${CAT[k].n}</b><small>${{d:'Stops goals. Train it with Duels.',k:'Creates chances. Train it with Passing.',t:'Scores goals. Train it with Shooting.',c:'Team spirit. Train it with Team play.'}[k]}</small></span></div>`).join('')}</div>`},
   {at:()=>sceneAt(-56,10,{el:.8,zoom:.62,frac:.42,yaw:-Math.PI*.75}),c:'var(--c)',k:'Your grounds',t:'Points build the club',d:'Spend your four points and money in Build. Every upgrade grows the grounds, from a terrace to a pool hall.'},
@@ -87,11 +89,15 @@ function howGo(i,first){if(!HT)return;if(i>=HOW.length){howEnd();return}if(i<0)r
   <div class="hwdots">${HOW.map((_,j)=>`<button data-hw="${j}" aria-label="Step ${j+1}" class="${j===i?'on':''}"></button>`).join('')}</div>
   <div class="hwbtn">${i?'<button class="btn ghost" data-hw="back">Back</button>':'<span></span>'}<button class="btn" data-hw="next">${i===HOW.length-1?'Let’s go':'Next'}</button></div></div></div>`}
 function howEnd(){if(!HT)return;const p=HT.prev;HT=null;$('#app').classList.remove('howon');const el=$('#howto');el.classList.add('out');setTimeout(()=>{el.classList.remove('on','out');el.innerHTML=''},380);CAM.focus=null;camTween({yaw:p.yaw,el:p.el,zoom:p.zoom},900);PAUSE=false;save()}
+/* back to the start screen: save and load the page again */
+function toStart(){save();location.reload()}
+/* phones keep the game open in the background. Back after ten minutes: start screen, but never in the middle of a match, a training or a sheet */
+{let away=0;document.addEventListener('visibilitychange',()=>{if(document.hidden){away=Date.now();return}if(away&&Date.now()-away>6e5&&mgCan()&&!MENU&&!document.getElementById('intro'))toStart()})}
 function showTitle(){save();PAUSE=true;let t=$('#title');if(!t){t=document.createElement('div');t.id='title';$('#app').appendChild(t)}
   t.innerHTML=`<div class="tt"><canvas id="ttCrest" width="240" height="240"></canvas><h1>Kick Manager</h1><p>${esc(CLUB)} · ${LVLN[lvl()]} · Week ${S.week}</p>
   <button class="btn" data-tt="go">Continue</button><button class="btn ghost" data-tt="new">New game</button><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn ghost" data-tt="exp" style="margin-top:0">Export save</button><button class="btn ghost" data-tt="imp" style="margin-top:0">Import save</button></div></div>`;t.classList.add('on');
   drawCrest($('#ttCrest').getContext('2d'),120,124,215,CC[0],CC[1]);
-  t.onclick=e=>{const b=e.target.closest('[data-tt]');if(!b)return;const k=b.dataset.tt;if(k==='exp'){exportSave();return}if(k==='imp'){$('#importSave').click();return}t.classList.remove('on');PAUSE=false;if(k==='new')menuAct('reset')}}
+  t.onclick=e=>{const b=e.target.closest('[data-tt]');if(!b)return;const k=b.dataset.tt;if(k==='exp'){exportSave();return}if(k==='imp'){$('#importSave').click();return}if(k==='go'){toStart();return}t.classList.remove('on');PAUSE=false;if(k==='new')menuAct('reset')}}
 
 let DLNS;
 try{if(window.claude&&window.claude.use)window.claude.use('downloads').then(ns=>{DLNS=ns}).catch(()=>{DLNS=null})}catch(e){}

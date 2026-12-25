@@ -28,7 +28,7 @@ function camTween(to,ms,done){const fr={yaw:CAM.yaw,el:CAM.el||.6155,zoom:CAM.zo
 function flyScene(cfg,then){hideCtx();SCENE={cfg,prev:{yaw:CAM.yaw,el:CAM.el||.6155,zoom:CAM.zoom}};camTween(cfg,cfg.ms||1100,null);setTimeout(()=>{if(SCENE&&SCENE.cfg===cfg)then()},(cfg.ms||1100)*.72)}
 function endScene(){if(!SCENE||sheet.classList.contains('on'))return;const sc=SCENE;SCENE=null;if(sc.cfg.onEnd)sc.cfg.onEnd();if(CINE||M)return;const p=sc.prev;CAM.focus=null;camTween({yaw:p.yaw,el:p.el,zoom:p.zoom},800)}
 sheet.addEventListener('click',e=>{if(e.target===sheet)closeSheet()});
-const staffP=id=>{if(id==='me'){const l=meLook();return {id:'st_me'+l.skin+l.hair+l.shirt+l.hs+l.cap,staff:1,skin:l.skin,hair:l.hair,hs:l.hs,cap:l.cap,shirt:l.shirt,heart:7}}const s=STAFF.find(x=>x.id===id);return s&&{id:'st_'+id,staff:1,skin:s.look.skin,hair:s.look.hair,hs:s.look.hs,cap:s.look.cap,shirt:s.look.shirt,heart:6}};
+let staffP=id=>{if(id==='me'){const l=meLook();return {id:'st_me'+l.skin+l.hair+l.shirt+l.hs+l.cap,staff:1,skin:l.skin,hair:l.hair,hs:l.hs,cap:l.cap,shirt:l.shirt,heart:7}}const s=STAFF.find(x=>x.id===id);return s&&{id:'st_'+id,staff:1,skin:s.look.skin,hair:s.look.hair,hs:s.look.hs,cap:s.look.cap,shirt:s.look.shirt,heart:6}};
 const por=(id,w,h)=>`<canvas data-por="${id}" data-w="${w||64}" data-h="${h||64}" style="width:${w||64}px;height:${h||64}px"></canvas>`;
 const costTxt=c=>Object.entries(c).sort((a,b)=>(a[0]==='m'?9:CK.indexOf(a[0]))-(b[0]==='m'?9:CK.indexOf(b[0]))).map(([k,v])=>k==='m'?fmt(v):`<span style="color:${CAT[k].c};white-space:nowrap">${stIc(k,12)}${v} ${CAT[k].n}</span>`).join(' · ');
 const canPay=c=>Object.entries(c).every(([k,v])=>k==='m'?(S.cheat||S.money>=v):S.pts[k]>=v);

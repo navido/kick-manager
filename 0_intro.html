@@ -1,0 +1,154 @@
+<!-- Start screen. Everything that moves uses transform and opacity only, so it keeps running while the game loads. -->
+<style>
+#intro{--a:#f2c200;--b:#111;--fy:max(21%,162px);position:fixed;inset:0;z-index:200;overflow:hidden;background:#1d56c4;color:#fff;font-family:'Barlow Condensed','Arial Narrow',sans-serif;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#intro *{box-sizing:border-box}
+#intro .sky{position:absolute;left:0;right:0;top:-60%;height:160%;background:linear-gradient(#071a55,#0f3aa0 32%,#2a72e0 58%,#6db1fb 80%,#c4e4ff);animation:inSky 2.3s cubic-bezier(.5,0,.2,1) both;will-change:transform}
+/* the camera starts above the clouds and comes down into the stadium */
+#intro .gnd{position:absolute;inset:0;animation:inDown 1.9s cubic-bezier(.45,0,.15,1) .4s both;will-change:transform}
+#intro .cl{position:absolute;width:var(--w);height:calc(var(--w)*.42);left:var(--x);top:var(--y);opacity:var(--o,1);will-change:transform;animation:inCloud var(--s,1.9s) cubic-bezier(.45,0,.3,1) .3s both;background:radial-gradient(closest-side,#fff 45%,rgba(255,255,255,0)) 0 90%/52% 62% no-repeat,radial-gradient(closest-side,#fff 50%,rgba(255,255,255,0)) 42% 10%/50% 88% no-repeat,radial-gradient(closest-side,#f2f9ff 45%,rgba(255,255,255,0)) 78% 60%/46% 72% no-repeat,radial-gradient(closest-side,#dcecff 40%,rgba(255,255,255,0)) 50% 100%/96% 46% no-repeat}
+#intro .cl.far{opacity:.16;animation:inFar 2.3s cubic-bezier(.5,0,.2,1) both,inCl 2.2s ease-in-out 1.6s both}#intro .near{position:absolute;inset:0;z-index:2;pointer-events:none}
+/* Friday evening: the sun sets behind the stand, dusk falls, the floodlights come on. The base state is the last one */
+#intro .eve,#intro .nt{position:absolute;inset:0;will-change:opacity}
+#intro .eve{background:linear-gradient(#152a7c,#4a3f9e 20%,#b9518f 36%,#f5814f 48%,#ffc56b 58%);animation:inFade 1.2s ease-in-out 1.3s both}
+#intro .nt{background:radial-gradient(circle at 14% 7%,#fff 0 1px,transparent 1.8px),radial-gradient(circle at 83% 4%,#fff 0 1.2px,transparent 2px),radial-gradient(circle at 91% 27%,#cfe0ff 0 1px,transparent 1.8px),radial-gradient(circle at 48% 5%,#cfe0ff 0 1px,transparent 1.8px),radial-gradient(circle at 24% 35%,#cfe0ff 0 1px,transparent 1.8px),radial-gradient(circle at 66% 37%,#fff 0 1px,transparent 1.8px),linear-gradient(#050d36,#0c2370 26%,#1f479f 40%,#6a5a9c 49%,#d97f62 57%);animation:inFade 1.3s ease-in-out 2.7s both}
+#intro .sun{position:absolute;left:50%;top:44%;width:34vmin;height:34vmin;margin-left:-17vmin;border-radius:50%;background:linear-gradient(#fff1b0,#ffb24d 60%,#ff7a45);box-shadow:0 0 60px 20px rgba(255,170,80,.55);opacity:0;animation:inSun 2.4s ease-in 1.2s both}
+#intro .shade{position:absolute;z-index:4;left:0;right:0;bottom:0;height:57%;background:#081a58;opacity:.1;animation:inShade 2.2s linear 1.7s both}
+#intro .pool{position:absolute;left:-10%;right:-10%;top:14%;height:80%;background:radial-gradient(closest-side,rgba(235,255,225,.5),rgba(235,255,225,0));animation:inPool .7s steps(1) 3.6s both}
+#intro.go .shade{opacity:0;animation:none}
+/* progressive blur, as in the menus */
+#intro .pb{position:absolute;left:0;right:0;bottom:0;z-index:3;pointer-events:none}
+#intro .pb.p1{height:max(20%,140px);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);-webkit-mask-image:linear-gradient(transparent,#000 40%);mask-image:linear-gradient(transparent,#000 40%)}
+#intro .pb.p2{height:max(15%,105px);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);-webkit-mask-image:linear-gradient(transparent,#000 55%);mask-image:linear-gradient(transparent,#000 55%)}
+#intro .pb.p3{height:40%;background:linear-gradient(rgba(8,24,84,0),rgba(8,24,84,.62) 60%,rgba(6,16,60,.9))}
+#intro .stand{position:absolute;left:-5%;right:-5%;bottom:38%;height:19%;background:#12275c;overflow:hidden;border-top:5px solid #e6f0ff}
+#intro .cr{position:absolute;inset:0 0 -12px;background-size:26px 22px;animation:inBob .5s ease-in-out infinite alternate;will-change:transform}
+#intro .cr.x{background-image:radial-gradient(circle at 7px 8px,var(--a) 0 4px,transparent 4.6px),radial-gradient(circle at 20px 18px,#d9a47e 0 3.6px,transparent 4.2px)}
+#intro .cr.y{background-image:radial-gradient(circle at 19px 7px,#e8edf0 0 3.8px,transparent 4.4px),radial-gradient(circle at 7px 19px,#6f8798 0 4px,transparent 4.6px);animation-delay:-.5s;animation-duration:.42s}
+#intro .stand:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(12,34,104,.6),rgba(12,34,104,.12) 60%,rgba(8,22,74,.5))}
+#intro .fl{position:absolute;width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 14px 7px rgba(255,255,255,.7);opacity:0;animation:inFlash 2.9s linear infinite}
+#intro .lamp{position:absolute;bottom:52%;width:5px;height:27%;background:#e6f0ff}
+#intro .lamp.l{left:9%}#intro .lamp.r{right:9%}
+#intro .lamp i{position:absolute;left:50%;top:-22px;width:58px;height:30px;margin-left:-29px;border-radius:4px;background:radial-gradient(circle at 9px 9px,#fff 0 5px,transparent 6px) 0 0/19.3px 15px #24468f;opacity:.25;animation:inLamp .7s steps(1) 3.4s forwards}
+#intro .lamp.r i{animation-delay:3.65s}
+#intro .beam{position:absolute;left:50%;top:-8px;width:130vmax;height:130vmax;margin-left:-65vmax;margin-top:-65vmax;background:radial-gradient(closest-side,rgba(220,238,255,.55),rgba(190,220,255,.14) 30%,transparent 62%);opacity:0;animation:inBeam .7s steps(1) 3.4s forwards}
+#intro .lamp.r .beam{animation-delay:3.65s}
+#intro .grass{position:absolute;left:0;right:0;bottom:0;height:38%;overflow:hidden;isolation:isolate;background:#1f7a3c}
+#intro .str{position:absolute;top:0;bottom:0;left:-240px;right:-240px;background:repeating-linear-gradient(100deg,#2a9149 0 120px,#23823f 120px 240px);animation:inRoll 1.5s linear infinite;will-change:transform}
+#intro .grass:before{content:"";position:absolute;z-index:1;left:0;right:0;top:9%;height:4px;background:rgba(255,255,255,.75)}
+#intro .grass:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.1),transparent 30%)}
+/* title */
+#intro .ttl{position:absolute;left:0;right:0;z-index:4;top:calc(env(safe-area-inset-top,0px) + 9%);text-align:center;transform:skewX(-9deg) rotate(-3deg);font-weight:800;line-height:.86;text-transform:uppercase;pointer-events:none}
+#intro .ttl span{display:block}
+#intro .w0{text-shadow:0 2px 10px rgba(5,20,80,.55);font-size:clamp(24px,min(8vw,4.4vh),44px);letter-spacing:.04em;animation:inDrop .4s cubic-bezier(.2,1.5,.4,1) .35s both}
+#intro .w1,#intro .w2{font-size:clamp(64px,min(27vw,15vh),170px);letter-spacing:-.01em;color:#fff;text-shadow:0 2px 0 var(--a),0 4px 0 var(--a),0 6px 0 var(--a),0 9px 0 #071a55,0 16px 30px rgba(5,20,80,.55)}
+#intro .w1{margin-top:.08em;animation:inSlamL .42s cubic-bezier(.15,1.35,.4,1) .7s both}
+#intro .w2{font-size:clamp(50px,min(20.5vw,11.6vh),130px);animation:inSlamR .42s cubic-bezier(.15,1.35,.4,1) 1.05s both}
+#intro .w3{margin-top:20px!important;font-size:clamp(17px,min(5.4vw,2.8vh),28px);text-transform:none;letter-spacing:.02em;text-shadow:0 2px 8px rgba(5,20,80,.7);animation:inFade .4s 1.5s both}
+#intro .w3:empty{display:none}
+#intro .stage{position:absolute;inset:0;animation:inShake .3s linear .77s 1,inShake2 .3s linear 1.12s 1}
+/* player: a figure of simple blocks, running on the spot while the pitch rolls by */
+#intro .pl{position:absolute;left:50%;bottom:var(--fy);width:120px;height:200px;margin-left:-92px;transform-origin:50% 100%;animation:inRunIn 1s cubic-bezier(.2,.8,.3,1) 1.75s both}
+@media (max-height:640px){#intro .pl{scale:.75}#intro .w3{margin-top:7px!important}}
+#intro .bod{position:absolute;inset:0;animation:inHop .28s ease-in-out infinite alternate}
+#intro .pl b{position:absolute;display:block}
+#intro .hd{left:47px;top:4px;width:38px;height:42px;border-radius:17px 19px 16px 15px;background:#e0ac83}
+#intro .hr{left:43px;top:-1px;width:40px;height:24px;border-radius:20px 18px 5px 14px;background:#3a2417}
+#intro .ey{left:75px;top:23px;width:5px;height:6px;border-radius:3px;background:#1d1712}
+#intro .to{left:37px;top:46px;width:46px;height:62px;border-radius:15px 15px 9px 9px;background:linear-gradient(90deg,transparent 40%,var(--b) 40% 60%,transparent 60%) var(--a);transform:rotate(7deg)}
+#intro .sh{left:34px;top:99px;width:47px;height:28px;border-radius:7px 7px 11px 11px;background:var(--b)}
+#intro .lg{left:47px;top:112px;width:21px;height:42px;border-radius:10px;background:#d29b72;transform-origin:50% 6px;animation:inThigh .56s ease-in-out infinite alternate}
+#intro .lg.k{filter:brightness(.72);animation-delay:-.56s}
+#intro .lg b{left:1px;top:33px;width:19px;height:46px;border-radius:9px;background:linear-gradient(#d29b72 0 22%,var(--a) 22%);transform-origin:50% 6px;animation:inShin .56s ease-in-out infinite alternate}
+#intro .lg.k b{animation-delay:-.56s}
+#intro .lg b:after{content:"";position:absolute;left:-1px;bottom:-6px;width:32px;height:13px;border-radius:7px 12px 5px 5px;background:#f4f4f2}
+#intro .ar{left:49px;top:52px;width:17px;height:36px;border-radius:9px;background:var(--a);transform-origin:50% 6px;animation:inThigh .56s ease-in-out infinite alternate;animation-delay:-.56s}
+#intro .ar.k{filter:brightness(.72);animation-delay:0s}
+#intro .ar b{left:2px;top:27px;width:13px;height:34px;border-radius:7px;background:#e0ac83;transform-origin:50% 5px;transform:rotate(-78deg)}
+#intro .sd{position:absolute;left:14px;bottom:-7px;width:92px;height:15px;border-radius:50%;background:rgba(0,0,0,.35)}
+#intro .bx{position:absolute;z-index:3;left:50%;bottom:calc(var(--fy) - 7px);width:42px;height:42px;margin-left:22px;animation:inRunIn 1s cubic-bezier(.2,.8,.3,1) 1.75s both}
+#intro .bd{width:100%;height:100%;animation:inDrib 1.12s cubic-bezier(.3,.6,.5,1) infinite}
+#intro .bd svg{display:block;width:100%;height:100%;animation:inSpin .75s linear infinite}
+#intro.go .gnd{z-index:5}#intro.go .bx{animation:inShot .72s cubic-bezier(.5,0,.9,.5) forwards}#intro.go .bd{animation:none}#intro.go .bd svg{animation-duration:.4s}
+#intro.go .pl .lg.f,#intro.go .pl .lg.f b{animation:none;transition:transform .13s;transform:rotate(-72deg)}#intro.go .pl .lg.f b{transform:rotate(8deg)}
+/* bottom: loading, then the button */
+#intro .ft{position:absolute;z-index:4;left:20px;right:20px;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);display:flex;flex-direction:column;align-items:center;gap:14px}
+#intro .slot{position:relative;width:min(100%,400px);height:58px}
+#intro .ld{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:9px;text-align:center;color:#fff;font:700 16px Barlow,system-ui,sans-serif;transition:opacity .2s}
+#intro .ld u{display:block;height:8px;border-radius:4px;background:rgba(255,255,255,.22);overflow:hidden;text-decoration:none}
+#intro .ld u i{display:block;height:100%;border-radius:4px;background:#fff;transform:scaleX(.04);transform-origin:0 50%;transition:transform .5s ease-out}
+#intro .kick{position:absolute;inset:0;width:100%;border:0;border-radius:14px;background:var(--a);color:var(--t);font:800 27px/1 'Barlow Condensed','Arial Narrow',sans-serif;letter-spacing:.02em;text-transform:uppercase;opacity:0;visibility:hidden;box-shadow:0 6px 0 rgba(0,0,0,.4)}
+#intro .kick:focus-visible{outline:3px solid #fff;outline-offset:4px}
+#intro.rdy .kick{opacity:1;visibility:visible;animation:inPulse .9s ease-in-out infinite alternate}#intro.rdy .ld{opacity:0}
+#intro .lgs{display:flex;gap:8px}#intro .kfl{background:rgba(120,160,255,.24)}#intro .kfl[aria-pressed=true]{background:rgba(120,160,255,.42)}
+@media (max-height:480px){#intro{--fy:96px}#intro .pl{scale:.6}#intro .bx{scale:.8}#intro .ttl{top:4%}#intro .w3{display:none!important}#intro .ft{flex-direction:row;justify-content:center;bottom:calc(env(safe-area-inset-bottom,0px) + 14px)}#intro .slot{width:min(56%,400px)}}
+#intro .wh{position:absolute;inset:0;z-index:6;background:#e4f1ff;opacity:0;pointer-events:none}
+#intro.go .ft{opacity:0;transition:opacity .15s;pointer-events:none}#intro.go .wh{animation:inWhite .3s ease-in .5s forwards}
+#intro.out{opacity:0;transition:opacity .55s;pointer-events:none}
+/* short version: back in the game after a language change */
+#intro.fast .ttl,#intro.fast .lgs,#intro.fast .fl{display:none}#intro.fast .pl,#intro.fast .bx{animation-delay:0s;animation-duration:.3s}#intro.fast .lamp i,#intro.fast .beam{animation-delay:0s}#intro.fast .stage,#intro.fast .sky,#intro.fast .gnd,#intro.fast .cl.far,#intro.fast .eve,#intro.fast .nt,#intro.fast .sun,#intro.fast .shade,#intro.fast .pool{animation:none}#intro.fast .near{display:none}
+@keyframes inCl{from{opacity:var(--o)}}@keyframes inSun{0%{transform:translateY(-22vh);opacity:0}25%,95%{opacity:1}100%{transform:translateY(8vh);opacity:0}}@keyframes inShade{0%{opacity:0}65%,78%{opacity:.6}84%{opacity:.25}88%{opacity:.55}100%{opacity:.1}}@keyframes inPool{0%{opacity:.7}18%{opacity:0}36%{opacity:.7}54%{opacity:.1}72%,100%{opacity:1}}
+@keyframes inSky{from{transform:translateY(37%)}}@keyframes inDown{from{transform:translateY(105%)}}@keyframes inFar{from{transform:translateY(55vh) scale(1.5)}}@keyframes inCloud{80%{opacity:1}to{transform:translateY(-150vh) scale(1.9);opacity:0}}
+@keyframes inBob{to{transform:translateY(-6px)}}@keyframes inFlash{0%,3.5%,100%{opacity:0}1.5%{opacity:1}}
+@keyframes inLamp{0%{opacity:1}18%{opacity:.25}36%{opacity:1}54%{opacity:.3}72%,100%{opacity:1}}@keyframes inBeam{0%{opacity:.6}18%{opacity:0}36%{opacity:.6}54%{opacity:.1}72%,100%{opacity:.75}}
+@keyframes inRoll{to{transform:translateX(-243.7px)}}
+@keyframes inDrop{from{transform:translateY(-40px);opacity:0}}@keyframes inFade{from{opacity:0}}
+@keyframes inSlamL{from{transform:translateX(-110vw) scale(1.5)}}@keyframes inSlamR{from{transform:translateX(110vw) scale(1.5)}}
+@keyframes inShake{25%{transform:translate(9px,5px)}50%{transform:translate(-7px,-4px)}75%{transform:translate(4px,2px)}}@keyframes inShake2{25%{transform:translate(-10px,6px)}50%{transform:translate(8px,-4px)}75%{transform:translate(-4px,2px)}}
+@keyframes inRunIn{from{transform:translateX(-80vw)}}@keyframes inHop{from{transform:translateY(0)}to{transform:translateY(-7px)}}
+@keyframes inThigh{from{transform:rotate(-46deg)}to{transform:rotate(34deg)}}@keyframes inShin{from{transform:rotate(14deg)}45%{transform:rotate(78deg)}to{transform:rotate(38deg)}}
+@keyframes inDrib{0%{transform:translate(0,0)}22%{transform:translate(38px,-11px)}45%{transform:translate(52px,0)}100%{transform:translate(0,0)}}
+@keyframes inSpin{to{transform:rotate(360deg)}}@keyframes inPulse{to{transform:scale(1.035)}}
+@keyframes inShot{25%{transform:translate(20px,-12vh) scale(1.6)}100%{transform:translate(-43px,-30vh) scale(48)}}
+@keyframes inWhite{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){#intro *,#intro .stage{animation:none!important}#intro .fl{display:none}#intro .lamp i{opacity:1}#intro .beam{opacity:.6}#intro .bx{margin-left:46px}#intro .near{display:none}
+/* less motion: the sunset stays, as slow fades without movement */
+#intro .eve{animation:inFade 1s ease-in-out .3s both!important}#intro .nt{animation:inFade 1.6s ease-in-out 2.6s both!important}#intro .sun{transform:translateY(-10vh);animation:inGlow 3.6s ease-in-out .3s both!important}}
+@keyframes inGlow{0%,100%{opacity:0}25%,70%{opacity:1}}
+</style>
+<div id="intro" role="dialog" aria-label="Kick Manager">
+  <div class="stage">
+    <div class="sky"></div><div class="eve"></div><div class="sun"></div><div class="nt"></div>
+    <span class="cl far" style="--w:44vmin;--x:-9%;--y:33%;--o:.8"></span><span class="cl far" style="--w:34vmin;--x:73%;--y:6%;--o:.7"></span><span class="cl far" style="--w:26vmin;--x:62%;--y:36%;--o:.6"></span>
+    <div class="gnd">
+    <div class="shade"></div>
+    <div class="lamp l"><span class="beam"></span><i></i></div><div class="lamp r"><span class="beam"></span><i></i></div>
+    <div class="stand"><div class="cr y"></div><div class="cr x"></div>
+      <span class="fl" style="left:18%;top:30%;animation-delay:.9s"></span><span class="fl" style="left:71%;top:22%;animation-delay:1.7s"></span><span class="fl" style="left:44%;top:52%;animation-delay:2.4s"></span><span class="fl" style="left:86%;top:60%;animation-delay:3.1s"></span><span class="fl" style="left:31%;top:66%;animation-delay:3.6s"></span></div>
+    <div class="grass"><div class="str"></div><div class="pool"></div></div>
+    <div class="pl" aria-hidden="true"><span class="sd"></span><div class="bod"><b class="ar k"><b></b></b><b class="lg k"><b></b></b><b class="lg f"><b></b></b><b class="sh"></b><b class="to"></b><b class="hd"></b><b class="hr"></b><b class="ey"></b><b class="ar"><b></b></b></div></div>
+    <div class="bx" aria-hidden="true"><div class="bd"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#fff" stroke="#14181b" stroke-width="1.6"/><path fill="#14181b" d="M20 12.5l7.2 5.2-2.8 8.4h-8.8l-2.8-8.4zM20 1l5 2.6-5 3.6-5-3.6zM38.4 15.5l.2 6.4-4.6-2.6-.8-5.4zM31.500 35l-5.300 2.900.6-5.400 4.900-2.400zM8.500 35l5.300 2.900-.6-5.400-4.900-2.400zM1.600 15.500l-.2 6.400 4.600-2.600.8-5.400z"/><path stroke="#14181b" stroke-width="1.300" fill="none" d="M20 7.200v5.300M34 19.300l-6.800-1.600M26.800 32.500l-2.400-6.400M13.200 32.500l2.400-6.400M6 19.300l6.800-1.600"/></svg></div></div>
+    </div>
+    <div class="near"><span class="cl" style="--w:130vmin;--x:-42%;--y:52%"></span><span class="cl" style="--w:120vmin;--x:34%;--y:63%;--s:1.7s"></span><span class="cl" style="--w:150vmin;--x:-25%;--y:78%;--s:2.1s"></span><span class="cl" style="--w:90vmin;--x:58%;--y:42%;--s:1.6s"></span></div>
+    <div class="pb p1"></div><div class="pb p2"></div><div class="pb p3"></div>
+    <div class="ttl"><span class="w0">Welcome to</span><span class="w1" data-raw>Kick</span><span class="w2" data-raw>Manager</span><span class="w3"></span></div>
+  </div>
+  <div class="ft"><div class="slot"><div class="ld" role="status"><span class="lt"></span><u><i></i></u></div><button type="button" class="kick">Tap to kick off</button></div><div class="lgs" role="group" aria-label="Language"></div></div>
+  <div class="wh"></div>
+</div>
+<script>
+/* KMIntro.step(0..1) moves the bar, ready(o) offers the kick-off, o.done() runs once the world is on show */
+window.KMIntro=(()=>{
+  const el=document.getElementById('intro'),q=s=>el.querySelector(s),t0=performance.now(),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let how='',S=null,o=null,gone=false,tapped=false;try{how=sessionStorage.getItem('km-intro')||'';sessionStorage.removeItem('km-intro')}catch(e){}
+  try{const d=JSON.parse(localStorage.getItem('km-gelaende-5'));if(d&&d.v===5&&d.club)S=d}catch(e){}
+  const fast=how==='game';if(fast)el.classList.add('fast');
+  /* club colours. A very dark first colour would vanish in the night, so the second one leads then */
+  const lum=c=>{const n=parseInt(String(c).slice(1),16);return isNaN(n)?0:(.299*(n>>16)+.587*(n>>8&255)+.114*(n&255))/255};
+  if(S){let a=S.club.c1,b=S.club.c2;if(lum(a)<.22&&lum(b)>lum(a))[a,b]=[b,a];if(lum(a)>=.12){el.style.setProperty('--a',a);el.style.setProperty('--b',b)}q('.w3').textContent=S.club.name+' is waiting for you'}
+  el.style.setProperty('--t',lum(getComputedStyle(el).getPropertyValue('--a').trim())>.5?'#0b0d0c':'#fff');
+  q('.lgs').innerHTML=KML.picker('data-ilang');
+  const L=['Switching on the floodlights','Kowalski paints the lines','Pumping up the balls','Warming up the pies','The fans are coming in'];let li=0;const lt=q('.lt'),say=()=>{lt.textContent=L[li++%L.length]};say();const iv=setInterval(say,1400);
+  function kick(){if(gone||!o)return;gone=true;clearInterval(iv);
+    if(!fast)o.sound();el.classList.add('go');const wait=fast||still?0:800;
+    setTimeout(()=>{el.classList.add('out');o.done({fast:fast||still});setTimeout(()=>el.remove(),600)},wait)}
+  el.addEventListener('click',e=>{const b=e.target.closest('[data-ilang]');if(b){if(!gone)KML.set(b.dataset.ilang,'intro');return}
+    if(o)kick();else tapped=true});
+  addEventListener('keydown',e=>{if(!gone&&o&&(e.key==='Enter'||e.key===' ')&&!e.target.closest('[data-ilang]')){e.preventDefault();kick()}});
+  return {step(p){q('.ld u i').style.transform=`scaleX(${Math.max(.04,p)})`},
+    ready(x){const min=fast?500:how?0:4300;setTimeout(()=>{o=x;this.step(1);if(fast||tapped)return kick();el.classList.add('rdy')},Math.max(0,min-(performance.now()-t0)))},
+    fail(){clearInterval(iv);el.remove()},
+    /* the stadium announcer: the device's own voice, if it has one for the language */
+    say(){try{const y=window.speechSynthesis;if(!y)return;const v=y.getVoices().find(v=>v.lang.replace('_','-').toLowerCase().startsWith(KML.id));if(!v)return;const u=new SpeechSynthesisUtterance(KML.tx('Welcome to')+' Kick Manager!');u.voice=v;u.lang=v.lang;u.pitch=.6;u.rate=.95;y.speak(u)}catch(e){}}};
+})();
+try{speechSynthesis.getVoices()}catch(e){}
+</script>

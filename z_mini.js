@@ -40,13 +40,15 @@ function mgTick(dt){const g=MG.on;if(!g)return;g.t+=dt;g.tick(dt)}
 {const _d=drOn;drOn=function(){return !MG.on&&_d.apply(this,arguments)}}
 /* ---------- the goal end of the stadium ---------- */
 const MGX=STX+32*86/70,MGZ=STZ,MGW=4.21,MGH=2.8;
-/* people on the stand behind the goal */
+/* people on the stand behind the goal: shoulders, head and hair */
+const mgLathe=(p,z)=>new THREE.LatheBufferGeometry(p.map(q=>new THREE.Vector2(q[0],q[1])),9).scale(z,1,1);
+function mgHair(){const g=new THREE.SphereBufferGeometry(.142,9,6,0,Math.PI*2,0,Math.PI*.56),p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i);/* the stand looks towards -x: keep the face free */p.setXYZ(i,x+(y<.06?.045:.008),y*(y<.06&&x>0?1:.95)+(y<.06&&x<-.02?.075:.045),p.getZ(i))}g.computeVertexNormals();return g}
 function mgCrowd(){const lv=S.up.st_wall||0,[rows,rd,rh]=[[7,1.2,.55],[16,1.25,.85],[30,1.05,.88]][lv],my=[CC[0],CC[1],'#e8e4da','#3a4048',CC[0]],key=lv+CC.join();if(MG.crowd&&MG.ck===key){MG.crowd.visible=true;return}
   if(MG.crowd){T.sc.remove(MG.crowd);MG.crowd.traverse(m=>{m.geometry&&m.geometry.dispose();m.material&&m.material.dispose()})}MG.ck=key;const G=MG.crowd=new THREE.Group(),r=rng(31),nr=Math.min(rows,17);G.userData.noBake=1;
-  const bg=new THREE.BoxBufferGeometry(.46,.62,.34).toNonIndexed(),hg=new THREE.IcosahedronBufferGeometry(.17,1),SK=['#f1c9a5','#e0ac83','#8d5a3b','#5a3825'],O=new THREE.Object3D(),C=new THREE.Color();
+  const bg=mgLathe([[.0,-.31],[.2,-.31],[.21,-.2],[.2,-.02],[.225,.12],[.215,.2],[.14,.275],[.065,.31],[.06,.4]],.66),hg=mgLathe([[.0,-.17],[.05,-.165],[.1,-.1],[.128,-.01],[.13,.06],[.1,.14],[.0,.18]],1.05),hr=mgHair(),SK=['#f1c9a5','#e0ac83','#8d5a3b','#5a3825'],O=new THREE.Object3D(),C=new THREE.Color();
   const P=[];for(let i=0;i<nr;i++)for(let z=-13;z<=13;z+=.82)if(r()<.86)P.push([STX+47+(i+.55)*rd,(i+1)*rh,MGZ+z+(r()-.5)*.25,r()]);
-  G.userData.m=[0,1,2].map(q=>{const L=P.filter((_,i)=>i%3===q),g=new THREE.Group(),b=new THREE.InstancedMesh(bg,new THREE.MeshLambertMaterial({color:'#fff'}),L.length),h=new THREE.InstancedMesh(hg,new THREE.MeshLambertMaterial({color:'#fff'}),L.length);
-    L.forEach(([x,y,z,k],i)=>{O.position.set(x,y+.45,z);O.updateMatrix();b.setMatrixAt(i,O.matrix);b.setColorAt(i,C.set(my[Math.floor(k*5)]).convertSRGBToLinear());O.position.y=y+.93;O.updateMatrix();h.setMatrixAt(i,O.matrix);h.setColorAt(i,C.set(SK[Math.floor(k*97)%4]).convertSRGBToLinear())});b.frustumCulled=h.frustumCulled=false;g.add(b,h);G.add(g);return g});T.sc.add(G)}
+  G.userData.m=[0,1,2].map(q=>{const L=P.filter((_,i)=>i%3===q),g=new THREE.Group(),b=new THREE.InstancedMesh(bg,new THREE.MeshLambertMaterial({color:'#fff'}),L.length),h=new THREE.InstancedMesh(hg,new THREE.MeshLambertMaterial({color:'#fff'}),L.length),hh=new THREE.InstancedMesh(hr,new THREE.MeshLambertMaterial({color:'#fff'}),L.length);
+    L.forEach(([x,y,z,k],i)=>{O.position.set(x,y+.45,z);O.updateMatrix();b.setMatrixAt(i,O.matrix);b.setColorAt(i,C.set(my[Math.floor(k*5)]).convertSRGBToLinear());O.position.y=y+.93;O.updateMatrix();h.setMatrixAt(i,O.matrix);h.setColorAt(i,C.set(SK[Math.floor(k*97)%4]).convertSRGBToLinear());O.scale.set(1,k*53%1<.5?1.55:1,1);O.updateMatrix();hh.setMatrixAt(i,O.matrix);O.scale.set(1,1,1);hh.setColorAt(i,C.set(Math.floor(k*97)%4>1?'#17110e':['#2a1c12','#6d4628','#c69a58','#a9a7a3','#1a1310'][Math.floor(k*331)%5]).convertSRGBToLinear())});b.frustumCulled=h.frustumCulled=hh.frustumCulled=false;g.add(b,h,hh);G.add(g);return g});T.sc.add(G)}
 function mgCrowdTick(j){const G=MG.crowd;if(!G||!G.visible)return;const t=performance.now()/1000;G.userData.m.forEach((g,i)=>{g.position.y=j?Math.abs(Math.sin(t*7+i*1.3))*.42:Math.max(0,Math.sin(t*2.1+i*2.1))*.05})}
 function mgBall(){const b=new THREE.Mesh(BALLG,BALLM);b.castShadow=true;b.scale.setScalar(1.6);b.userData.noBake=1;T.sc.add(b);(MG.on.objs=MG.on.objs||[]).push(b);return b}
 const mgCc={},mgC=h=>mgCc[h]||(mgCc[h]=gn_lin(h));
@@ -54,7 +56,7 @@ function mgRing(col,r0,r1,wall){const m=new THREE.Mesh(new THREE.RingGeometry(r0
 /* finger to a point on the goal line */
 function mgGoalPt(x,y,r){ptr.set((x-r.left)/r.width*2-1,-(y-r.top)/r.height*2+1);ray.setFromCamera(ptr,T.cam);const o=ray.ray.origin,d=ray.ray.direction,k=(MGX-o.x)/d.x;return [o.z+d.z*k-MGZ,o.y+d.y*k]}
 function mgGround(x,y,r){ptr.set((x-r.left)/r.width*2-1,-(y-r.top)/r.height*2+1);ray.setFromCamera(ptr,T.cam);const p=new THREE.Vector3();return ray.ray.intersectPlane(GP,p)?[p.x,p.z]:null}
-const mgOppLook=n=>{const o=M?M.opp:opp();return {shirt:o.c1,shorts:o.c2,socks:o.c1,skin:['#f1c9a5','#e0ac83','#8d5a3b'][n%3],hair:['#2a1c12','#4a3020','#111'][n%3],hs:n%5,nr:2+n*3%20,numCol:o.c2}};
+const mgOppLook=n=>{const o=M?M.opp:opp();return {shirt:o.c1,shorts:o.c2,socks:o.c1,skin:['#f1c9a5','#e0ac83','#8d5a3b'][n%3],hair:['#2a1c12','#4a3020','#111'][n%3],hs:n%5,nr:2+n*3%20,numCol:o.c2,w:wmOn()?1:0,sd:n+300}};
 const mgGkLook={shirt:'#e8d43a',shorts:'#23262b',socks:'#e8d43a',skin:'#e0ac83',hair:'#2a1c12',hs:0,nr:1,numCol:'#111'};
 /* body of a keeper: ready, then a dive to (z,y) with progress k */
 function mgKeeper(e,k,z,y,t){const c=e.c,G=e.G;gcState(e).fresh=true;if(k<=0){G.rotation.z=0;G.position.set(e.kx,Math.abs(Math.sin(t*5))*.05,e.kz);G.rotation.y=-Math.PI/2;e.dpose='keeper';e.drill=1;c.A1.rotation.z=-.7;c.A2.rotation.z=.7;c.A1.rotation.x=c.A2.rotation.x=-.4;return}
