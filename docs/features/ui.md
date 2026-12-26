@@ -70,14 +70,14 @@ Expected failures mark known bugs. When a bug is fixed, remove `test.fail()` in 
 | UI-88 | The app installs on a phone home screen and runs full screen. | pwa/pwa.py | Manual check: host pwa/dist over https, add to home screen, open in flight mode. |
 | UI-89 | Page layout and styles on other screen sizes. Tests run at 390 x 844 only. | a_head.html, b_css_match.html | Manual check: open on a small phone, a tablet and a desktop window. |
 
-## Start screen, languages, day clock
+## Start screen, languages, days
 
 | ID | Feature | Source | Verified by |
 |---|---|---|---|
 | UI-90 | A start screen covers loading. A tap starts the game. | 0_intro.html, j_main.js | UI-90 the start screen waits for a tap and then shows the wizard |
 | UI-91 | The player can choose English or German. The choice is saved. | 0_lang.js | UI-91 choosing German translates the page and is remembered |
 | UI-92 | Translations keep the numbers and names of the English text. | lang/de.json | UI-92 every translation keeps the placeholders of the English text |
-| UI-93 | A day runs by itself in 40 seconds. Open pages stop the clock. | z_dayclock.js | UI-93 a day runs by itself, and stops while a page is open |
+| UI-93 | Time only moves when you press Next or do an action. | g_actions.js, z_week.js | UI-93 the day waits until you press Next |
 | UI-94 | Each person has own looks, also in portraits. | z_people.js | manual check: open the squad and compare portraits with the people on the grounds |
 | UI-95 | German texts are complete and fit on screen. | lang/de.json | manual check: play a week in German and read every screen |
 

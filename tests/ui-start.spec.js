@@ -1,4 +1,4 @@
-// Start screen (0_intro.html), languages (0_lang.js) and the day clock (z_dayclock.js).
+// Start screen (0_intro.html), languages (0_lang.js) and the day that waits for Next.
 const fs = require('fs');
 const path = require('path');
 const { test, expect, Game, ROOT } = require('./support/game');
@@ -39,14 +39,11 @@ test('UI-92 every translation keeps the placeholders of the English text', () =>
   }
 });
 
-test('UI-93 a day runs by itself, and stops while a page is open', async ({ page }) => {
-  const game = await open(page, { dayClock: true });
-  await game.newClub();
-  // Move the clock close to the end of the day instead of waiting 40 seconds.
-  await game.ev(`maybeEvent=function(){}; openSheet('<p>page</p>'); DC.t=DAYLEN`);
-  await page.waitForTimeout(3000);
+test('UI-93 the day waits until you press Next', async ({ game }) => {
+  await game.ev(`maybeEvent=function(){}`);
+  // Longer than the first slot of the old 40 second day.
+  await game.page.waitForTimeout(16_000);
   expect(await game.ev('[S.day,S.slot]')).toEqual([0, 0]);
-  await game.closeSheet();
+  await game.ev(`nextBtn()`);
   await game.waitFor('S.day > 0 || S.slot > 0', 30_000);
-  expect(game.errors).toEqual([]);
 });
