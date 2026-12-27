@@ -1,3 +1,5 @@
+# Publishes the built game from this private repo to the public repo in SITE_REPO.
+# GitHub Pages serves that repo. It holds only the built files.
 name: Pages
 on:
   push:
@@ -5,16 +7,18 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
-  pages: write
-  id-token: write
 concurrency:
   group: pages
   cancel-in-progress: true
+env:
+  SITE_REPO: navido/kick-manager
 jobs:
   test:
     uses: ./.github/workflows/test.yml
-  build:
+  deploy:
     needs: test
+    # Never push the built files over the source, in case this repo still has the public name.
+    if: github.repository != 'navido/kick-manager'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -22,16 +26,20 @@ jobs:
           fetch-depth: 0 # the version number counts the commits
       - run: pip install pillow
       - run: python3 build.py && python3 pwa/pwa.py
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: pwa/dist
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
-    steps:
-      - run: sleep 30
-      - id: deploy
-        uses: actions/deploy-pages@v4
+      - name: Push the built files to the public repo
+        env:
+          DEPLOY_KEY: ${{ secrets.SITE_DEPLOY_KEY }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$DEPLOY_KEY" ]; then echo "::error::The secret SITE_DEPLOY_KEY is missing"; exit 1; fi
+          mkdir -p ~/.ssh
+          (umask 077; printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/site_key)
+          gh api meta --jq '.ssh_keys[] | "github.com " + .' > ~/.ssh/known_hosts
+          export GIT_SSH_COMMAND="ssh -i $HOME/.ssh/site_key -o IdentitiesOnly=yes"
+          cd pwa/dist
+          touch .nojekyll # serve the files as they are
+          git init -q -b main
+          git add -A
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -q -m 'Publish the game'
+          # One commit only: the public repo keeps no history of the builds.
+          git push --force "git@github.com:$SITE_REPO.git" main

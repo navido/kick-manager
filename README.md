@@ -1,6 +1,6 @@
 # Kick Manager
 
-[![Pages](https://github.com/navido/kick-manager/actions/workflows/pages.yml/badge.svg)](https://github.com/navido/kick-manager/actions/workflows/pages.yml)
+[![Pages](https://github.com/navido/kick-manager-src/actions/workflows/pages.yml/badge.svg)](https://github.com/navido/kick-manager-src/actions/workflows/pages.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 A free football manager game for the phone browser, with 3D club grounds, matches, transfers and mini games.
