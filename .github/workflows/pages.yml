@@ -1,5 +1,6 @@
 # Publishes the built game from this private repo to the public repo in SITE_REPO.
-# GitHub Pages serves that repo. It holds only the built files.
+# GitHub Pages serves that repo at https://navido.github.io/. The game is in the folder SITE_DIR,
+# so its address stays https://navido.github.io/kick-manager/ and saved games are kept.
 name: Pages
 on:
   push:
@@ -11,14 +12,13 @@ concurrency:
   group: pages
   cancel-in-progress: true
 env:
-  SITE_REPO: navido/kick-manager
+  SITE_REPO: navido/navido.github.io
+  SITE_DIR: kick-manager
 jobs:
   test:
     uses: ./.github/workflows/test.yml
   deploy:
     needs: test
-    # Never push the built files over the source, in case this repo still has the public name.
-    if: github.repository != 'navido/kick-manager'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -36,10 +36,12 @@ jobs:
           (umask 077; printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/site_key)
           gh api meta --jq '.ssh_keys[] | "github.com " + .' > ~/.ssh/known_hosts
           export GIT_SSH_COMMAND="ssh -i $HOME/.ssh/site_key -o IdentitiesOnly=yes"
-          cd pwa/dist
+          git clone -q --depth 1 "git@github.com:$SITE_REPO.git" site
+          rm -rf "site/$SITE_DIR"
+          cp -r pwa/dist "site/$SITE_DIR"
+          cd site
           touch .nojekyll # serve the files as they are
-          git init -q -b main
           git add -A
+          if git diff --cached --quiet; then echo "Nothing changed"; exit 0; fi
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -q -m 'Publish the game'
-          # One commit only: the public repo keeps no history of the builds.
-          git push --force "git@github.com:$SITE_REPO.git" main
+          git push origin HEAD:main
