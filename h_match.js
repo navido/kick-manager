@@ -127,7 +127,7 @@ function mstep(){const r=M.r;M.min++;M.myAvg=M.myAvg||0;
   if(M.dec){if(M.skipping)resolveDec();else{M.run=false;renderMatch();return}}
   if(M.min===45){M.run=false;M.ht=true;mlog('Half time.',1);if(!M.skipping)renderMatch()}
   if(M.min>=90){M.run=false;M.done=true;mlog('Full time!',1);finishMatch();if(!M.skipping)renderMatch()}}
-/* Lotterie der Chancen während der Entscheidung */
+/* Chance lottery during the decision */
 function decTick(now){const D=M.dec;if(!D||now<D.nt)return;D.nt=now+550+Math.random()*250;
   D.opts.forEach(o=>{if(o.k==='hold')return;o.px=o.x;o.pp=o.p;
     if(o.k==='shot'&&!o.spike&&Math.random()<.045)o.spike=now+1300+Math.random()*900;
@@ -137,10 +137,10 @@ function decTick(now){const D=M.dec;if(!D||now<D.nt)return;D.nt=now+550+Math.ran
 function decLabel(x){const pc=v=>Math.round(v*100)+' %',xg=v=>v.toFixed(2);return x.k==='hold'?'safe':x.k==='shot'?'xG '+xg(x.x):pc(x.p)+' · xG '+xg(x.x)}
 function updDec(){const D=M.dec;if(!D)return;D.opts.forEach(o=>{const b=document.querySelector(`[data-dec="${o.k}"] span`);if(!b)return;b.textContent=decLabel(o);if(o.px===undefined)return;const ev=o.x*o.p,pv=o.px*(o.pp||o.p);b.className=o.spike?'spike':ev>pv+.005?'up':ev<pv-.005?'dn':'';
   const btn=b.parentElement;btn.classList.toggle('hot',!!o.spike)})}
-/* Subs, Kommandos */
+/* Subs, commands */
 function doSub(oi,pid){const s=M.xi[oi],p=findP(pid);if(!s||!p||M.subs>=3)return;M.outs.push(s);M.xi[oi]={p,e:100,pts:{k:0,t:0,d:0,c:0,f:0},g:0,sl:s.sl};M.subs++;M.subUI=null;mlog(`Sub: ${p.name} for ${s.p.name}.`)}
 function cmd(k){if((M.cd[k]||0)>M.min||M.done)return;M.cmd=k;M.cmdEnd=M.min+10;M.cd[k]=M.min+35;mlog(`Shout: ${CMDS.find(c=>c.k===k).n}!`);renderMatch()}
-/* Ergebnis */
+/* Result */
 function rating(s){const all=[...M.xi,...M.outs],tot=x=>x.pts.k+x.pts.t+x.pts.d+x.pts.c-x.pts.f,avg=all.reduce((a,x)=>a+tot(x),0)/all.length;return Math.round(clamp(6.4+(tot(s)-avg)/18+.7*s.g-(s.red?1.5:0),3,10)*10)/10}
 const rtCls=r=>r>=8?'r-top':r>=7?'r-good':r>=6?'r-mid':'r-low';
 function finishMatch(){const o=M.opp,T0=S.teams[0],h=M.h,a=M.a;S.lossRun=h<a?(S.lossRun||0)+1:0;if(S.lossRun>=3&&!S.docuDone)S.docuOffer=1;T0.Sp++;o.Sp++;T0.G+=h;T0.A+=a;o.G+=a;o.A+=h;if(h>a){T0.P+=3;T0.F.push('S');o.F.push('N')}else if(h<a){o.P+=3;T0.F.push('N');o.F.push('S')}else{T0.P++;o.P++;T0.F.push('U');o.F.push('U')}

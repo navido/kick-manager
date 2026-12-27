@@ -1,4 +1,4 @@
-/* ===== UI-Grundlagen ===== */
+/* ===== UI basics ===== */
 function hud(){if(S.cheat&&S.money<1e9)S.money=1e9;$('#dname').textContent=DAYS[S.day];$('#wsub').textContent=`Week ${S.week} · ${S.day===5?'Matchday':S.day===6?'Rest day':SLOTN[S.slot]}`;
   $$('#slots i').forEach((el,i)=>{el.className=S.day>=5?'used':i<S.slot?'used':i===S.slot?'on':''});
   $('#money').firstChild.textContent=S.cheat?'£ ∞':fmt(S.money);$('#pos').textContent=`Pos. ${table().findIndex(t=>t.n===CLUB)+1} · ${LVLN[lvl()]}`;
@@ -34,7 +34,7 @@ const costTxt=c=>Object.entries(c).sort((a,b)=>(a[0]==='m'?9:CK.indexOf(a[0]))-(
 const canPay=c=>Object.entries(c).every(([k,v])=>k==='m'?(S.cheat||S.money>=v):S.pts[k]>=v);
 const pay=c=>{Object.entries(c).forEach(([k,v])=>{if(k==='m')S.money-=v;else{S.pts[k]-=v;bump(k,1)}});hud()};
 const slotFree=()=>S.day<5;
-/* ===== Kontext (unten) ===== */
+/* ===== Context (bottom) ===== */
 let CTX=null;
 function ctxFor(t){if(!t)return null;if(t.kind==='ex')return exCtx(t);
   if(t.kind==='pl'){const p=t.p,talked=p.talked===dayKey();return {title:p.name,sub:`${p.pos} · ${ovr(p)} · ${p.char}${p.inj?' · injured':''}`,por:p.id,acts:[

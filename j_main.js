@@ -1,4 +1,4 @@
-/* ===== Eingaben ===== */
+/* ===== Input ===== */
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.gm)return menuAct(d.gm);if(d.tm)return tmClick(d.tm);if(d.egg)return eggChoice(d.egg);if(b.closest('#tree')&&treeClick(d))return;
   if(d.close!==undefined)return closeSheet();
   if(d.nav){if(d.nav==='next')return nextBtn();if(PAUSE&&d.nav!=='liga')return;closeSheet().then(()=>({kal:calendar,kader:()=>kader(),ausbau:()=>ausbau(),liga,club:clubHub})[d.nav]());return}
@@ -60,7 +60,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   if(d.mview){M.view=d.mview;return renderMatch()}
   if(d.leave)return leaveMatch();
 });
-/* Tippen, Ziehen, Zoomen */
+/* Tap, drag, zoom */
 const ray=new THREE.Raycaster(),ptr=new THREE.Vector2(),GP=new THREE.Plane(new THREE.Vector3(0,1,0),0);
 let PT=null,PINCH=null,GOAL=null,PANM=null,MULTI=false;
 function midPT(){const v=Object.values(PT||{});let x=0,y=0;v.forEach(p=>{x+=p.x;y+=p.y});return {x:x/v.length,y:y/v.length}}
@@ -72,7 +72,7 @@ let JOY=null;const joyEl=document.createElement('div');joyEl.id='joy';joyEl.inne
 ctlBind();
 function joyUI(p){if(!p){joyEl.style.display='none';return}const q=PT[JOY.id],r=$('#app').getBoundingClientRect();joyEl.style.display='block';joyEl.style.left=(q.x0-r.left)+'px';joyEl.style.top=(q.y0-r.top)+'px';const m=Math.min(46,Math.hypot(JOY.dx,JOY.dy)),a=Math.atan2(JOY.dy,JOY.dx);joyEl.firstChild.style.transform=`translate(${Math.cos(a)*m}px,${Math.sin(a)*m}px)`}
 let MK=null;function marker(x,z,hot){if(!MK){MK=new THREE.Mesh(new THREE.RingGeometry(.5,.7,32),new THREE.MeshBasicMaterial({color:'#ffffff',transparent:true,depthWrite:false}));MK.rotation.x=-Math.PI/2;T.sc.add(MK)}MK.position.set(x,.08,z);MK.material.color.set(hot?'#ffc43a':'#ffffff');MK.userData.t=performance.now()}
-/* Namensschilder */
+/* Name tags */
 const TAGS={};
 function tags(){const host=$('#tags');const seen=new Set();if(M||PAUSE&&!TR.on){host.style.opacity=0;return}host.style.opacity=1;
   const show=(key,x,y,z,txt,cls)=>{const [sx,sy,ok]=toScreen(x,y,z),r=glc.getBoundingClientRect();if(!ok||sx<r.left||sx>r.right||sy<r.top+120||sy>r.bottom-110)return;seen.add(key);let el=TAGS[key];if(!el){el=TAGS[key]=document.createElement('div');el.dataset.k=key;host.appendChild(el)}el.className='tag '+(cls||'');el.textContent=txt;el.style.left=(sx-r.left)+'px';el.style.top=(sy-r.top)+'px'};
@@ -81,8 +81,8 @@ function tags(){const host=$('#tags');const seen=new Set();if(M||PAUSE&&!TR.on){
   Object.values(T.st).forEach(s=>{if(ctlNear(s,5))show('s'+s.id,s.x,2.3,s.z,s.role)});if(T.me.G.visible&&ctlNear(T.me,8))show('me',T.me.x,2.4,T.me.z,'You');
   if(S.day===5&&!S.played&&!flGone()){const s=T.sites.bus;if(s)show('mt',s.x,4.5,s.z,home()?'Team bus · home game':'Team bus · away game','quest tap')}
   Object.keys(TAGS).forEach(k=>{if(!seen.has(k)){TAGS[k].remove();delete TAGS[k]}})}
-/* Nähe-Kontext */
-/* Hauptschleife */
+/* Proximity context */
+/* Main loop */
 let lastT=performance.now(),flagT=0;
 function frame(t){requestAnimationFrame(frame);const dt=Math.min(.05,(t-lastT)/1000);lastT=t;const ts=t/1000;
   if(M){matchTick(t,dt);return}

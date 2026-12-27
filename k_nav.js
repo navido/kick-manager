@@ -1,12 +1,12 @@
-/* ===== Wegfindung ===== */
+/* ===== Pathfinding ===== */
 const NAV={x0:-104,z0:-84,cs:1,w:0,h:0,g:null};
 function buildNav(){const N=NAV;N.w=Math.ceil((110-N.x0)/N.cs);N.h=Math.ceil((130-N.z0)/N.cs);N.g=new Uint8Array(N.w*N.h);
   const solids=[...T.solid,[-37,-25,-35,-23]];const inf=.55;
   solids.forEach(b=>{const i0=Math.max(0,Math.floor((b[0]-inf-N.x0)/N.cs)),i1=Math.min(N.w-1,Math.floor((b[2]+inf-N.x0)/N.cs)),j0=Math.max(0,Math.floor((b[1]-inf-N.z0)/N.cs)),j1=Math.min(N.h-1,Math.floor((b[3]+inf-N.z0)/N.cs));for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++)N.g[j*N.w+i]=1});
-  // Rand der Welt
+  // Edge of the world
   for(let i=0;i<N.w;i++){N.g[i]=1;N.g[(N.h-1)*N.w+i]=1}for(let j=0;j<N.h;j++){N.g[j*N.w]=1;N.g[j*N.w+N.w-1]=1}
   unstick();if(typeof buildPaths==='function')buildPaths()}
-/* Wer nach einem Ausbau in einem Gebäude steht, wird nach draußen gesetzt */
+/* Anyone standing inside a building after an upgrade is moved outside */
 function unstick(){(T.ents||[]).forEach(e=>{if(!e.G||!e.G.visible)return;const x=e.x,z=e.z;if(x<NAV.x0||z<NAV.z0||!navBlocked(x,z))return;const [i,j]=cellOf(x,z),[a,b]=nearestFree(i,j),nx=NAV.x0+(a+.5)*NAV.cs,nz=NAV.z0+(b+.5)*NAV.cs;e.G.position.set(nx,0,nz);const g=e.goal;e.steer(nx,nz);if(g&&e.kind!=='me')e.go(g[0],g[1])});if(typeof GOAL!=='undefined')GOAL=null}
 const cellOf=(x,z)=>[Math.floor((x-NAV.x0)/NAV.cs),Math.floor((z-NAV.z0)/NAV.cs)];
 function navBlocked(x,z){const [i,j]=cellOf(x,z);if(i<0||j<0||i>=NAV.w||j>=NAV.h)return true;return NAV.g[j*NAV.w+i]===1}
@@ -23,9 +23,9 @@ function findPath(sx,sz,tx,tz){const N=NAV;if(los(sx,sz,tx,tz)&&!navBlocked(tx,t
     for(let dj=-1;dj<=1;dj++)for(let di=-1;di<=1;di++){if(!di&&!dj)continue;const a=i+di,b=j+dj,m=b*W+a;if(N.g[m]||closed[m])continue;if(di&&dj&&(N.g[j*W+a]||N.g[b*W+i]))continue;const c=gS[n]+(di&&dj?1.414:1);if(c<gS[m]){gS[m]=c;from[m]=n;push(m,c+hh(m))}}}
   if(!found)return [[tx,tz]];
   const pts=[];for(let n=goal;n!==-1&&n!==start;n=from[n])pts.push([N.x0+(n%W+.5)*N.cs,N.z0+(((n/W)|0)+.5)*N.cs]);pts.reverse();if(freeT)pts.push([tx,tz]);
-  // Glätten
+  // Smoothing
   const out=[];let cx=sx,cz=sz,k=0;while(k<pts.length){let far=k;for(let q=pts.length-1;q>k;q--){if(los(cx,cz,pts[q][0],pts[q][1])){far=q;break}}out.push(pts[far]);cx=pts[far][0];cz=pts[far][1];k=far+1}return out}
-/* ===== Verdeckung: Gebäude werden durchsichtig, Figur bekommt Umriss ===== */
+/* ===== Occlusion: buildings become transparent, the character gets an outline ===== */
 const OCC={on:new Map(),ray:new THREE.Raycaster()};
 function occlusion(dt){const me=T.me;if(!me)return;const ce=ctlEnt(),targets=[];if(ce)targets.push([ce.x,1,ce.z]);if(CTX&&CTX.kind&&CTX!==ce)targets.push([CTX.x,1,CTX.z]);if(!targets.length&&!OCC.on.size){if(T.meGhost)T.meGhost.forEach(g=>g.visible=false);return}
   const objs=[...T.pick,T.stadium,...T.dyn.children.filter(c=>c.isGroup)].filter(Boolean),hitNow=new Set();let hidden=false;

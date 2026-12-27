@@ -49,7 +49,7 @@ const UP={
   slounge:{tab:'sponsor',n:'Sponsor lounge',cat:'c',where:'behind the clubhouse',lv:[['Lounge','Offers +30 %'],['Business club','+70 %, stadium naming rights']],cost:l=>({c:[90,260][l],m:[5e4,2e5][l]})},
   tribuene:{tab:'fans',n:'Training stand',cat:'c',where:'Training pitch',lv:[['Wooden stand','Fans watch, chemistry +'],['Covered stand','More fans, sponsors come']],cost:l=>({c:[80,200][l],m:[2e4,7e4][l]})}
 };
-/* Spieler */
+/* Players */
 const FIRST=['Harry','Jack','Oliver','Charlie','George','Alfie','Callum','Ryan','Jamie','Kieran','Danny','Luke','Tom','Josh','Liam','Ben','Sam','Reece','Kai','Ollie'],LAST=['Whitmore','Hargreaves','Bentley','Coates','Ashworth','Pemberton','Doyle','Fletcher','Gallagher','Haines','Marsh','Pryce','Quinn','Rowntree','Sutton','Tilley','Walsh','Yardley','Oduya','Nwosu'];
 const SKIN=['#f1c9a5','#e0ac83','#c68a62','#8d5a3b','#f6d7bd','#5e3a24'],HAIR=['#2a1c12','#4a3020','#8a6038','#c9a060','#1a1a1a','#b5462a','#d9d0c0'];
 const POSL=['GK','DF','DF','DF','DF','MF','MF','MF','MF','ST','ST','GK','DF','MF','ST','MF'];
@@ -64,7 +64,7 @@ const ovr=p=>Math.round((p.a.k+p.a.t+p.a.d+p.a.c)/4*4+18+(p.pos==='GK'?p.a.d*.6:
 /* Condition */
 const OPP=[['Fenwick Athletic','#6a3fa0','#f2f2f2'],['Lowmoor Rovers','#1f5fbf','#f2c200'],['Stanbury Town','#1e8c45','#f2f2f2'],['Crossgate United','#111111','#d62d20'],['Ashby Wanderers','#e67e22','#111111'],['Kettlewell Vale','#2b59c3','#f2f2f2'],['Harlow Borough','#7a1f1f','#f2c200'],['Millbrook Albion','#2c2c2c','#f2f2f2'],['Redford City','#c0392b','#f2f2f2']];
 let S;
-/* Ligen und Saison */
+/* Leagues and season */
 const SEASON_MD=18;
 const LEAGUES={5:[...OPP.map(o=>o[0]),'Pilton Park','Oakhurst Town','Brindle Athletic','Wexcombe Rovers','Shepley Dale'],
   4:['Thornbury Town','Castlebridge','Hollins Athletic','Marsden Vale','Elmstead United','Ravensworth','Coldharbour Town','Penford Rovers','Ashwick Borough','Saltmarsh City','Linwood Albion','Greystone United','Bramley Heath'],
@@ -90,7 +90,7 @@ let RESETTING=false;const save=()=>{if(RESETTING)return;try{localStorage.setItem
 const isMatch=()=>S.day===5,isSun=()=>S.day===6,home=()=>md()%2===1,opp=()=>S.teams[1+((md()-1)%9)],table=()=>S.teams.slice().sort((a,b)=>b.P-a.P||(b.G-b.A)-(a.G-a.A)||b.G-a.G);
 const allPlayers=()=>[...S.players,...(S.up.jugend?S.youth:[])];
 const findP=id=>allPlayers().find(p=>p.id===id);
-/* Porträts */
+/* Portraits */
 const PCACHE={};
 function portrait(p,w,h){const key=p.id+'_'+w+'_'+h+'_'+(p.shirt||'');if(PCACHE[key])return PCACHE[key];const c=document.createElement('canvas');c.width=w*2;c.height=h*2;const g=c.getContext('2d');g.scale(2,2);
   const cx=w/2,base=h,hs=Math.min(w,h)*.26,shirt=p.shirt||(p.pos==='GK'?'#2b2f3a':S.kit.c1);

@@ -7,7 +7,7 @@ function doAct(a){if(PAUSE)return;const t=CTX;
     case 'office':return office();case 'sponsor':return sponsor();case 'press':return press();case 'gossip':return gossip();
     case 'kit':KDRAFT=null;return kitSheet();case 'fansheet':return fansSheet();case 'mkt':return marketingSheet();case 'presssheet':return pressSheet();case 'sponsheet':return sponsorSheet();case 'club':return clubHub();
     case 'train':return trainSheet();case 'scout':return scout();case 'match':return preMatch();case 'kader':return kader();case 'exsay':{const c=exCtx(t);toast(c._say);return}}}
-/* Gespräche */
+/* Conversations */
 const TOPICS=[
   {q:'Gaffer, I am not getting enough minutes.',o:[['“Earn it in training.”',{heart:-.5,push:1}],['“You play on Saturday.”',{heart:1.5,promise:1}],['“We will talk after the match.”',{heart:0}]]},
   {q:'My girlfriend wants to move to Manchester.',o:[['“Family first. We will find a solution.”',{heart:1.5}],['“Here you are somebody. Remember that.”',{heart:.5}],['“Football first.”',{heart:-1,push:1}]]},
@@ -39,14 +39,14 @@ function solo(id,k){const p=findP(id);closeSheet().then(()=>{const e=T.pl[id];CA
   setTimeout(()=>{e.act=null;CAM.focus=null;logPlan('solo',k);endSlot()},1600)},900)})}
 function xpGain(p,k,v){p.xp[k]+=v*(p.push?2:1);let ups=0;while(p.xp[k]>=20&&p.a[k]<Math.max(p.pot,p.a[k])&&p.a[k]<20){p.xp[k]-=20;p.a[k]++;ups++}if(p.xp[k]>=20&&(p.a[k]>=p.pot||p.a[k]>=20))p.xp[k]=19;if(ups){S.log.unshift(`${p.name}: ${CAT[k].n} rises to ${p.a[k]}.`);(UPS=UPS||[]).push([p,k])}return ups}
 let UPS=null;
-/* Personal */
+/* Staff */
 function staffTalk(s){const L={co:['“We should focus on defending. Saturday’s opponents counter.”','“If you want, I will plan the rest of the week. Then it is straight to the match.”','“The lads like variety in training.”'],
   wart:['“Whoever slide-tackles on my pitch mows it too.”','“A hybrid pitch, gaffer. I dream of it at night.”','“With floodlights we could train in the evening.”'],
   physio:['“Hard training costs fitness. Give them some recovery.”','“Good mood heals faster. No joke.”'],
   praes:['“The board wants promotion. No pressure.”','“Full stands, full tills. Simple as that.”','“A new bus? Bring points, then we talk.”']}[s.id];
   flStaff(s,pick(L))}
 function budget(){const pos=table().findIndex(t=>t.n===CLUB)+1,ok=S.fans>55&&pos<=4&&S.askedBudget!==S.week;S.askedBudget=S.week;closeSheet();if(ok){S.money+=25000;toast('Chairman: £25,000 extra!')}else{S.moral=Math.max(0,S.moral-3);toast('Chairman: “Results first.”')}hud()}
-/* Kleine Actions */
+/* Small actions */
 function regen(){closeSheet();allPlayers().forEach(p=>p.fit=Math.min(100,p.fit+28+(S.up.gym>=4?12:0)));toast('Recovery: everyone fitter');gainAt(T.st.physio,'c',4);logPlan('regen');setTimeout(endSlot,900)}
 function sponsor(){const v=12000+S.fans*300+S.up.tribuene*8000;S.money+=v;toast(`Sponsor meeting: +${fmt(v)}`);logPlan('sponsor');hud();endSlot()}
 function scout(){S.youth.forEach(p=>{xpGain(p,pick(CK),24*(S.up.akademie?2:1))});const e=T.pl[S.youth[0].id];gainAt(e,'k',6);toast('Youngsters scouted, they learn faster');logPlan('scout');setTimeout(endSlot,800)}
@@ -74,7 +74,7 @@ function startTraining(cat){closeSheet().then(()=>{hideCtx();T.ents.forEach(e=>e
   TR.gk=null;T.st.co.go(8,24);logPlan('train',cat)})}
 function trainTick(dt,t){if(!TR.on)return;const el=t-TR.t0,cat=TR.cat;
   if(el>1600&&TR.queue.length&&t>TR.next){const q=TR.queue.shift(),e=T.pl[q.p.id];trPop(e,cat,q.v);if(q.wishOk)flPop(e,'♥ +2','#ff8fa3',250);TR.next=t+Math.max(120,4200/TR.ps.length)}
-  if(el>1400&&R()<dt*(cat==='t'?1.2:3)){// Bälle
+  if(el>1400&&R()<dt*(cat==='t'?1.2:3)){// Balls
     const ps=TR.ps;if(cat==='t'){const sh=ps.filter(p=>p.pos!=='GK');const p=pick(sh),e=T.pl[p.id];const goal=R()<.55;ball([e.x,.2,e.z],[40.4,goal?.6+R()*1.6:1+R()*1.5,-2+(R()-.5)*(goal?6:9)],.6,2.2,goal?'net':'out');e.act='kick';setTimeout(()=>e.act='face',200)}
     else if(cat==='k'){const g=Math.floor(R()*3),mem=ps.filter((p,i)=>i%3===g);if(mem.length>1){const a=T.pl[pick(mem).id],b=T.pl[pick(mem).id];if(a!==b)ball([a.x,.2,a.z],[b.x,.2,b.z],.45,.6)}}
     else if(cat==='c'){const a=T.pl[pick(ps).id],b=T.pl[pick(ps).id];if(a!==b)ball([a.x,.2,a.z],[b.x,.2,b.z],.8,2.4)}
@@ -85,7 +85,7 @@ const BALLG=new THREE.SphereGeometry(.13,12,8),BALLM=new THREE.MeshStandardMater
 function ball(a,b,dur,h,end){const m=new THREE.Mesh(BALLG,BALLM);m.castShadow=true;T.sc.add(m);TR.balls.push({m,a,b,dur,h,t:0,end})}
 function trainReport(){const ups=UPS||[];UPS=null;openSheet(`<h2>Training report</h2><p class="sub">${UNIT[TR.cat].n} · ${['light','normal','hard'][TR.int]}</p>${ups.length?`<div class="gl">Improved</div>${ups.map(([p,k])=>`<div class="row" style="min-height:48px">${por(p.id,34,34)}<span>${esc(p.name)}<small>${CAT[k].n} now ${p.a[k]}</small></span><span class="cost" style="color:${CAT[k].c}">+1</span></div>`).join('')}`:'<p class="sub">No one levelled up today. The XP is saved.</p>'}
   ${allPlayers().some(p=>p.inj&&p.injNew!==false)?'':''}<button class="btn" data-close>Next</button>`,{onClose:()=>endSlot()})}
-/* Plan / Kalender */
+/* Plan / calendar */
 function logPlan(type,cat){S.plan[S.week+'_'+S.day+'_'+S.slot]=cat||type}
 function calendar(){const cells=DS.map((d,i)=>{const past=i<S.day,now=i===S.day,m=i===5;let sl='';if(i<5)for(let s=0;s<3;s++){const v=S.plan[S.week+'_'+i+'_'+s];sl+=`<div class="sl ${v&&CK.includes(v)?v:v?'x':''}">${v?(CK.includes(v)?CAT[v].n.slice(0,5):{solo:'1-on-1',regen:'Recov.',sponsor:'Sponsor',scout:'Youth',auto:'Co-Tr.'}[v]||'·'):(past||(now&&s<S.slot)?'free':'')}</div>`}
     else sl=`<div class="sl ${m?'x':''}" style="height:52px;line-height:1.2;padding-top:6px;white-space:normal">${m?(home()?'Home':'Away'):'Press'}</div>`;
@@ -98,7 +98,7 @@ function autoWeek(){closeSheet().then(()=>simRequest('week',()=>{const tot={k:0,
   const ups=UPS;UPS=null;placeForSlot(false);setLight(1);
   openSheet(`<h2>Week done</h2><p class="sub">Assistant Brennan led ${n} sessions. Without you there are 20 % fewer points.</p><div class="pts" style="margin-top:0">${CK.map(k=>`<div class="pc" data-s="${k}" style="--c0:${CAT[k].c}"><small>${CAT[k].n}</small><b>+${tot[k]}</b></div>`).join('')}</div>
     ${ups.length?`<div class="gl">Improved</div>${ups.slice(0,6).map(([p,k])=>`<div style="padding:5px 0;border-bottom:1px solid var(--line);font-size:14px">${esc(p.name)}: ${CAT[k].n} ${p.a[k]}</div>`).join('')}`:''}<button class="btn" data-close>To matchday</button>`,{onClose:()=>{const r=$('#gl').getBoundingClientRect();CK.forEach((k,j)=>setTimeout(()=>gain(k,tot[k],r.left+r.width/2,r.top+r.height*.55),j*160));hud();slotFx('Saturday','Matchday')}})}))}
-/* Tagesablauf */
+/* Course of the day */
 function endSlot(){if(S.day>=5)return;S.slot++;if(S.slot>2){S.slot=0;newDay()}else{slotFx(SLOTN[S.slot],DAYS[S.day]);setLight(S.slot);placeForSlot(false);if(S.slot===2)eveningDepartures();maybeEvent()}hud();save()}
 function newDay(silent){S.day++;allPlayers().forEach(p=>{p.fit=Math.min(100,p.fit+12+S.up.lounge*3+[0,3,3,6,6,10][S.up.gym||0]+(S.up.recov?8:0));if(p.inj){p.inj--;if(p.inj&&S.up.icebath)p.inj--;if(p.inj&&S.up.gym>=2&&R()<.5)p.inj--;if(!p.inj)S.log.unshift(`${p.name} is fit again.`)}if(p.wish<0&&R()<.1&&allPlayers().filter(q=>q.wish>=0).length<2)p.wish=Math.floor(R()*4);if(S.up.lounge<3)p.heart=clamp(p.heart-.12,0,10)});
   if(silent)return;slotFx(DAYS[S.day],S.day===5?`Matchday · ${home()?'Home game':'away'} vs ${opp().n}`:S.day===6?'Rest day · press in the clubhouse':seTxt()+' · Morning');dayCine(()=>{if(S.day<5)maybeEvent();hud();save()})}
@@ -107,7 +107,7 @@ let LASTFX=null;function slotFx(a,b){LASTFX=[a,b];const el=$('#slotfx');$('#slot
 function weekReport(){const t=table(),pos=t.findIndex(x=>x.n===CLUB)+1;openSheet(`<h2>Weekly summary</h2><p class="sub">Week ${S.week} · Pos. ${pos}</p>${S.last?`<div class="say">${esc(S.last)}</div>`:''}<div class="gl">Points balance</div><div class="pts" style="margin-top:0">${CK.map(k=>`<div class="pc" data-s="${k}" style="--c0:${CAT[k].c}"><small>${CAT[k].n}</small><b>${num(S.pts[k])}</b></div>`).join('')}</div>${(()=>{weekFinance();const F=S.fin;return `<div class="gl">Finances this week</div><table>${[...Object.entries(F.inc),...Object.entries(F.cost)].map(([k,v])=>`<tr><td>${k}</td><td class="n" style="color:${v>=0?'var(--ok)':'var(--acc)'}">${v>=0?'+':''}${fmt(v)}</td></tr>`).join('')}</table>`})()}<p class="sub" style="margin-top:10px">Fans ${S.fans} · Media ${S.media} · Morale ${S.moral}</p><button class="btn" data-newweek="1">${md()>=SEASON_MD?'Season review':'New week'}</button>`)}
 function newWeekEggs(){setTimeout(()=>{if(typeof eggOffers==='function')eggOffers()},1800)}
 function newWeek(){newWeekEggs();if(md()>=SEASON_MD){closeSheet().then(()=>{weekTick();seasonEnd()});return}closeSheet();weekTick();S.week++;S.day=0;S.slot=0;S.played=false;S.log.unshift(`Week ${S.week}: wages, upkeep and sponsor money booked.`);slotFx('Monday',`${seTxt(0)} · Saturday vs ${opp().n}`);dayCine(()=>{hud();save()});hud();save()}
-/* Saisonende: Auf- und Abstieg */
+/* End of season: promotion and relegation */
 const ORD=n=>n+(n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th');
 function seasonResult(){const t=table(),pos=t.findIndex(x=>x.n===CLUB)+1,lv=lvl();const res=pos<=2&&lv>1?'up':pos>=9&&lv<5?'down':'stay';
   const prize=Math.round({5:20000,4:45000,3:90000,2:180000,1:360000}[lv]*(11-pos)/10/500)*500;return {pos,lv,res,prize,season:S.season,champ:pos===1,t:t.map(x=>x.n)}}
@@ -120,7 +120,7 @@ function seasonEnd(){const R0=S.seasonRes||(S.seasonRes=seasonResult());const nl
     <div class="row" style="min-height:0;margin-top:10px"><span class="ic" style="background:var(--ok)">£</span><span>Prize money<small>For finishing ${ORD(R0.pos)}</small></span><span class="cost" style="color:var(--ok)">+${fmt(R0.prize)}</span></div>
     <button class="btn" data-newseason="1">Start season ${R0.season+1}</button>`,{onClose:()=>{if(S.seasonRes)setTimeout(seasonEnd,50)}})}
 function newSeason(){const R0=S.seasonRes;if(!R0)return;const old=table();const nl=R0.res==='up'?R0.lv-1:R0.res==='down'?R0.lv+1:R0.lv;
-  // Wer bleibt in unserer neuen Liga: bei Aufstieg der andere Aufsteiger, bei Abstieg der andere Absteiger, sonst die Mittelfeldclubs
+  // Who stays in our new league: after promotion the other promoted club, after relegation the other relegated club, otherwise the mid-table clubs
   const mates=old.filter(x=>x.n!==CLUB),keep=R0.res==='up'?old.slice(0,2).filter(x=>x.n!==CLUB):R0.res==='down'?old.slice(8).filter(x=>x.n!==CLUB):old.filter((x,i)=>x.n!==CLUB&&(R0.lv===1||i>=2)&&(R0.lv===5||i<8));
   S.money+=R0.prize;S.hist.push({season:R0.season,lvl:R0.lv,pos:R0.pos,res:R0.res});
   if(R0.res==='up'){S.fans=clamp(S.fans+8,0,100);S.moral=clamp(S.moral+10,0,100)}else if(R0.res==='down'){S.fans=clamp(S.fans-6,0,100);S.moral=clamp(S.moral-12,0,100)}
@@ -128,7 +128,7 @@ function newSeason(){const R0=S.seasonRes;if(!R0)return;const old=table();const 
   S.log.unshift(`Season ${R0.season}: ${ORD(R0.pos)} in ${LVLN[R0.lv]}${R0.res==='up'?', promoted':R0.res==='down'?', relegated':''}. Prize ${fmt(R0.prize)}.`);
   S.week++;S.ss=S.week;S.day=0;S.slot=0;S.played=false;S.last='';if(typeof PCTIER!=='undefined'){PCTIER=-1;ensurePCars()}
   SHEETCB=null;closeSheet().then(()=>{slotFx('Monday',`Season ${S.season} · ${LVLN[nl]} · Saturday vs ${opp().n}`);dayCine(()=>{hud();save()});hud();save()})}
-/* Ereignisse */
+/* Events */
 const EVENTS=[
   {who:'praes',t:'The chairman wants a celebrity sponsor: a mattress chain. The logo goes on the shirt numbers.',o:[['Accept',{money:40000,fans:-4},'+£40,000, fans grumble'],['Decline',{fans:3,moral:2},'Fans +3']]},
   {who:'wart',t:'Kowalski watered the pitch overnight. Unfortunately also the gym.',o:[['Help mop up',{heart:.5,slot:1},'Costs the slot, the team likes it'],['Laugh and carry on',{c:6},'+6 Chemistry']]},

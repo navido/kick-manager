@@ -1,4 +1,4 @@
-/* ===== Autos der Spieler, Tageswechsel, Anreise zum Spiel ===== */
+/* ===== Player cars, change of day, travel to the match ===== */
 const LVLN={1:'Top Division',2:'Division Two',3:'Division Three',4:'Division Four',5:'Division Five'};
 function lvl(){return S.lvl||5}
 function carTier(){const l=lvl();return l>=4?0:l>=2?1:2}
@@ -8,15 +8,15 @@ const PSLOT=[];for(let i=0;i<10;i++)PSLOT.push([3.6+i*3.2,44.5,0]);for(let i=0;i
 const EXITX=28.1,ENTX=31.9,AISLE=52,FAR=250,OUT=[30,64];
 let PC={},PCTIER=-1,MOVERS=[],WATCH=[],CINE=null,STAFFCARS=[];
 const inGrounds=(x)=>x>-150;
-/* Autos bauen */
+/* Build the cars */
 function ensurePCars(){const tier=carTier(),ids=S.players.map(p=>p.id).join(',');if(PCTIER===tier&&PC._ids===ids)return;
   Object.values(PC).forEach(c=>{if(c&&c.g)T.sc.remove(c.g)});STAFFCARS.forEach(g=>T.sc.remove(g));STAFFCARS=[];PC={_ids:ids};PCTIER=tier;
   S.players.forEach((p,i)=>{const sl=PSLOT[i%PSLOT.length],r=rng(p.id*31+tier*7),type=CARTYPES[tier][Math.floor(r()*CARTYPES[tier].length)],col=CARCOLS[tier][Math.floor(r()*CARCOLS[tier].length)];
     const g=carMesh(type,col);g.position.set(sl[0],0,sl[1]);g.rotation.y=sl[2];T.sc.add(g);PC[p.id]={g,sl,state:'parked'}});
-  // Autos vom Staff und Präsident, fahren nicht weg
+  // Cars of the staff and the president, they do not drive away
   const sr=rng(5);[[-9.2,44.5,0],[-12.4,44.5,0],[-9.2,59.5,Math.PI],[-12.4,59.5,Math.PI]].forEach(([x,z,ry],i)=>{const g=carMesh(i===0?(['saloon','suv','super'][tier]):CARTYPES[Math.max(0,tier-1)][Math.floor(sr()*5)],i===0?'#1d1f22':CARCOLS[0][Math.floor(sr()*8)]);g.position.set(x,0,z);g.rotation.y=ry;T.sc.add(g);STAFFCARS.push(g)})}
 function carSide(c){return [c.sl[0]+1.5,c.sl[1]+(c.sl[2]?-1.2:1.2)]}
-/* Fahren entlang einer Linie */
+/* Drive along a line */
 function drive(g,pts,sp,done){g.visible=true;MOVERS=MOVERS.filter(m=>m.g!==g);g.position.set(pts[0][0],0,pts[0][1]);MOVERS.push({g,pts,i:1,sp,done,v:0})}
 function tickMovers(dt){for(let k=MOVERS.length-1;k>=0;k--){const m=MOVERS[k],p=m.g.position,t=m.pts[m.i];if(!t){MOVERS.splice(k,1);m.done&&m.done();continue}
   m.v=Math.min(m.sp,m.v+m.sp*dt*1.2);const dx=t[0]-p.x,dz=t[1]-p.z,d=Math.hypot(dx,dz),s=m.v*dt;
@@ -25,7 +25,7 @@ function tickMovers(dt){for(let k=MOVERS.length-1;k>=0;k--){const m=MOVERS[k],p=
   if(m.g.userData.smoke&&R()<dt*20)puff(p.x,p.z)}
   for(let k=WATCH.length-1;k>=0;k--){const w=WATCH[k];if(!w.e.G.visible||Math.hypot(w.e.x-w.x,w.e.z-w.z)<1.4||(w.t=(w.t||0)+dt)>w.max){WATCH.splice(k,1);w.cb()}}}
 function puff(x,z){const m=new THREE.Mesh(new THREE.SphereGeometry(.35,6,4),new THREE.MeshBasicMaterial({color:'#cfcfcf',transparent:true,opacity:.6}));m.position.set(x,.5,z);T.sc.add(m);let a=0;const f=()=>{a+=.03;m.position.y+=.04;m.scale.setScalar(1+a*3);m.material.opacity=.6-a;if(a<.6)requestAnimationFrame(f);else{T.sc.remove(m);m.geometry.dispose()}};f()}
-/* Leute kommen und gehen */
+/* People arrive and leave */
 function hideEnt(e,x,z){e.G.visible=false;e.G.position.set(x,0,z);e.steer(x,z);e.away=true;e.path=[]}
 function showEnt(e,x,z){e.G.visible=true;e.G.position.set(x,0,z);e.steer(x,z);e.away=false}
 function departEnt(e,p,cb){const c=p&&PC[p.id];if(c){const [sx,sz]=carSide(c);e.go(sx,sz);WATCH.push({e,x:sx,z:sz,max:40,cb:()=>{hideEnt(e,sx,sz);if(c.state!=='parked'){cb&&cb();return}c.state='moving';
@@ -39,9 +39,9 @@ function moveEnt(e,x,z,instant,p){const c=p&&PC[p.id];
   if(instant){if(inGrounds(x)){showEnt(e,x,z);if(c){c.state='parked';c.g.visible=true;c.g.position.set(c.sl[0],0,c.sl[1]);c.g.rotation.y=c.sl[2]}}else{hideEnt(e,x,z);if(c){c.state='away';c.g.visible=false}}return}
   if(inGrounds(x)){if(e.away||!e.G.visible)arriveEnt(e,p,x,z);else e.go(x,z)}
   else if(!e.away&&e.G.visible)departEnt(e,p);}
-/* Abends fahren die Spieler nach und nach heim */
+/* In the evening the players drive home one by one */
 function eveningDepartures(){const key=S.week+'_'+S.day;S.players.forEach((p,i)=>{const e=T.pl[p.id];if(!e)return;const dl=3000+R()*17000;setTimeout(()=>{if(S.slot!==2||S.week+'_'+S.day!==key||CINE||M||!e.G.visible||e.hold)return;departEnt(e,p)},dl)})}
-/* Tageswechsel als Zeitraffer */
+/* Change of day as a time lapse */
 function skipBtn(on){let b=$('#cineSkip');if(!b){b=document.createElement('button');b.id='cineSkip';b.textContent='Skip ›';b.dataset.cineskip='1';b.style.cssText='position:absolute;right:12px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:7;background:rgba(18,22,26,.8);color:#fff;border:1px solid rgba(255,255,255,.22);border-radius:6px;padding:8px 14px;font:700 13px Barlow,sans-serif;backdrop-filter:blur(6px)';$('#app').appendChild(b)}b.style.display=on?'block':'none'}
 function lightFor(){return S.day>=5?1:S.slot}
 function dayCine(after){if(!T.pl||!T.me){placeForSlot(true);after&&after();return}
@@ -59,7 +59,7 @@ function tickCine(dt){const C=CINE;if(!C)return;C.t+=dt/C.ts;
 function endCine(skip){const C=CINE;if(!C)return;CINE=null;skipBtn(false);$('#hud').classList.remove('dim');if(C.kind==='day')$('#dock').classList.remove('hide');
   if(C.kind==='day'){if(skip){MOVERS=[];WATCH=[];placeForSlot(true);setLight(lightFor(),true)}CAM.zoom=C.z0;CAM.focus=null;PAUSE=false;if(LIFE.ok)lifeSlot();C.after&&C.after()}
   else{MOVERS=[];WATCH=[];if(C.plane){T.sc.remove(C.plane);C.plane=null}C.trail&&C.trail.forEach(m=>T.sc.remove(m));CAM.zoom=C.z0;CAM.focus=null;C.after&&C.after()}}
-/* Anreise: Bus zum Stadion, auswärts Bus oder Flieger */
+/* Travel: bus to the stadium, bus or plane for away matches */
 function busMarker(g,on,noGhost){let m=g.userData.mk;if(!m&&on){m=new THREE.Group();const cone=new THREE.Mesh(new THREE.ConeGeometry(1.8,3.2,4),new THREE.MeshBasicMaterial({color:'#ffd23a',depthTest:false,transparent:true,toneMapped:false}));cone.rotation.x=Math.PI;cone.renderOrder=999;cone.position.y=8.5;m.add(cone);
     const gm=new THREE.MeshBasicMaterial({color:'#ffd23a',transparent:true,opacity:.35,depthTest:false,depthWrite:false,toneMapped:false});const src=[];if(!noGhost)g.traverse(o=>{if(o.isMesh)src.push(o)});src.forEach(o=>{const c=new THREE.Mesh(o.geometry,gm);c.position.copy(o.position);c.rotation.copy(o.rotation);c.scale.copy(o.scale);c.renderOrder=998;if(o.parent===g)m.add(c)});g.add(m);g.userData.mk=m}if(m)m.visible=!!on}
 function resetBus(){const g=T.busG;if(!g)return;busMarker(g,false);MOVERS=MOVERS.filter(m=>m.g!==g);g.visible=true;g.position.set(T.busHome[0],0,T.busHome[1]);g.rotation.y=Math.PI/2}
@@ -82,9 +82,9 @@ function startFlight(){const C=CINE,g=T.busG;g.visible=false;C.trail=[];const pl
   const wing=new THREE.Mesh(new THREE.BoxGeometry(5,.3,26),W);wing.position.x=1;pl.add(wing);const tail=new THREE.Mesh(new THREE.BoxGeometry(3,5,.3),new THREE.MeshBasicMaterial({color:CC[0]}));tail.position.set(-10,3,0);pl.add(tail);
   const ts=new THREE.Mesh(new THREE.BoxGeometry(3,.3,9),W);ts.position.set(-10,.6,0);pl.add(ts);const st=new THREE.Mesh(new THREE.BoxGeometry(20,.5,2.9),new THREE.MeshBasicMaterial({color:CC[0]}));st.position.y=-.2;pl.add(st);
   pl.traverse(m=>{if(m.isMesh)m.castShadow=true});busMarker(pl,true,true);pl.position.set(310,1.6,111.9);pl.rotation.y=Math.atan2(.6,.8);T.sc.add(pl);C.plane=pl;C.v=6;CAM.zoom=1.8}
-/* Test: Liga wechseln, letzter Spieltag */
+/* Test: change league, last matchday */
 function cycleLvl(){S.lvl=lvl()<=1?5:lvl()-1;S.teams=makeLeague(S.lvl,[],S.season*17+S.lvl);S.ss=S.week-((md()-1)%SEASON_MD);PCTIER=-1;ensurePCars();placeForSlot(true);hud();save();closeSheet();toast(`Test: ${LVLN[lvl()]} · cars ${['budget','mid-range','sports'][carTier()]}${lvl()<=2?' · away trips by plane':''}`)}
-function testLastMatchday(){// 17 Spieltage für alle simulieren, dann Samstag am 18.
+function testLastMatchday(){// Simulate 17 matchdays for everyone, then Saturday of the 18th
   S.teams.forEach(t=>{t.P=t.G=t.A=t.Sp=0;t.F=[]});const r=rng(S.season*7+3);
   for(let m=0;m<SEASON_MD-1;m++){const ts=S.teams.slice().sort(()=>r()-.5);for(let j=0;j<10;j+=2){const x=ts[j],y=ts[j+1],sx=x.str||11.5+S.season*.2,sy=y.str||11.5;const gx=Math.floor(r()*(1+sx/5)),gy=Math.floor(r()*(1+sy/5));x.Sp++;y.Sp++;x.G+=gx;x.A+=gy;y.G+=gy;y.A+=gx;if(gx>gy)x.P+=3;else if(gy>gx)y.P+=3;else{x.P++;y.P++}}}
   S.week=S.ss+SEASON_MD-1;S.day=5;S.slot=0;S.played=false;placeForSlot(true);setLight(1,true);hud();save();closeSheet();toast('Test: last matchday of the season')}

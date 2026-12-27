@@ -1,38 +1,57 @@
-# Kick Manager · Club Grounds
+# Kick Manager
 
-A free football manager game for the phone browser. Isometric 3D club grounds, matches, transfers, mini games.
+[![Pages](https://github.com/navido/kick-manager/actions/workflows/pages.yml/badge.svg)](https://github.com/navido/kick-manager/actions/workflows/pages.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+A free football manager game for the phone browser, with 3D club grounds, matches, transfers and mini games.
+
+**[Play the game](https://navido.github.io/kick-manager/)**
+
+## About
+
+This is an open source hobby project. It tests the state of the art of AI game development in 2026: how far can one person get with an AI coding agent? The game is built together with [Claude](https://claude.com/claude-code).
+
+It has no commercial goal. The code uses plain JavaScript and three.js, without a framework.
 
 ## Play
 
-Open the GitHub Pages link in Safari or Chrome. Choose "Add to Home Screen". The game then runs full screen and offline.
+Open the link in Safari or Chrome and choose "Add to Home Screen". The game then runs full screen and offline.
 
-## Build
+## Development
 
-    python3 build.py          # writes index.html from the parts
-    pip install pillow
-    python3 pwa/pwa.py        # writes pwa/dist (needs npm)
+You need Python 3 and Node.js.
 
-The order of the parts is listed in `build.py`. The start screen is in `0_intro.html`.
+```sh
+npm ci
+npx playwright install chromium   # once
+npm test                          # builds the game and runs all tests
+```
+
+| Command | Result |
+|---|---|
+| `python3 build.py` | Joins the source files into `index.html` |
+| `python3 pwa/pwa.py` | Builds the offline app in `pwa/dist` (needs `pip install pillow`) |
+
+- [Features and tests](docs/features/README.md)
+- [Rules for changes](CLAUDE.md)
 
 ## Languages
 
-The game text in the source is English. `0_lang.js` translates it while the game runs. It uses the browser language first and English if there is no match. Players can change the language on the start screen and in the menu.
+The source text is English. The game uses the browser language if a translation exists. Players can change the language in the game.
 
 To add a language:
 
-1. Copy `lang/de.json` to `lang/<code>.json` and translate the values. Keep `{0}`, `{0#one|many}` and `[men|women]`.
-2. Add one line with the code, name and flag to `KML.list` in `0_lang.js`.
+1. Copy `lang/de.json` to `lang/<code>.json` and translate the values. Keep placeholders such as `{0}`, `{0#one|many}` and `[men|women]`.
+2. Add the code, name and flag to `KML.list` in `0_lang.js`.
 
-Text that is missing in a language file stays English.
+Missing texts stay English.
 
-## Test
+## Credits
 
-    npm ci
-    npm test
-
-The list of features and how each one is checked is in [docs/features](docs/features/README.md). Rules for changes are in [CLAUDE.md](CLAUDE.md).
-
-## Third party
-
+- Created by [Navid Heidemann](https://github.com/navido) with [Claude](https://claude.com/claude-code) by Anthropic
 - [three.js](https://threejs.org) r128, MIT License
-- Fonts via Fontsource, SIL Open Font License: Barlow, Barlow Condensed, Caveat, Cormorant Garamond, Space Mono, Bebas Neue. Permanent Marker is under the Apache License 2.0.
+- Fonts from [Fontsource](https://fontsource.org): Barlow, Barlow Condensed, Bebas Neue, Caveat, Cormorant Garamond and Space Mono (SIL Open Font License), Permanent Marker (Apache License 2.0)
+
+## License
+
+[MIT](LICENSE)

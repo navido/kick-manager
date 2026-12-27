@@ -2,7 +2,7 @@
 const PAL=['#f4f4f2','#1d2a5a','#d62d20','#111111','#f2c200','#1e8c45','#2b59c3','#7a1f1f','#e67e22','#6a3fa0','#8fd3ff','#9aa3a8'];
 const lum=c=>{const n=parseInt(c.slice(1),16);return(.3*((n>>16)&255)+.59*((n>>8)&255)+.11*(n&255))/255};
 function applyClub(){const c=S.club;CLUB=c.name;CC=lum(c.c1)<lum(c.c2)?[c.c1,c.c2]:[c.c2,c.c1];S.teams[0].n=c.name;S.teams[0].c1=S.kit.c1;S.teams[0].c2=S.kit.c2}
-/* Wappen: Form × Emblem */
+/* Crest: shape × emblem */
 const CREST_SH=['Shield','Round','Chief','Hexagon','Classic','Banner','Octagon','Roundel'];
 const CREST_EM=['Rooster','Lion','Star','Oak','Anchor','Castle','Ball','Crown','Fox','Bolt','Swords','Initials'];
 function crestSel(){return (S&&S.club&&S.club.crest)||(typeof SETUP!=='undefined'&&SETUP.crest)||{sh:0,em:0}}
@@ -157,7 +157,7 @@ function weekTick(){['padel','bball'].forEach(k=>{if(S.up[k]){S.pts.c+=5;S.moral
   S.fans=clamp(S.fans+Math.round((S.media-50)/20),0,100)}
 function finSheet(){weekFinance();const F=S.fin,row=(k,v)=>`<tr><td>${k}</td><td class="n" style="color:${v>=0?'var(--ok)':'var(--acc)'}">${v>=0?'+':''}${fmt(v)}</td></tr>`;
   openSheet(`<h2>Finances</h2><p class="sub">Forecast for this week · cash ${S.cheat?'∞':fmt(S.money)}</p><table>${Object.entries(F.inc).map(([k,v])=>row(k,v)).join('')}${Object.entries(F.cost).map(([k,v])=>row(k,v)).join('')}<tr><td><b>Balance</b></td><td class="n"><b>${fmt(Object.values(F.inc).reduce((a,b)=>a+b,0)+Object.values(F.cost).reduce((a,b)=>a+b,0))}</b></td></tr></table><p class="sub" style="margin-top:8px">Tickets come in on home games. Upkeep rises with every upgrade.</p><button class="btn ghost" data-close>Close</button>`)}
-/* Club-Overview */
+/* Club overview */
 function clubHub(){const pos=table().findIndex(t=>t.n===CLUB)+1;openSheet(`<div class="who"><button data-crestedit="1" style="padding:0;border:0;background:none;position:relative"><canvas id="crestHub" width="128" height="128" style="width:64px;height:64px;border-radius:12px;background:var(--pan3)"></canvas><span style="position:absolute;right:-4px;bottom:-4px;background:var(--warn);color:#1b1405;border-radius:4px;font-size:10px;font-weight:800;padding:1px 4px">EDIT</span></button><div><h2>${esc(CLUB)}</h2><p class="sub" style="margin:0">${esc(S.club.nick)} · ${esc(S.club.stadium)} · Division Five</p></div></div>
   <div class="hubg">
    <button class="hub" data-hub="spons"><small>Sponsorship</small><b>${fmt(weeklySponsor())}</b><span>per week</span></button>
@@ -170,7 +170,7 @@ function clubHub(){const pos=table().findIndex(t=>t.n===CLUB)+1;openSheet(`<div 
    <button class="hub" data-hub="ausbau"><small>Build</small><b>${Object.values(S.up).reduce((a,b)=>a+b,0)}</b><span>levels built</span></button>
   </div><button class="btn ghost" data-close>Close</button><button class="btn ghost" data-reset="1" style="color:var(--acc)">Reset game</button>`,{scene:sceneAt(-50,-16,{el:.95,zoom:.5,frac:.2})});
   const cc=$('#crestHub').getContext('2d');drawCrest(cc,64,66,112,CC[0],CC[1]);const km=$('#kitMini');if(km){KDRAFT=Object.assign({},S.kit);const tmp=document.createElement('canvas');tmp.id='kitcv';tmp.width=440;tmp.height=400;document.body.appendChild(tmp);drawKitPreview();km.getContext('2d').drawImage(tmp,0,0,440,400,15,0,100,90);tmp.remove();KDRAFT=null}}
-/* Ereignisse (satirisch, frei erfunden) */
+/* Events (satirical, purely fictional) */
 const EV2=[
   {who:'praes',t:'A Texas investor wants to move the club to Houston. “Same name, more sun.”',o:[['Throw him out',{fans:12,media:5},'The town loves you'],['Listen over coffee',{money:15000,fans:-8},'+£15,000 consulting fee, fans sceptical']]},
   {who:'praes',t:'The mayor wants to take the ceremonial kick-off. The election is next week.',o:[['Be my guest',{money:8000,media:-3},'+£8,000 grant, press needles you'],['No campaigning at the ground',{media:4,fans:2},'Media +4']]},
@@ -200,7 +200,7 @@ const EV2=[
   {who:'co',t:'The San Marino national team asks for a friendly on your pitch.',o:[['Gladly!',{fans:4,media:6,money:5000},'Media +6, +£5,000'],['No room',{},'nothing']]},
   {who:'praes',t:'The FA is debating a World Cup boycott. A reporter wants your opinion.',o:[['Take a clear stance',{media:6,fans:2,moral:-1},'Media +6'],['“I am a football manager.”',{media:-2},'Media −2']]},
   {who:'praes',t:'A crypto start-up pays £100,000 if the club promotes its “FanCoin”.',o:[['To the moon!',{money:100000,fans:-10,media:-8},'+£100,000, fans and press appalled'],['No thanks',{fans:2,media:2},'Clean record']]}];
-/* Modelle der neuen Facilities */
+/* Models of the new facilities */
 function boardTex(txt,led){return cvTex(512,80,(g,w,h)=>{g.fillStyle=led?'#0b0f14':'#f4f4f2';g.fillRect(0,0,w,h);g.fillStyle=led?'#5fd0ff':CC[0];g.font='800 46px "Barlow Condensed",Barlow';g.textAlign='center';g.textBaseline='middle';g.fillText(txt.toUpperCase(),w/2,h/2+2,w-20);if(!led){g.fillStyle=CC[0];g.fillRect(0,0,w,6);g.fillRect(0,h-6,w,6)}})}
 function buildClubDyn(){const U=S.up;
   if(U.fanshop===1){const G=new THREE.Group();G.position.set(-50,0,40);T.dyn.add(G);mesh(new THREE.BoxGeometry(5,2.4,3),LM('#f4efe4'),0,1.2,0,{par:G});const aw=mesh(new THREE.BoxGeometry(5.6,.1,2),LM(CC[0]),0,2.5,2,{par:G});aw.rotation.x=.3;mesh(new THREE.PlaneGeometry(4,1),new THREE.MeshBasicMaterial({map:signTex('MERCH',CC[0],'#fff',256,64)}),0,3.2,1.52,{par:G,noCast:true});T.sites.fanshop={key:'fanshop',x:-50,z:44};T.solid.push(Object.assign([-52.8,38.2,-47.2,41.8],{dyn:1}));G.traverse(m=>{if(m.isMesh)m.userData.site='fanshop'});G.userData.dyn=true;T.pick.push(G)}
@@ -211,7 +211,7 @@ function buildClubDyn(){const U=S.up;
     T.sites.presse={key:'presse',x:-76,z:18};T.solid.push(Object.assign([-80.5,12,-71.5,16],{dyn:1}));G.traverse(m=>{if(m.isMesh)m.userData.site='presse'});G.userData.dyn=true;T.pick.push(G)}
   else if(U.presse>=2){house({key:'presse',dyn:1,x:-76,z:14,w:12,d:8,h:6,roof:'flat',roofCol:'#2b3238',sign:'MEDIA CENTRE',signBg:'#1b2229'});for(const x of [-3,2]){const dsh=dm(new THREE.SphereGeometry(1,16,8,0,Math.PI*2,0,Math.PI/2.6),LM('#f4f4f2'),-76+x,7.6,14);dsh.rotation.x=-.9}}
   if(U.slounge)house({key:'slounge',dyn:1,x:-50,z:-34,w:14,d:5,h:U.slounge>1?6.6:3.4,roof:'flat',roofCol:'#1d2328',wall:'#a9c3d4',sign:U.slounge>1?'BUSINESS CLUB':'SPONSOR LOUNGE',signBg:'#1d2328'});
-  // Banden
+  // Advertising boards
   const nb=boardSlots(),led=U.banden>=3;for(let i=0;i<nb;i++){const side=i<6?0:1,j=i%6,x=-20+j*7.2,z=side?-27.6:23.4;const sp=S.spons.boards[i];const m=dm(new THREE.BoxGeometry(6.4,1,.15),[LM('#22282d'),LM('#22282d'),LM('#22282d'),LM('#22282d'),led?new THREE.MeshBasicMaterial({map:boardTex(sp?sp.n:'Your ad here',led)}):new THREE.MeshLambertMaterial({map:boardTex(sp?sp.n:'Your ad here',false)}),LM('#22282d')],x,.5,z,{ry:side?0:Math.PI});}
-  // Plakat
+  // Billboard
   if(S.camp.some(c=>c.k==='plakat')){dm(new THREE.CylinderGeometry(.2,.2,6,8),LM('#59636a'),-83,3,21.8);const b=dm(new THREE.BoxGeometry(10,5,.3),[LM('#333'),LM('#333'),LM('#333'),LM('#333'),new THREE.MeshLambertMaterial({map:cvTex(512,256,(g,w,h)=>{g.fillStyle=CC[0];g.fillRect(0,0,w,h);drawCrest(g,90,130,170,CC[0],CC[1]);g.fillStyle=CC[1];g.font='800 64px "Barlow Condensed"';g.fillText(S.club.nick.toUpperCase(),190,110,300);g.font='700 34px Barlow';g.fillText('Saturday, 3 pm',190,170)})}),LM('#333')],-83,7.5,21.8,{ry:Math.PI/4})}}

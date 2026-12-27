@@ -1,4 +1,4 @@
-/* ===== Figuren ===== */
+/* ===== Characters ===== */
 function makeChar(o){const G=new THREE.Group();const s=o.scale||1;
   const skin=LM(o.skin),shirt=SM(o.shirt,{roughness:.7}),shorts=LM(o.shorts||'#1d2228'),sock=LM(o.socks||o.shirt);
   const leg=(x)=>{const p=new THREE.Group();p.position.set(x,.95,0);const th=new THREE.Mesh(new THREE.BoxGeometry(.2,.5,.22),shorts);th.position.y=-.2;const sh=new THREE.Mesh(new THREE.BoxGeometry(.17,.5,.18),o.track?shorts:sock);sh.position.y=-.65;const sk=new THREE.Mesh(new THREE.BoxGeometry(.19,.12,.3),LM('#111'));sk.position.set(0,-.9,.05);[th,sh,sk].forEach(m=>{m.castShadow=true;p.add(m)});G.add(p);return p};
@@ -45,7 +45,7 @@ class Ent{constructor(o){const {x:_x,z:_z,...rest}=o;Object.assign(this,rest);th
     if(!moving&&d>.5&&this.goal){this.stuck=(this.stuck||0)+dt;if(this.stuck>.4){this.stuck=0;const g=this.goal;this.go(g[0],g[1]);if(this.path.length===0&&Math.hypot(this.tx-p.x,this.tz-p.z)>.5&&this.retry++>3){this.tx=p.x;this.tz=p.z;this.goal=null}}}else{this.stuck=0;if(moving)this.retry=0}
     return moving}}
 function blocked(x,z){return navBlocked(x,z)}
-/* Personal */
+/* Staff */
 const STAFF=[{id:'co',name:'Assistant Coach Brennan',role:'Assistant',look:{shirt:'#2b3a4a',shorts:'#2b3a4a',track:1,skin:'#e0ac83',hair:'#2a1c12',hs:0},x:-30,z:24},
   {id:'wart',name:'Groundsman Kowalski',role:'Groundsman',look:{shirt:'#5a6b3e',shorts:'#3b4a2a',track:1,skin:'#e0ac83',hair:'#a0a0a0',hs:3,cap:1},x:58,z:-18},
   {id:'physio',name:'Dr. Lena Moll',role:'Physio',look:{shirt:'#f4f6f7',shorts:'#2b3a4a',track:1,skin:'#f1c9a5',hair:'#4a3020',hs:1,w:1},x:-46,z:20},
@@ -54,7 +54,7 @@ function spawnAll(){T.me=new Ent({kind:'me',x:S.me[0],z:S.me[1],speed:6.2,look:m
   T.pl={};allPlayers().forEach(p=>{T.pl[p.id]=new Ent({kind:'pl',p,x:-40+R()*20,z:20+R()*8,speed:2.4+R()*.8,look:kitLook(p)})});
   T.st={};STAFF.forEach(s=>{T.st[s.id]=new Ent(Object.assign({kind:'st',speed:2.2},s))});placeForSlot(true)}
 function respawnYouth(){S.youth.forEach(p=>{if(!T.pl[p.id])T.pl[p.id]=new Ent({kind:'pl',p,x:76,z:30,speed:2.8,look:kitLook(p)})})}
-/* Wo sind die Leute je Tagesabschnitt */
+/* Where people are in each part of the day */
 function slotTargets(){const sl=S.slot,d=S.day,r=rng(S.week*97+d*13+sl*7),out={pl:{},st:{}};
   allPlayers().forEach((p,i)=>{let x,z;
     if(d===5){x=-2+(i%6)*1.4;z=46.6-Math.floor(i/6)*1.4}
@@ -68,7 +68,7 @@ function slotTargets(){const sl=S.slot,d=S.day,r=rng(S.week*97+d*13+sl*7),out={p
 function placeForSlot(instant){T.ents.forEach(e=>e.release&&e.release());if(typeof ensurePCars==='function')ensurePCars();const tg=slotTargets();
   allPlayers().forEach(p=>{const e=T.pl[p.id];if(!e)return;const [x,z]=tg.pl[p.id];e.act=null;moveEnt(e,x,z,instant,p)});
   Object.entries(tg.st).forEach(([k,[x,z]])=>{const e=T.st[k];if(e)moveEnt(e,x,z,instant,null)});if(typeof lifeSlot==='function'&&LIFE.ok)lifeSlot()}
-/* Kamera */
+/* Camera */
 const CAM={tx:0,tz:0,zoom:1,yaw:Math.PI/4,shake:0,focus:null,px:0,pz:0};
 function updateCam(dt){const CB=ctlBase(),CE=ctlEnt(),mv=CE&&CAM.lm&&CAM.le===CE?Math.hypot(CB[0]-CAM.lm[0],CB[1]-CAM.lm[1]):0;CAM.lm=CB;CAM.le=CE;if(!CAM.held&&(CAM.focus||(mv>.02&&!CAM.free))){const k=Math.min(1,dt*3);CAM.px-=CAM.px*k;CAM.pz-=CAM.pz*k}if(CAM.free&&mv>.02&&!CAM.held)CAM.free=false;
   if(typeof recUI==='function')recUI();const f0=CAM.focus||CB,f=[f0[0]+CAM.px,f0[1]+CAM.pz],fk=!CAM.focus&&!CE&&(CAM.held||CAM.vel)?1:Math.min(1,dt*4);CAM.tx=lerp(CAM.tx,f[0],fk);CAM.tz=lerp(CAM.tz,f[1],fk);

@@ -1,16 +1,16 @@
-/* Stadt rundherum, isometrisch sichtbar */
+/* Surrounding town, visible in the isometric view */
 const STX=290,STZ=-110;
 function inStad(x,z,m){return Math.abs(x-STX)<92+(m||0)&&Math.abs(z-STZ)<74+(m||0)}
 function town(){const r=rng(77),inside=(x,z,m)=>(x>-84-(m||0)&&x<104+(m||0)&&z>-62-(m||0)&&z<126+(m||0))||inStad(x,z,m);
   const at=T.X.asph.clone();at.needsUpdate=true;at.wrapS=at.wrapT=THREE.RepeatWrapping;const roadM=new THREE.MeshLambertMaterial({map:at});const lineM=LM('#e8e4d8'),walkM=LM('#bdb6a6');
   const S0=-330,S1=360,STEP=40;T.roads=[];
-  for(let v=S0;v<=S1;v+=STEP){// Straßen in x- und z-Richtung
+  for(let v=S0;v<=S1;v+=STEP){// Streets in x and z direction
     for(const dir of [0,1]){const segs=[];let a=S0;for(let u=S0;u<=S1;u+=4){const [x,z]=dir?[v,u]:[u,v];const inn=inside(x,z,6);if(inn&&a!==null){if(u-a>8)segs.push([a,u-4]);a=null}else if(!inn&&a===null)a=u}if(a!==null)segs.push([a,S1]);
       segs.forEach(([u0,u1])=>{const L=u1-u0,c=(u0+u1)/2;const t2=at.clone();t2.needsUpdate=true;t2.repeat.set(dir?1:L/8,dir?L/8:1);const m=new THREE.Mesh(new THREE.PlaneGeometry(dir?8:L,dir?L:8),new THREE.MeshLambertMaterial({map:t2}));m.rotation.x=-Math.PI/2;m.position.set(dir?v:c,.035,dir?c:v);m.receiveShadow=true;T.sc.add(m);
         const w=new THREE.Mesh(new THREE.PlaneGeometry(dir?11:L,dir?L:11),walkM);w.rotation.x=-Math.PI/2;w.position.set(dir?v:c,.025,dir?c:v);w.receiveShadow=true;T.sc.add(w);
         for(let u=u0+2;u<u1;u+=6){const d=new THREE.Mesh(new THREE.PlaneGeometry(dir?.18:2.4,dir?2.4:.18),lineM);d.rotation.x=-Math.PI/2;d.position.set(dir?v:u,.05,dir?u:v);T.sc.add(d)}
         T.roads.push({dir,v,u0,u1})})}}
-  // ===== Häuser: Viertel mit eigenen Typen =====
+  // ===== Houses: districts with their own types =====
   const o=new THREE.Object3D(),c=new THREE.Color();
   const B=[],GR=[],HP=[],CH=[],AW=[],WB=[],GL=[],PV=[];// body, gable roof, hip roof, chimney, awning, window band, glass band, pavement
   const P={brick:['#9c4a35','#a8573e','#8a3f2e','#b86b4b','#7d3a2c','#c9a27e','#b5651d'],stock:['#d8c7a3','#cdb891','#e2d3b5'],pastel:['#f2d7d0','#cfe0e8','#f3e6b5','#d9e8cf','#e9d3e6','#f6efe2','#c9dcef'],
@@ -18,11 +18,11 @@ function town(){const r=rng(77),inside=(x,z,m)=>(x>-84-(m||0)&&x<104+(m||0)&&z>-
     slate:['#4a4f57','#3d434a','#555b63'],tile:['#8e3b2c','#a2462f','#6b4a3a','#7a3328'],awn:['#c62828','#2e7d32','#1565c0','#f9a825','#6a1b9a','#00838f','#ef6c00','#37474f']};
   const pk=a=>a[Math.floor(r()*a.length)];
   const box=(x,z,w,d,h,ry,col,win)=>{B.push([x,z,w,d,h,ry,col]);if(win)WB.push([x,z,w,d,h,ry,win])};
-  const LMK=[];// Landmarks: [typ,x,z]
+  const LMK=[];// Landmarks: [type,x,z]
   let church=0,school=0,market=0,petrol=0,factory=0,park=0;
   for(let gx=S0;gx<S1;gx+=STEP)for(let gz=S0;gz<S1;gz+=STEP){const cx=gx+STEP/2,cz=gz+STEP/2;if(inside(cx,cz,20))continue;
     const dist=Math.hypot(cx-10,cz-10),k=r(),ang=Math.atan2(cz,cx);
-    // Sonderbauten
+    // Special buildings
     if(!church&&dist<190&&k<.12){church=1;LMK.push(['church',cx,cz]);continue}
     if(!school&&dist<230&&k<.1){school=1;LMK.push(['school',cx,cz]);continue}
     if(market<2&&dist>150&&dist<300&&k<.07){market++;LMK.push(['market',cx,cz]);continue}
@@ -44,7 +44,7 @@ function town(){const r=rng(77),inside=(x,z,m)=>(x>-84-(m||0)&&x<104+(m||0)&&z>-
     else if(zone==='office'){PV.push([cx,cz,30,30]);for(const [ox,oz] of r()<.5?[[-7,0],[7,0]]:[[0,0]]){const w=ox?11:20,dd=ox?20:16,h=16+r()*18,x=cx+ox;box(x,cz+oz,w,dd,h,0,pk(P.office),null);GL.push([x,cz+oz,w,dd,h,r()<.5?'#6f97b3':'#5f86a3'])}}
     else {PV.push([cx,cz,30,30]);const w=12+r()*8,dd=12+r()*8,h=30+r()*45;box(cx,cz,w,dd,h,0,pk(P.office),null);GL.push([cx,cz,w,dd,h,pk(['#5f86a3','#6f97b3','#4f7591','#7aa0b8','#86a9bf'])]);if(r()<.5){box(cx,cz,w*.6,dd*.6,h+6,0,'#9aa3aa',null)}else{box(cx-w*.2,cz,w*.25,dd*.3,h+2.5,0,'#7d858c',null);box(cx+w*.2,cz+dd*.2,w*.2,dd*.2,h+1.6,0,'#8d959c',null)}}
   }
-  // Instanzen
+  // Instances
   const inst=(geo,mat,arr,fn)=>{if(!arr.length)return null;const m=new THREE.InstancedMesh(geo,mat,arr.length);arr.forEach((a,i)=>{fn(a,i,m)});m.castShadow=m.receiveShadow=true;if(m.instanceColor)m.instanceColor.needsUpdate=true;T.sc.add(m);return m};
   const bodyG=new THREE.BoxGeometry(1,1,1).translate(0,.5,0);
   inst(bodyG,new THREE.MeshLambertMaterial({color:'#ffffff'}),B,([x,z,w,d,h,ry,col],i,m)=>{o.position.set(x,0,z);o.rotation.set(0,ry,0);o.scale.set(w,h,d);o.updateMatrix();m.setMatrixAt(i,o.matrix);m.setColorAt(i,c.set(col))});
@@ -56,32 +56,32 @@ function town(){const r=rng(77),inside=(x,z,m)=>(x>-84-(m||0)&&x<104+(m||0)&&z>-
   const awG=new THREE.BoxGeometry(1,.18,1.6);awG.rotateX(.35);
   inst(awG,new THREE.MeshLambertMaterial({color:'#ffffff'}),AW,([x,z,w,col],i,m)=>{o.position.set(x,2.9,z);o.rotation.set(0,0,0);o.scale.set(w,1,1);o.updateMatrix();m.setMatrixAt(i,o.matrix);m.setColorAt(i,c.set(col))});
   inst(new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2),LM('#b4ada0'),PV,([x,z,w,d],i,m)=>{o.position.set(x,.02,z);o.rotation.set(0,0,0);o.scale.set(w,1,d);o.updateMatrix();m.setMatrixAt(i,o.matrix)});
-  // Fensterbänder (Häuser, Läden, Wohnblöcke) mit Licht am Abend
+  // Window bands (houses, shops, apartment blocks), lit in the evening
   const winTex=(dense)=>cvTex(64,64,(g,w,h)=>{g.clearRect(0,0,w,h);const n=dense?4:3;for(let y=0;y<n;y++)for(let x=0;x<n;x++){g.fillStyle='#4f6f86';g.fillRect(x*w/n+w/n*.25,y*h/n+h/n*.3,w/n*.5,h/n*.45)}},true);
   const emTex=cvTex(64,64,(g,w,h)=>{g.fillStyle='#000';g.fillRect(0,0,w,h);const q=rng(4);for(let y=0;y<4;y++)for(let x=0;x<4;x++){if(q()<.5){g.fillStyle='#ffd590';g.fillRect(x*16+4,y*16+5,8,8)}}},true);
   T.winBand=new THREE.MeshLambertMaterial({map:winTex(true),transparent:true,emissive:'#ffcf80',emissiveIntensity:0,emissiveMap:emTex});
   inst(new THREE.BoxGeometry(1.01,1,1.01).translate(0,.5,0),T.winBand,WB,([x,z,w,d,h,ry,kind],i,m)=>{const y0=kind==='s'?3.4:.7;o.position.set(x,y0,z);o.rotation.set(0,ry,0);o.scale.set(w,Math.max(1,h-y0-.5),d);o.updateMatrix();m.setMatrixAt(i,o.matrix)});
   T.wins.push(T.winBand);
-  // Glasfassaden (Büros, Türme)
+  // Glass fronts (offices, towers)
   const glassMap=cvTex(64,128,(g,w,h)=>{g.fillStyle='#ffffff';g.fillRect(0,0,w,h);g.fillStyle='rgba(0,0,0,.28)';for(let y=0;y<h;y+=8)g.fillRect(0,y,w,1.5);for(let x=0;x<w;x+=8)g.fillRect(x,0,1,h)},true);glassMap.wrapS=glassMap.wrapT=THREE.RepeatWrapping;glassMap.repeat.set(2,6);
   const glassEm=cvTex(64,128,(g,w,h)=>{g.fillStyle='#000';g.fillRect(0,0,w,h);const q=rng(9);for(let y=0;y<h;y+=8)for(let x=0;x<w;x+=8)if(q()<.35){g.fillStyle='#ffe0a0';g.fillRect(x+1,y+2,6,5)}},true);glassEm.wrapS=glassEm.wrapT=THREE.RepeatWrapping;glassEm.repeat.set(2,6);
   const glassM=new THREE.MeshStandardMaterial({color:'#ffffff',map:glassMap,roughness:.3,metalness:.12,emissive:'#ffd08a',emissiveMap:glassEm,emissiveIntensity:0});T.wins.push(glassM);
   inst(new THREE.BoxGeometry(1.02,1,1.02).translate(0,.5,0),glassM,GL,([x,z,w,d,h,col],i,m)=>{o.position.set(x,1.2,z);o.rotation.set(0,0,0);o.scale.set(w,h-2.4,d);o.updateMatrix();m.setMatrixAt(i,o.matrix);m.setColorAt(i,c.set(col))});
   // Landmarks
   LMK.forEach(([t,x,z])=>landmark(t,x,z,r));
-  // Bäume (instanziert)
+  // Trees (instanced)
   const tg=new THREE.CylinderGeometry(.2,.3,2.4,5);tg.translate(0,1.2,0);const cg=new THREE.IcosahedronGeometry(1.7,0);cg.translate(0,3.6,0);
   const it=new THREE.InstancedMesh(tg,LM('#6b4a32'),TREES.length),ic=new THREE.InstancedMesh(cg,new THREE.MeshLambertMaterial({color:'#ffffff',flatShading:true}),TREES.length);const tc=['#4f8f3f','#5a9c46','#447f3a','#6aa04c','#3f7a3a'];
   TREES.forEach(([x,z,s],i)=>{o.position.set(x,0,z);o.rotation.set(0,i,0);o.scale.set(s,s,s);o.updateMatrix();it.setMatrixAt(i,o.matrix);ic.setMatrixAt(i,o.matrix);ic.setColorAt(i,c.set(tc[i%5]))});
   [it,ic].forEach(m=>{m.castShadow=m.receiveShadow=true;T.sc.add(m)});ic.instanceColor.needsUpdate=true;
-  // Fahrende Autos
+  // Moving cars
   T.cars=[];const cc=['#c8ccd0','#1d1f22','#7a1f1f','#2a4d7a','#e7e7e2','#d6a21e','#2f5d3a','#f2f2f2'];
   for(let i=0;i<34;i++){const rd=T.roads[Math.floor(r()*T.roads.length)];if(!rd||rd.u1-rd.u0<30){continue}const g=car(0,0,0,cc[i%cc.length],['hatch','saloon','estate','suv','van','hatch','saloon'][i%7]);g.scale.setScalar(1.1);T.cars.push({g,rd,u:rd.u0+r()*(rd.u1-rd.u0),sp:(6+r()*6)*(r()<.5?1:-1)})}}
 function tickCars(dt){(T.cars||[]).forEach(C=>{const rd=C.rd;C.u+=C.sp*dt;if(C.u>rd.u1)C.u=rd.u0;if(C.u<rd.u0)C.u=rd.u1;const lane=C.sp>0?-1.9:1.9;
   if(rd.dir){C.g.position.set(rd.v+lane,0,C.u);C.g.rotation.y=C.sp>0?0:Math.PI}else{C.g.position.set(C.u,0,rd.v-lane);C.g.rotation.y=C.sp>0?Math.PI/2:-Math.PI/2}})}
 let TREES=[];
 
-/* Sonderbauten der Stadt */
+/* Special buildings in the town */
 function landmark(t,x,z,r){const M=(g,c,px,py,pz,o)=>{const m=new THREE.Mesh(g,typeof c==='string'?LM(c):c);m.position.set(px,py,pz);m.castShadow=true;m.receiveShadow=true;if(o&&o.ry)m.rotation.y=o.ry;T.sc.add(m);return m};
   const gab=(px,pz,len,dep,h,rh,col,ry)=>{const pr=new THREE.Shape();pr.moveTo(-dep/2,0);pr.lineTo(dep/2,0);pr.lineTo(0,rh);pr.lineTo(-dep/2,0);const g=new THREE.ExtrudeGeometry(pr,{depth:len,bevelEnabled:false});g.translate(0,0,-len/2);const m=M(g,col,px,h,pz);m.rotation.y=ry||0;return m};
   const pave=(w,d,col)=>{const p=new THREE.Mesh(new THREE.PlaneGeometry(w,d),LM(col||'#b4ada0'));p.rotation.x=-Math.PI/2;p.position.set(x,.025,z);p.receiveShadow=true;T.sc.add(p)};
